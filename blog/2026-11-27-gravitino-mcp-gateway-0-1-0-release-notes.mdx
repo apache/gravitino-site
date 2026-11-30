@@ -50,9 +50,8 @@ Manager, AWS Secrets Manager or Azure Key Vault.
 ### Decide who may use which server
 
 People ask for access to a server and an admin approves it, or a server is open to everyone. Tool
-filters limit which of a server's tools people see and may call; out of the box, only Gravitino's
-read tools are exposed. Admins manage servers, access requests and service accounts over the
-gateway's REST API.
+filters limit which of a server's tools people see and may call. Admins manage servers, access
+requests and service accounts over the gateway's REST API.
 
 Service accounts authenticate with GCP or EKS workload identity tokens, and a small SDK helps
 them call the gateway.
@@ -96,10 +95,10 @@ docker pull apache/gravitino-mcp-gateway:0.1.0
 ```
 
 The source release is on the [download page](https://gravitino.apache.org/downloads/). The
-[user documentation](https://github.com/apache/gravitino-mcp-gateway/blob/main/docs/gravitino-mcp-gateway.md)
+[user documentation](https://github.com/apache/gravitino-mcp-gateway/blob/v0.1.0/docs/gravitino-mcp-gateway.md)
 covers deploying the gateway, registering MCP servers, service accounts and connecting MCP
 clients. To try it on your laptop,
-[`dev/keycloak`](https://github.com/apache/gravitino-mcp-gateway/tree/main/dev/keycloak) runs
+[`dev/keycloak`](https://github.com/apache/gravitino-mcp-gateway/tree/v0.1.0/dev/keycloak) runs
 Keycloak, Gravitino and Gravitino's MCP server in Docker.
 
 ## Known limitations
@@ -114,13 +113,12 @@ The main ones in this first release:
 - The database schema isn't migrated between releases, so a release that changes it needs a new
   database.
 
-The [documentation](https://github.com/apache/gravitino-mcp-gateway/blob/main/docs/gravitino-mcp-gateway.md#limitations)
+The [documentation](https://github.com/apache/gravitino-mcp-gateway/blob/v0.1.0/docs/gravitino-mcp-gateway.md#limitations)
 lists them all.
 
 ## Coming next
 
-Gravitino's web console is gaining pages for the gateway, in Gravitino's next release
-([#15108](https://github.com/apache/gravitino/pull/15108)).
+Pages for the gateway in Gravitino's web console are planned for a coming release.
 
 ## Acknowledgements
 
