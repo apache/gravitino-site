@@ -1,0 +1,6 @@
+gravitino.exceptions.base.NoSuchOntologyException
+=================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: NoSuchOntologyException

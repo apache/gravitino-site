@@ -1,0 +1,96 @@
+.. Licensed to the Apache Software Foundation (ASF) under one
+   or more contributor license agreements.  See the NOTICE file
+   distributed with this work for additional information
+   regarding copyright ownership.  The ASF licenses this file
+   to you under the Apache License, Version 2.0 (the
+   "License"); you may not use this file except in compliance
+   with the License.  You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing,
+   software distributed under the License is distributed on an
+   "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+   KIND, either express or implied.  See the License for the
+   specific language governing permissions and limitations
+   under the License.
+
+gravitino.api.semantic.semantic\_model\_revision.SemanticModelStatus
+====================================================================
+
+.. currentmodule:: gravitino.api.semantic.semantic_model_revision
+
+.. autoclass:: SemanticModelStatus
+   :members:                                    
+   :show-inheritance:                           
+   :inherited-members:                          
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~SemanticModelStatus.__init__
+      ~SemanticModelStatus.capitalize
+      ~SemanticModelStatus.casefold
+      ~SemanticModelStatus.center
+      ~SemanticModelStatus.count
+      ~SemanticModelStatus.encode
+      ~SemanticModelStatus.endswith
+      ~SemanticModelStatus.expandtabs
+      ~SemanticModelStatus.find
+      ~SemanticModelStatus.format
+      ~SemanticModelStatus.format_map
+      ~SemanticModelStatus.index
+      ~SemanticModelStatus.isalnum
+      ~SemanticModelStatus.isalpha
+      ~SemanticModelStatus.isascii
+      ~SemanticModelStatus.isdecimal
+      ~SemanticModelStatus.isdigit
+      ~SemanticModelStatus.isidentifier
+      ~SemanticModelStatus.islower
+      ~SemanticModelStatus.isnumeric
+      ~SemanticModelStatus.isprintable
+      ~SemanticModelStatus.isspace
+      ~SemanticModelStatus.istitle
+      ~SemanticModelStatus.isupper
+      ~SemanticModelStatus.join
+      ~SemanticModelStatus.ljust
+      ~SemanticModelStatus.lower
+      ~SemanticModelStatus.lstrip
+      ~SemanticModelStatus.maketrans
+      ~SemanticModelStatus.partition
+      ~SemanticModelStatus.removeprefix
+      ~SemanticModelStatus.removesuffix
+      ~SemanticModelStatus.replace
+      ~SemanticModelStatus.rfind
+      ~SemanticModelStatus.rindex
+      ~SemanticModelStatus.rjust
+      ~SemanticModelStatus.rpartition
+      ~SemanticModelStatus.rsplit
+      ~SemanticModelStatus.rstrip
+      ~SemanticModelStatus.split
+      ~SemanticModelStatus.splitlines
+      ~SemanticModelStatus.startswith
+      ~SemanticModelStatus.strip
+      ~SemanticModelStatus.swapcase
+      ~SemanticModelStatus.title
+      ~SemanticModelStatus.translate
+      ~SemanticModelStatus.upper
+      ~SemanticModelStatus.zfill
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~SemanticModelStatus.DRAFT
+      ~SemanticModelStatus.PUBLISHED
+   
+   

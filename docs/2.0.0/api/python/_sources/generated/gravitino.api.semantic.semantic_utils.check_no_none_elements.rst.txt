@@ -1,0 +1,6 @@
+gravitino.api.semantic.semantic\_utils.check\_no\_none\_elements
+================================================================
+
+.. currentmodule:: gravitino.api.semantic.semantic_utils
+
+.. autofunction:: check_no_none_elements

@@ -1,0 +1,6 @@
+gravitino.rest.rest\_utils.domain\_path
+=======================================
+
+.. currentmodule:: gravitino.rest.rest_utils
+
+.. autofunction:: domain_path

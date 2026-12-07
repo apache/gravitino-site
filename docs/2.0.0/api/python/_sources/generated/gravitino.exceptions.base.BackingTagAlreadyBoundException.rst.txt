@@ -1,0 +1,6 @@
+gravitino.exceptions.base.BackingTagAlreadyBoundException
+=========================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: BackingTagAlreadyBoundException

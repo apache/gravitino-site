@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-2.0.0 docs-doc-page docs-doc-id-migration-guide" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.6.3">
+<title data-rh="true">Migration Guide | Apache Gravitino</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://gravitino.apache.org/img/social-card.png"><meta data-rh="true" name="twitter:image" content="https://gravitino.apache.org/img/social-card.png"><meta data-rh="true" property="og:url" content="https://gravitino.apache.org/docs/2.0.0/migration-guide"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="2.0.0"><meta data-rh="true" name="docusaurus_tag" content="docs-default-2.0.0"><meta data-rh="true" name="docsearch:version" content="2.0.0"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-2.0.0"><meta data-rh="true" property="og:title" content="Migration Guide | Apache Gravitino"><meta data-rh="true" name="description" content="This guide lists user-visible behavior changes by upgrade version and the action needed for"><meta data-rh="true" property="og:description" content="This guide lists user-visible behavior changes by upgrade version and the action needed for"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://gravitino.apache.org/docs/2.0.0/migration-guide"><link data-rh="true" rel="alternate" href="https://gravitino.apache.org/docs/2.0.0/migration-guide" hreflang="en"><link data-rh="true" rel="alternate" href="https://gravitino.apache.org/docs/2.0.0/migration-guide" hreflang="x-default"><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="Apache Gravitino RSS Feed">
+<link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="Apache Gravitino Atom Feed">
+
+
+
+
+
+
+
+
+
+
+<script src="/js/matomo.js" async></script><link rel="stylesheet" href="/assets/css/styles.bce92121.css">
+<script src="/assets/js/runtime~main.a0522ecf.js" defer="defer"></script>
+<script src="/assets/js/main.71fcac63.js" defer="defer"></script>
+</head>
+<body class="navigation-with-keyboard">
+<script>!function(){function t(t){document.documentElement.setAttribute("data-theme",t)}var e=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();t(null!==e?e:"light")}(),function(){try{const n=new URLSearchParams(window.location.search).entries();for(var[t,e]of n)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_Mk82" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="navbar navbar--fixed-top"><div class="navbar__inner"><div class="navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo.svg" alt="Logo" class="themedComponent_igb9 themedComponent--light_t1tZ"><img src="/img/logo.svg" alt="Logo" class="themedComponent_igb9 themedComponent--dark_katK"></div></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/">Apache Gravitino</a></div><div class="navbar__items navbar__items--right"><a class="navbar__item navbar__link" href="/community">Community</a><a class="navbar__item navbar__link" href="/contrib">Contributing</a><a class="navbar__item navbar__link" href="/downloads">Downloads</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/2.0.0/">Docs</a><a class="navbar__item navbar__link" href="/blog">Blog</a><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">ASF</a><ul class="dropdown__menu"><li><a href="https://www.apache.org/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Foundation</a></li><li><a href="https://www.apache.org/licenses/" target="_blank" rel="noopener noreferrer" class="dropdown__link">License</a></li><li><a href="https://www.apache.org/events/current-event.html" target="_blank" rel="noopener noreferrer" class="dropdown__link">Events</a></li><li><a href="https://privacy.apache.org/policies/privacy-policy-public.html" target="_blank" rel="noopener noreferrer" class="dropdown__link">Privacy</a></li><li><a href="https://www.apache.org/security/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html" target="_blank" rel="noopener noreferrer" class="dropdown__link">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html" target="_blank" rel="noopener noreferrer" class="dropdown__link">Thanks</a></li><li><a href="https://github.com/apache/gravitino/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer" class="dropdown__link">Code of Conduct</a></li></ul></div><a href="https://github.com/apache/gravitino" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="navbarSearchContainer_NDI6"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="main-wrapper mainWrapper_fyP4"><div class="docsWrapper_x3GC"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_tqc0" type="button"></button><div class="docRoot_Ks3C"><aside class="theme-doc-sidebar-container docSidebarContainer_wP1O"><div class="sidebarViewport_cu9W"><div class="sidebar_mhZE"><div class="tw"><div class="relative my-2 px-2"><button class="border-none relative w-full cursor-default rounded-md bg-white dark:bg-[#21222b] dark:text-white py-1.5 pl-3 pr-10 text-left text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm sm:leading-6" id="headlessui-listbox-button-:R32llaqh:" type="button" aria-haspopup="listbox" aria-expanded="false" data-headlessui-state=""><span class="flex items-center"><span class="ml-3 block truncate">2.0.0</span></span><span class="pointer-events-none absolute inset-y-0 right-0 ml-3 flex items-center pr-2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5 text-gray-400"><path fill-rule="evenodd" d="M10.53 3.47a.75.75 0 0 0-1.06 0L6.22 6.72a.75.75 0 0 0 1.06 1.06L10 5.06l2.72 2.72a.75.75 0 1 0 1.06-1.06l-3.25-3.25Zm-4.31 9.81 3.25 3.25a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 1 0-1.06-1.06L10 14.94l-2.72-2.72a.75.75 0 0 0-1.06 1.06Z" clip-rule="evenodd"></path></svg></span></button></div></div><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_Y1UP"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/2.0.0/">What&#x27;s Apache Gravitino?</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/2.0.0/overview">Overview</a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/getting-started/index">Getting started</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/how-to-install">Install</a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/2.0.0/iceberg-rest-service">Iceberg REST catalog service</a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist" href="/docs/2.0.0/lance-rest-service">Lance REST service</a><button aria-label="Expand sidebar category &#x27;Lance REST service&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/2.0.0/gravitino-mcp-server">Gravitino MCP server</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/2.0.0/webui">Web UI</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/2.0.0/webui-v2">Web UI v2</a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/jdbc-clickhouse-catalog">Catalogs</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/domains">Sematics</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/table-maintenance-service/optimizer">Table Maintenance Service</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/trino-connector/index">Engine Connectivity</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/gravitino-server-config">Server administration</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/lineage/lineage">Lineage</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/security/access-control">Security</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/how-to-use-the-playground">Gravitino playground</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/2.0.0/metalakes">Programming guides</a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/docs/2.0.0/how-to-build">Development guides</a></div><ul style="display:block;overflow:visible;height:auto" class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/2.0.0/how-to-build">How to build</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/2.0.0/how-to-test">How to test</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/2.0.0/how-to-sign-releases">How to sign and verify</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/2.0.0/publish-docker-images">Publish Docker images</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/2.0.0/docker-image-details">Docker image details</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/2.0.0/how-to-upgrade">How to upgrade</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/2.0.0/migration-guide">Migration guide</a></li></ul></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/2.0.0/glossary">Glossary</a></li></ul></nav></div></div></aside><main class="docMainContainer_COIi"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_lNZh"><div class="docItemContainer_ZeXq"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_ptF6" aria-label="Breadcrumbs"><ul class="breadcrumbs" itemscope="" itemtype="https://schema.org/BreadcrumbList"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_GKCQ"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Development guides</span><meta itemprop="position" content="1"></li><li itemscope="" itemprop="itemListElement" itemtype="https://schema.org/ListItem" class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link" itemprop="name">Migration guide</span><meta itemprop="position" content="2"></li></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 2.0.0</span><div class="tocCollapsible_Kf70 theme-doc-toc-mobile tocMobile_uhVe"><button type="button" class="clean-btn tocCollapsibleButton_Bfa7">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Migration Guide</h1></header><div class="row"><div class="col col--12 markdown"><p>This guide lists user-visible behavior changes by upgrade version and the action needed for
+existing deployments. For database backup, schema scripts, and rollback commands, see
+<a href="/docs/2.0.0/how-to-upgrade">Upgrade Gravitino</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_YoAu" id="upgrading-from-gravitino-13-to-20">Upgrading from Gravitino 1.3 to 2.0<a href="#upgrading-from-gravitino-13-to-20" class="hash-link" aria-label="Direct link to Upgrading from Gravitino 1.3 to 2.0" title="Direct link to Upgrading from Gravitino 1.3 to 2.0">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="external-catalog-re-registration">External catalog re-registration<a href="#external-catalog-re-registration" class="hash-link" aria-label="Direct link to External catalog re-registration" title="Direct link to External catalog re-registration">​</a></h3>
+<p>Apply the 1.3.0-to-2.0.0 database upgrade before starting the new server. The upgrade changes
+schema, table, topic, and view primary keys to <code>(entity_id, deleted_at)</code>, allowing deleted
+registrations and a new active registration to retain the same external identifier.
+Each external identifier can have only one active registration; importing it through another
+catalog or schema is rejected.</p>
+<p>Earlier 2.0.0 snapshots with identifier-only primary keys also require these primary-key changes.
+Apply the updated 1.3.0-to-2.0.0 upgrade script using the backup and shutdown procedure below;
+the existing 2.0.0 version label does not mean the database already has composite primary keys.</p>
+<p>Table and view imports do not automatically move registrations after an external rename.
+Schema imports retain the existing same-catalog rename handling: a registration can move only
+after confirming that its old source path no longer exists. An ID active in another catalog
+cannot be moved by an import. There is no per-object metadata-only unregister API; recovery from
+unresolved identity conflicts requires catalog re-registration as described below.</p>
+<p>Dropping a catalog clears owner, privilege, tag, and statistic associations for the catalog
+and its descendants. The upgrade also soft-deletes orphaned associations for retained schema,
+table, topic, and view IDs that have no active registration. Associations for IDs with an
+active registration are preserved. Metalake-level user, role, tag, and policy definitions
+are retained.</p>
+<p>After dropping and recreating an external catalog, its objects can be imported again without
+removing their external identifiers. Their deleted governance associations are not restored;
+explicitly reapply the associations needed by the new registration. Follow the database backup
+and shutdown steps in <a href="/docs/2.0.0/how-to-upgrade">Upgrade Gravitino</a> before applying the migration.</p>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="domains">Domains<a href="#domains" class="hash-link" aria-label="Direct link to Domains" title="Direct link to Domains">​</a></h3>
+<ul>
+<li>Domains add business groupings within a metalake, backed by explicit tag bindings. Existing tags
+and assignments are preserved; they are not automatically converted into domains.</li>
+<li>Complete the standard 1.3-to-2.0 database schema upgrade before using Domain APIs. The H2, MySQL
+and PostgreSQL upgrade scripts include the Domain metadata and hierarchy tables. Use matching
+server and client versions; a client upgrade alone does not add server-side Domain support.</li>
+<li>With authorization enabled, grant <code>MANAGE_DOMAIN</code> or <code>USE_DOMAIN</code> separately from tag and data
+permissions. Existing tag/data privileges do not grant Domain management or discovery.</li>
+<li>See <a href="/docs/2.0.0/manage-domains-in-gravitino">Manage domains</a> for the workflow and
+<a href="/docs/2.0.0/how-to-upgrade">Upgrade Gravitino</a> for the database upgrade procedure.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="audit-client-address-behind-a-reverse-proxy">Audit client address behind a reverse proxy<a href="#audit-client-address-behind-a-reverse-proxy" class="hash-link" aria-label="Direct link to Audit client address behind a reverse proxy" title="Direct link to Audit client address behind a reverse proxy">​</a></h3>
+<ul>
+<li>Gravitino 1.3 used the first <code>X-Forwarded-For</code> entry as the audit client address whenever
+the header was present. The server now ignores <code>X-Forwarded-For</code> unless the request comes from
+a proxy listed in <code>trustedProxies</code>.</li>
+<li>If the Gravitino server, the Iceberg REST service, or the Lance REST service runs behind a load
+balancer, ingress controller, or other reverse proxy, set
+<code>gravitino.server.webserver.trustedProxies</code>, <code>gravitino.iceberg-rest.trustedProxies</code>, or
+<code>gravitino.lance-rest.trustedProxies</code> to the proxy addresses. Without it, the audit log records
+the proxy address instead of the client address.</li>
+<li>IPv6 client addresses in audit events are now recorded in compressed form without brackets,
+for example <code>::1</code> instead of <code>[0:0:0:0:0:0:0:1]</code>. Update log queries or parsers that match the
+old form.</li>
+<li>List only the proxies. Trusting a range that untrusted clients can also connect from, such as a
+whole Kubernetes pod CIDR, lets those clients choose the recorded address again. See
+<a href="/docs/2.0.0/gravitino-server-config#http-server">HTTP Server</a>.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="kafka-catalog-client-upgrade">Kafka catalog client upgrade<a href="#kafka-catalog-client-upgrade" class="hash-link" aria-label="Direct link to Kafka catalog client upgrade" title="Direct link to Kafka catalog client upgrade">​</a></h3>
+<ul>
+<li>
+<p>The Kafka catalog now ships the Kafka client 3.9.2 instead of 3.4.0. The <code>gravitino.bypass.</code>
+properties are passed to this client, so check them against the
+<a href="https://kafka.apache.org/39/configuration/admin-configs/" target="_blank" rel="noopener noreferrer">Kafka Admin Configs</a>.</p>
+</li>
+<li>
+<p>The Kafka catalog rejects <code>gravitino.bypass.config.providers</code> and every
+<code>gravitino.bypass.config.providers.*</code> property (for example <code>.class</code> and <code>.param.*</code>), each on its
+own. Kafka 3.5 added an environment variable config provider, and any provider can read the
+Gravitino server&#x27;s own environment or files. In 1.3, the file and directory providers could be
+used through these properties. After the upgrade:</p>
+<ul>
+<li>Creating, testing, or altering a catalog with any of them is rejected with an error that names
+them. This includes values from <code>kafka.conf</code> (<code>catalogs/kafka/conf/kafka.conf</code>, or
+<code>&lt;package&gt;/conf/kafka.conf</code> for a catalog with a custom <code>package</code> property), so one provider
+property in a <code>kafka.conf</code> file blocks the creation of every Kafka catalog that uses that file.</li>
+<li>An existing catalog that still has any of them fails on schema and topic operations and on
+<code>testConnection</code> until they are removed.</li>
+</ul>
+</li>
+<li>
+<p><code>kafka.conf</code> values are copied into the properties of each catalog when it is created. Editing
+or removing the file later does not change existing catalogs, which must be updated with
+<code>alterCatalog</code>.</p>
+</li>
+<li>
+<p>Before upgrading, while still on 1.3, take an inventory:</p>
+<ol>
+<li>List every Kafka catalog and every <code>kafka.conf</code> file that has
+<code>gravitino.bypass.config.providers</code> or any <code>gravitino.bypass.config.providers.*</code> property.
+Check the default <code>catalogs/kafka/conf/kafka.conf</code> and the <code>&lt;package&gt;/conf/kafka.conf</code> of
+each Kafka catalog that sets a custom <code>package</code> property. Include catalogs that have only
+<code>gravitino.bypass.config.providers.*</code> keys: they must be removed even when nothing refers to
+them.</li>
+<li>Read the provider aliases from <code>gravitino.bypass.config.providers</code>. Its value is a
+comma-separated list of aliases chosen by the operator, for example <code>file</code>, <code>env</code>, or
+<code>fileProvider</code>. For each alias, search the property values for <code>${&lt;alias&gt;:...}</code> references.
+Searching only for <code>${file:</code>, <code>${directory:</code>, or <code>${env:</code> misses custom aliases. See
+<a href="https://kafka.apache.org/39/configuration/configuration-providers/" target="_blank" rel="noopener noreferrer">Kafka configuration providers</a>.</li>
+<li>For each reference, record the catalog property and whether it is a credential. For a
+non-sensitive setting, record the value it resolves to. For a credential, record the secret
+source or its locator (the provider and its attributes) instead of the value, so that no
+credential is copied into the inventory.</li>
+</ol>
+</li>
+<li>
+<p>Before starting the 2.0 server, update each <code>kafka.conf</code> file found in step 1:</p>
+<ul>
+<li>Remove all provider properties.</li>
+<li>Replace every non-sensitive <code>${&lt;alias&gt;:...}</code> reference with the value it resolved to, for
+example a timeout. Removing only the provider properties leaves the reference unresolved,
+and a new catalog inherits the literal <code>${...}</code> text. A numeric option such as
+<code>gravitino.bypass.request.timeout.ms</code> then fails to connect because the Kafka client cannot
+parse it. A string option such as <code>gravitino.bypass.metrics.context.region</code> is kept as the
+literal placeholder and a connection test can still succeed, so replace every reference even
+when the connection test passes.</li>
+<li>Remove every credential-bearing setting from the file and bind it per catalog after the
+upgrade (see below). Keep only non-sensitive defaults in this file, because its values become
+catalog properties that can be returned by the REST API.</li>
+</ul>
+</li>
+<li>
+<p>After upgrading to 2.0, update each affected catalog with one <code>alterCatalog</code> call that removes
+all of its provider properties and replaces every reference. An <code>alterCatalog</code> call that leaves
+any provider property in place is rejected, including a comment-only change. Until this update,
+the catalog cannot run Kafka operations, so apply it right after the upgrade.</p>
+<ul>
+<li>Set a non-sensitive value, such as a timeout, as a literal value.</li>
+<li>Do not set a credential as a literal value. Bypass properties can be returned in plaintext by
+the REST API: Gravitino masks only keys that match the
+<a href="/docs/2.0.0/gravitino-server-config#sensitive-property-key-matching">sensitive key keywords</a>. With
+the default keywords, a password inside <code>gravitino.bypass.sasl.jaas.config</code> is returned
+unchanged, while <code>gravitino.bypass.ssl.truststore.password</code> is masked. Changing
+<code>gravitino.secret.sensitiveKeyKeywords</code> replaces the default list, so check the server
+configuration. With a Gravitino secret provider configured, bind the whole property in the same
+call. Use <code>CatalogChange.setSecretBinding</code> (REST update type <code>setSecretBinding</code>) with a provider
+that supports versioned writes. With a provider that only builds external references, that call
+fails and leaves the catalog unable to run Kafka operations, so use
+<code>CatalogChange.setSecretReference</code> (REST update type <code>setSecretReference</code>) with an external
+secret that holds the whole property value. Use the locator recorded during the inventory.
+Neither <code>setSecretBinding</code> nor <code>setSecretReference</code> is available in the 1.3 client or REST API.</li>
+</ul>
+</li>
+<li>
+<p>The Kafka catalog sets two Kafka client defaults in the server JVM, unless the properties are
+already set with <code>-D</code>: <code>org.apache.kafka.automatic.config.providers=none</code>, which rejects every
+<code>config.providers</code> class unless it is listed in that property with <code>-D</code>, and an empty
+<code>org.apache.kafka.sasl.oauthbearer.allowed.urls</code>. Both are JVM-wide, so every Kafka client in the
+server JVM reads them if its Kafka version supports the property, including a server plugin that
+uses a config provider or OAUTHBEARER. A plugin that ships Kafka 3.4.0 reads neither property. The
+defaults are set when Gravitino first initializes Kafka catalog operations, including a connection
+test before a catalog is created, not when the server starts. If a plugin&#x27;s Kafka client supports
+either property and needs a different value, set that property on the server JVM at startup.</p>
+</li>
+<li>
+<p>Kafka catalogs whose <code>sasl.login.callback.handler.class</code> is Kafka&#x27;s
+<code>org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginCallbackHandler</code> or its legacy
+subclass <code>org.apache.kafka.common.security.oauthbearer.secured.OAuthBearerLoginCallbackHandler</code>
+fetch a token from <code>sasl.oauthbearer.token.endpoint.url</code>. With the empty allowlist they fail to
+connect after the upgrade. Before upgrading, add the token endpoint URL of each such catalog to
+the allowlist in <code>JAVA_OPTS</code>, for example in <code>conf/gravitino-env.sh</code>:</p>
+<div class="language-shell codeBlockContainer_YcmA theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_da5Y"><pre tabindex="0" class="prism-code language-shell codeBlock_mVJ0 thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_J3Kh"><span class="token-line" style="color:#bfc7d5"><span class="token plain">JAVA_OPTS+=&quot; -Dorg.apache.kafka.sasl.oauthbearer.allowed.urls=https://idp.example.com/oauth2/token&quot;</span><br></span></code></pre><div class="buttonGroup_Z0l8"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_lo7J" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_Fb_f"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon__zC5"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Each entry must equal <code>sasl.oauthbearer.token.endpoint.url</code> exactly, with no prefix or
+trailing-slash tolerance. All Kafka catalogs share this one property, so list several endpoints in
+one comma-separated value. See
+<a href="/docs/2.0.0/kafka-catalog#kafka-client-jvm-settings">Kafka Client JVM Settings</a> for the multi-endpoint
+example and for which child processes receive the option. Catalogs whose login handler creates the
+token itself, such as the AWS MSK IAM handler, need no change.</p>
+</li>
+<li>
+<p>Listing a provider class in <code>org.apache.kafka.automatic.config.providers</code> does not make a Kafka
+catalog accept <code>gravitino.bypass.config.providers</code>. Remove it and its subkeys from every catalog
+as described above.</p>
+</li>
+<li>
+<p>The Kafka 3.9 client rejects <code>com.sun.security.auth.module.LdapLoginModule</code> in JAAS
+configurations by default. <code>JndiLoginModule</code> was already rejected by the 3.4 client. Check both
+the <code>sasl.jaas.config</code> of each Kafka catalog and the <code>KafkaClient</code> entry in the file named by the
+Gravitino JVM property <code>java.security.auth.login.config</code>, because a catalog without
+<code>sasl.jaas.config</code> falls back to that entry. Catalogs that use <code>LdapLoginModule</code> fail to connect
+after the upgrade, so switch them to another login module. Do not override the
+<code>org.apache.kafka.disallowed.login.modules</code> JVM property to re-enable it: the override replaces
+the default blocklist for every Kafka catalog in the Gravitino JVM, and everyone who can supply
+Kafka JAAS settings could then select the module.</p>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="python-client-gvfs-dependencies-are-optional">Python client GVFS dependencies are optional<a href="#python-client-gvfs-dependencies-are-optional" class="hash-link" aria-label="Direct link to Python client GVFS dependencies are optional" title="Direct link to Python client GVFS dependencies are optional">​</a></h3>
+<p><code>pip install apache-gravitino</code> now installs only the metadata client. The GVFS (fsspec) and
+storage backend dependencies moved to optional extras, so code that uses
+<code>gravitino.filesystem.gvfs</code> fails to import them after the upgrade unless an extra is installed.
+Install the extra that matches your storage:</p>
+<ul>
+<li><code>apache-gravitino[gvfs]</code>: shared GVFS dependencies only, for local <code>file://</code> filesets.</li>
+<li><code>apache-gravitino[hdfs]</code>, <code>[s3]</code>, <code>[gcs]</code>, <code>[oss]</code>, or <code>[azure]</code>: GVFS plus one storage backend.</li>
+<li><code>apache-gravitino[storage]</code>: GVFS plus all storage backends, matching what the 1.3 client
+installed by default.</li>
+</ul>
+<div class="language-shell codeBlockContainer_YcmA theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_da5Y"><pre tabindex="0" class="prism-code language-shell codeBlock_mVJ0 thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_J3Kh"><span class="token-line" style="color:#bfc7d5"><span class="token plain">pip install &quot;apache-gravitino[storage]&quot;</span><br></span></code></pre><div class="buttonGroup_Z0l8"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_lo7J" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_Fb_f"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon__zC5"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>See <a href="/docs/2.0.0/how-to-use-gravitino-python-client#python-client-api">Python Client</a> for details.</p>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="policies-are-selected-through-tags">Policies are selected through tags<a href="#policies-are-selected-through-tags" class="hash-link" aria-label="Direct link to Policies are selected through tags" title="Direct link to Policies are selected through tags">​</a></h3>
+<ul>
+<li>Direct policy associations with metadata objects are no longer read or written at runtime.
+Use the offline migration command below to convert existing bindings to <code>object → hidden tag → policy</code>.
+It uses the existing tables and requires no additional schema changes.</li>
+<li>The tool assigns each policy&#x27;s hidden tag to the objects with historical direct bindings.
+It preserves assignments on both parents and children, so descendant inheritance and direct-match
+flags remain unchanged. Hidden tag names use <code>gravitino_hidden_{policyId}</code> and survive policy renames.</li>
+<li>Hidden tags have no assignment values and select the policy by tag presence. REST APIs hide
+these tags and prevent users from modifying them. Use visible business tags for future scope changes.</li>
+<li>Object policy lookup at <code>GET /api/metalakes/{metalake}/objects/{type}/{fullName}/policies</code>
+remains available, but now returns enabled policies matching the object&#x27;s effective tags.
+A policy matching through multiple tags appears once. With <code>details=true</code>, <code>inherited</code> is
+true only if the matching tag assignments are inherited. Disabled policies remain associated
+with tags but do not appear in object policy results.</li>
+<li>In Gravitino 1.3, disabling a policy was advisory and did not change what consumers received.
+Object policy lookup now excludes disabled policies. Before upgrading, inventory disabled
+policies and re-enable any that consumers must continue to receive.</li>
+<li>The legacy <code>supportedObjectTypes</code> field no longer filters object policy lookup. Consumers
+must decide which policy types they can use. For example, TMS should consume the built-in
+compaction policy type from each table&#x27;s resolved policies.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="rest-and-client-api-changes">REST and client API changes<a href="#rest-and-client-api-changes" class="hash-link" aria-label="Direct link to REST and client API changes" title="Direct link to REST and client API changes">​</a></h3>
+<table><thead><tr><th>Previous API or call</th><th>Migration</th></tr></thead><tbody><tr><td><code>POST /objects/{type}/{fullName}/policies</code></td><td>Associate the policy with a tag using <code>POST /tags/{tag}/policies/{policy}</code>, then assign the tag using <code>POST /objects/{type}/{fullName}/tags</code>.</td></tr><tr><td><code>GET /objects/{type}/{fullName}/policies/{policy}</code></td><td>List resolved policies with <code>GET /objects/{type}/{fullName}/policies?details=true</code> and select the policy by name.</td></tr><tr><td><code>GET /policies/{policy}/objects</code></td><td>Use <code>GET /policies/{policy}/tags</code> to inspect tag associations. It does not list every object reached through those tags.</td></tr><tr><td>Java <code>supportsPolicies().associatePolicies(...)</code> and <code>getPolicy(...)</code></td><td>Use <code>GravitinoClient.addPolicyForTag(...)</code> and tag assignment APIs for writes; use <code>supportsPolicies().listPolicies()</code> or <code>listPolicyInfos()</code> for reads.</td></tr><tr><td>Java <code>Policy.associatedObjects()</code></td><td>List tag associations with <code>GravitinoClient.listTagAssociationsForPolicy(...)</code>, then inspect affected objects separately.</td></tr></tbody></table>
+<p>Paths in this table are relative to <code>/api/metalakes/{metalake}</code>. A policy-to-tag association
+requires a selector. <code>ALL_VALUES</code> matches tag presence, including an assignment without a
+value; <code>TAG_VALUE</code> matches when one effective tag assignment value equals the selector value.
+To change an existing selector, remove the association and add it again. See
+<a href="/docs/2.0.0/manage-policies-in-gravitino#policy-to-tag-associations">Manage Policies</a> for REST and Java
+examples.</p>
+<p>The Python client can manage tag assignments but does not provide policy APIs. Use REST for
+policy-to-tag association changes.</p>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="tag-assignment-values-and-inheritance">Tag assignment values and inheritance<a href="#tag-assignment-values-and-inheritance" class="hash-link" aria-label="Direct link to Tag assignment values and inheritance" title="Direct link to Tag assignment values and inheritance">​</a></h3>
+<ul>
+<li>Existing string-based tag assignments remain supported. Use the v2
+<code>application/vnd.gravitino.v2+json</code> request when adding or removing a tag-value pair.
+A tag can have no value, one value, or multiple values.</li>
+<li>Allowed values are chosen when a tag is created and cannot be changed later. Plan the
+constraint before using a <code>TAG_VALUE</code> selector.</li>
+<li>Resolution uses the nearest assignment for a tag name. A direct assignment replaces all
+inherited values, and a nearer ancestor overrides a farther one. For example,
+<code>data_domain=risk</code> on a schema overrides <code>data_domain=finance</code> on its catalog for every table
+in that schema, so a <code>TAG_VALUE(&quot;finance&quot;)</code> association no longer matches those tables. A
+hidden migration tag matching presence avoids this interaction.</li>
+</ul>
+<p>See <a href="/docs/2.0.0/manage-tags-in-gravitino#create-a-tag-with-a-value-constraint">Manage Tags</a>
+for tag creation and value assignment examples.</p>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="authorization-ui-and-consumers">Authorization, UI, and consumers<a href="#authorization-ui-and-consumers" class="hash-link" aria-label="Direct link to Authorization, UI, and consumers" title="Direct link to Authorization, UI, and consumers">​</a></h3>
+<ul>
+<li>The offline tool uses the metadata database credentials from the server configuration.
+Run it only while every server using that database is stopped. It does not start the server,
+run schema upgrades, or expose a direct-binding REST or client API. Normal policy-to-tag
+operations retain their existing authorization requirements.</li>
+<li>Read-only inspection requires <code>VIEW_TAG</code> or <code>APPLY_TAG</code> for tags and <code>VIEW_POLICY</code> or
+<code>APPLY_POLICY</code> for policies. Object policy results include only policies visible to the caller;
+use an account with the same policy visibility when comparing results before and after migration.</li>
+<li>The current web UI still displays direct policy controls that call the removed
+object-policy write API. Use REST or Java for policy-to-tag associations during migration.</li>
+<li>Update TMS and other policy consumers to read the resolved object policy list. Confirm the
+expected policy appears on representative tables before resuming maintenance jobs.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_YoAu" id="offline-policy-binding-migration">Offline policy binding migration<a href="#offline-policy-binding-migration" class="hash-link" aria-label="Direct link to Offline policy binding migration" title="Direct link to Offline policy binding migration">​</a></h3>
+<p>The distribution includes <code>bin/migrate-policy-bindings.sh</code>. It reads <code>gravitino.conf</code> from
+<code>GRAVITINO_CONF_DIR</code> (default: <code>$GRAVITINO_HOME/conf</code>) and connects to the configured metadata
+store. H2, MySQL, and PostgreSQL are supported; use the same JDBC driver as the server.</p>
+<ol>
+<li>
+<p>Record representative policy results, stop all servers sharing the metadata database, pause
+policy consumers, and back up the database.</p>
+</li>
+<li>
+<p>Run the command from the new distribution:</p>
+<div class="language-shell codeBlockContainer_YcmA theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_da5Y"><pre tabindex="0" class="prism-code language-shell codeBlock_mVJ0 thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_J3Kh"><span class="token-line" style="color:#bfc7d5"><span class="token plain">bin/migrate-policy-bindings.sh</span><br></span></code></pre><div class="buttonGroup_Z0l8"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_lo7J" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_Fb_f"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon__zC5"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Each policy migrates in one transaction: create or reuse its hidden tag, copy its direct object
+assignments with their audit information, verify the replacements, then soft-delete the legacy
+rows. A missing or incorrect policy-to-tag relation fails verification and leaves the legacy
+bindings active. No tables, columns, or indexes are added.
+Bindings whose policy, metalake, or target object is missing or deleted are logged and left
+active. Other valid bindings still migrate. The final summary reports migrated bindings,
+skipped owners and bindings, missing-object bindings, failed policies, and unprocessed policies.
+Skipped bindings alone do not cause a nonzero exit code. A final WARN reports their counts:
+the new server reads tag-based associations and does not read these retained legacy rows.
+Review the logged IDs before completing the upgrade; a successful exit does not mean all
+legacy bindings were migrated.</p>
+</li>
+<li>
+<p>If a policy fails, its changes roll back and other policies are still attempted. Any failed
+policy makes the command exit unsuccessfully after printing the summary. If rollback itself
+fails, processing stops and the summary reports how many policies were not attempted.
+Keep all servers and policy consumers stopped on failure or interruption. Fix the reported cause
+and rerun the same command: completed policies remain committed, while unfinished policies are
+retried from their active legacy rows. A partially migrated
+database is only an offline intermediate state, not a deployment to start serving requests.
+Restore the backup only when abandoning or rolling back the upgrade.
+A <code>Hidden tag name collision</code> error identifies the policy and tag and rolls back that policy. If an
+existing user tag occupies <code>gravitino_hidden_{policyId}</code>, restore the pre-upgrade backup, run
+the old server version, and rename that user tag to a name outside <code>gravitino_hidden_</code> through
+the tag API. Stop the old servers, take a fresh backup, and repeat the upgrade and migration.
+Renaming preserves the tag&#x27;s assignments. If the conflicting tag is a damaged server-managed
+tag, restore a known-good backup and investigate the corruption before retrying. Do not delete
+legacy bindings or overwrite the conflicting tag to force migration to finish.</p>
+</li>
+<li>
+<p>Start the server and compare resolved policy names and <code>inherited</code> values on representative
+objects and descendants. Check disabled policies and existing business tag associations before
+resuming consumers.</p>
+</li>
+</ol>
+<p>Migrated policies retain their normal lifecycle: disabling a policy suspends its effect, and
+removing it cleans up its hidden tag and assignments. Keep the database backup until the deployment
+is stable. For rollback, stop the new server and restore the complete pre-upgrade backup using
+<a href="/docs/2.0.0/how-to-upgrade#rollback-if-upgrade-fails">Upgrade Gravitino</a>.</p></div></div></div><div class="row"><div class="col col--12"><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"><a href="https://github.com/apache/gravitino-site/tree/main/docs/migration-guide.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_gyAl" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_hKGD"></div></div></footer></div></div></article><div class="row"><div class="col col--12"><nav class="pagination-nav docusaurus-mt-lg" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/2.0.0/how-to-upgrade"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">How to upgrade</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/2.0.0/glossary"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Glossary</div></a></nav></div></div></div></div><div class="col col--3"><div class="tableOfContents_gKTj thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#upgrading-from-gravitino-13-to-20" class="table-of-contents__link toc-highlight">Upgrading from Gravitino 1.3 to 2.0</a><ul><li><a href="#external-catalog-re-registration" class="table-of-contents__link toc-highlight">External catalog re-registration</a></li><li><a href="#domains" class="table-of-contents__link toc-highlight">Domains</a></li><li><a href="#audit-client-address-behind-a-reverse-proxy" class="table-of-contents__link toc-highlight">Audit client address behind a reverse proxy</a></li><li><a href="#kafka-catalog-client-upgrade" class="table-of-contents__link toc-highlight">Kafka catalog client upgrade</a></li><li><a href="#python-client-gvfs-dependencies-are-optional" class="table-of-contents__link toc-highlight">Python client GVFS dependencies are optional</a></li><li><a href="#policies-are-selected-through-tags" class="table-of-contents__link toc-highlight">Policies are selected through tags</a></li><li><a href="#rest-and-client-api-changes" class="table-of-contents__link toc-highlight">REST and client API changes</a></li><li><a href="#tag-assignment-values-and-inheritance" class="table-of-contents__link toc-highlight">Tag assignment values and inheritance</a></li><li><a href="#authorization-ui-and-consumers" class="table-of-contents__link toc-highlight">Authorization, UI, and consumers</a></li><li><a href="#offline-policy-binding-migration" class="table-of-contents__link toc-highlight">Offline policy binding migration</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright"><div>
+      <p>
+        Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0. <br>
+        Apache Gravitino, the names of other Apache projects, and the ASF logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries.
+      </p>
+      </div></div></div></div></footer></div>
+</body>
+</html>
