@@ -1,0 +1,6 @@
+gravitino.rest.rest\_utils.encode\_domain\_path\_segment
+========================================================
+
+.. currentmodule:: gravitino.rest.rest_utils
+
+.. autofunction:: encode_domain_path_segment

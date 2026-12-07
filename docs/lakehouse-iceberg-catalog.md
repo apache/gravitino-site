@@ -38,7 +38,7 @@ Mixing Iceberg JARs from different versions on the client classpath is not compa
 - Supports DDL operations for Iceberg schemas and tables.
 - Doesn't support snapshot or table management operations.
 - Supports multi storage, including S3, GCS, ADLS, OSS and HDFS.
-- Supports Kerberos or simple authentication for Iceberg catalog with Hive backend.
+- Supports Kerberos or simple authentication for warehouse storage access on HDFS for Hive and JDBC catalog backends.
 - Supports table metadata cache.
 
 ### Catalog Properties
@@ -57,10 +57,31 @@ If you are using the Gravitino with Trino, you can pass the Trino Iceberg connec
 
 If you are using the Gravitino with Spark, you can pass the Spark Iceberg connector configuration using prefix `spark.bypass.`. For example, using `spark.bypass.io-impl` to pass the `io-impl` to the Spark Iceberg connector in Spark runtime.
 
+#### Identifier Case Behavior
+
+For `catalog-backend=hive`, schema, table, and view identifiers are case-insensitive; you can use any casing.
+
+For `catalog-backend=rest`, always use the same identifier casing that was used when the object was first registered. Loading the same object with different casing is rejected.
+
+:::caution
+After upgrading, if loading an existing mixed-case object reports a retained identifier conflict,
+Gravitino does not support metadata-only unregister of an individual external object. Use this
+catalog-wide recovery procedure:
+
+1. Have an administrator [force-drop the Gravitino catalog](./manage-catalogs-and-schemas.md#drop-a-catalog).
+   This deletes every Gravitino registration and its privileges, tags, and other relationships in
+   the catalog. It does not drop the Iceberg namespaces, tables, views, or physical data.
+2. Recreate the Gravitino catalog and load the objects again. Keep the existing
+   `gravitino.identifier` properties; deleted registrations do not block new imports.
+3. Reapply any privileges, tags, or other governance relationships that the new registrations need.
+
+A source identifier can have only one active Gravitino registration. Coordinate with other
+Gravitino catalogs that share the external source before resetting a catalog.
+:::
 
 #### JDBC Backend
 
-If you are using JDBC backend, you must provide properties like `jdbc-user`, `jdbc-password` and `jdbc-driver`.
+If you are using JDBC backend, you must provide properties like `jdbc-user`, `jdbc-password` and `jdbc-driver`. Use `jdbc-user` and `jdbc-password` for the JDBC metadata store connection. When the warehouse is on Kerberos-secured HDFS, set `authentication.type` to `kerberos` and configure the Kerberos properties in [Catalog Backend Security](#catalog-backend-security).
 
 | Property name     | Description                                                                                             | Default value | Required |
 |-------------------|---------------------------------------------------------------------------------------------------------|---------------|----------|
@@ -74,6 +95,23 @@ If you have a JDBC Iceberg catalog prior, you must set `catalog-backend-name` to
 :::caution
 Download the corresponding JDBC driver and place it to the `catalogs/lakehouse-iceberg/libs` directory If you are using JDBC backend.
 If you are using multiple JDBC catalog backends, setting `jdbc-initialize` to true may not take effect for RDMS like `Mysql`, you should create Iceberg meta tables explicitly.
+You can initialize the metadata tables using the scripts provided in the `${GRAVITINO_HOME}/scripts/` directory:
+
+- MySQL: `${GRAVITINO_HOME}/scripts/mysql/iceberg-jdbc-schema-mysql.sql`
+- PostgreSQL: `${GRAVITINO_HOME}/scripts/postgresql/iceberg-jdbc-schema-postgresql.sql`
+- H2: `${GRAVITINO_HOME}/scripts/h2/iceberg-jdbc-schema-h2.sql`
+
+For example:
+
+```bash
+# MySQL
+mysql -h <host> -u <username> -p <database> < ${GRAVITINO_HOME}/scripts/mysql/iceberg-jdbc-schema-mysql.sql
+
+# PostgreSQL
+psql -h <host> -U <username> -d <database> -f ${GRAVITINO_HOME}/scripts/postgresql/iceberg-jdbc-schema-postgresql.sql
+```
+
+When using H2, the JDBC connection URL must include `;DATABASE_TO_LOWER=TRUE` (e.g., `jdbc:h2:<path>;DATABASE_TO_LOWER=TRUE`). By default, H2 converts unquoted identifiers to uppercase, whereas Iceberg looks up metadata in lowercase. Without `DATABASE_TO_LOWER=TRUE`, Iceberg fails to detect existing columns such as `iceberg_type` and attempts an `ALTER TABLE`, which fails if the database user only has DML permissions.
 :::
 
 #### REST Catalog Backend
@@ -87,6 +125,12 @@ The following properties tune REST backend behavior:
 | `data-access`                       | Data access mode for REST catalog backend. Supported values are `vended-credentials` and `remote-signing`. | (none)        | No       |
 | `rest-client-connection-timeout-ms` | The HTTP connection timeout in milliseconds for requests to the REST catalog backend.                      | 10000         | No       |
 | `rest-client-socket-timeout-ms`     | The HTTP socket timeout in milliseconds for requests to the REST catalog backend.                          | 60000         | No       |
+| `rest-backend-auth-type`           | How the REST backend authenticates to the remote catalog: `user-token` forwards the calling user's token, `service-account` connects with `rest-backend-token` or `rest-backend-credential` and authorizes every request in Gravitino. | user-token    | No       |
+| `rest-backend-token`               | Static bearer token for a `service-account` connection. Hidden from catalog responses.                     | (none)        | No       |
+| `rest-backend-credential`          | OAuth2 client credential (`client_id:client_secret`) for a `service-account` connection. Hidden from catalog responses. | (none)        | No       |
+| `rest-backend-oauth2-server-uri`   | OAuth2 token endpoint for `rest-backend-credential`.                                                       | (none)        | No       |
+| `rest-backend-scope`               | OAuth2 scope requested with `rest-backend-credential`.                                                     | (none)        | No       |
+| `rest-backend-storage-credential-source`  | Who issues storage credentials through the Iceberg REST service: `remote` passes through the remote catalog's credentials, `local` issues them through this catalog's `credential-providers`. A `service-account` connection always uses `local`, regardless of this setting. | remote        | No       |
 
 - `vended-credentials`: request credential vending from the Iceberg REST server.
 - `remote-signing`: Gravitino doesn't support this mode yet.
@@ -125,6 +169,34 @@ on the URI scheme:
 - To override the default, explicitly configure `io-impl`.
 - Ensure that the corresponding storage bundle is available in the Iceberg catalog classpath.
 
+Catalogs with a remote warehouse reject client-supplied local filesystem locations, including
+`file:` URIs and paths without a scheme, with HTTP 400. This applies to table and view creation
+(including staged table creation), registration, location updates, namespace locations, and the
+`write.metadata.path` and `write.data.path` properties. An existing local namespace location is
+also rejected when a create request inherits it. ResolvingFileIO still permits locations on
+different remote storage systems, such as S3 and GCS, in the same catalog. Catalogs whose warehouse
+is a local path or `file:` URI retain local filesystem support for development and testing.
+
+With Iceberg REST authorization enabled, an explicit table location on create (including staged
+create), registration, or a `set-location` commit requires load access to every existing table
+whose location overlaps it. Equal, parent, and child directories overlap; names such as `table`
+and `table2` do not. Destination create and overwrite privileges are checked first, and denied
+source checks return 403 without disclosing the source table's name. A default-location create
+does not add a source scan. Filesystem dot segments and repeated separators are normalized for
+comparison; object-store keys retain their literal path segments.
+
+For JDBC backends, source discovery uses a single query of current metadata pointers and infers
+locations from the standard `<table-location>/metadata/<file>` layout. This lookup does not read
+other tables' metadata files and does not use a cross-request cache. Custom metadata layouts,
+including arbitrary `write.metadata.path` values, are outside this lookup's supported layout.
+Registration also preserves exact current metadata-pointer matching, including pointers outside
+the standard layout. This identity check does not provide complete overlap detection for custom
+layouts. Source discovery compares storage locations and metadata pointers rather than table
+UUIDs; register-overwrite still preserves the destination table UUID. Backends without bulk
+pointer lookup retain namespace discovery. Metadata read failures on that fallback path are
+propagated; only tables proven to have disappeared are skipped. Database lookup failures are
+also propagated, and destination authorization remains required.
+
 Supports using static access-key-id and secret-access-key to access S3 data.
 
 | Configuration item     | Description                                                                                                                                                                                                         | Default value                           | Required |
@@ -161,6 +233,7 @@ Gravitino Iceberg REST service supports using static access-key-id and secret-ac
 | `oss-endpoint`          | The endpoint of Aliyun OSS service.                                                                                             | (none)                                  | No       |
 
 For other Iceberg OSS properties not managed by Gravitino like `client.security-token`, you could config it directly by `gravitino.bypass.client.security-token`.
+See [Catalog Properties Configuration](./gravitino-server-config.md#catalog-properties-configuration) for credential leakage risks when passing credentials or security tokens through `gravitino.bypass.` properties.
 
 :::info
 Please set the `warehouse` parameter to `oss://{bucket_name}/${prefix_name}`. Additionally, download the [Gravitino Iceberg Aliyun bundle](https://mvnrepository.com/artifact/org.apache.gravitino/gravitino-iceberg-aliyun-bundle) and place it in the `catalogs/lakehouse-iceberg/libs/` directory.
@@ -220,6 +293,7 @@ For other storages that are not managed by Gravitino directly, you can manage th
 | `io-impl`          | The IO implementation for `FileIO` in Iceberg. Use the fully qualified class name to override the default implementation. | `org.apache.iceberg.io.ResolvingFileIO` | No       |
 
 To pass custom properties such as `security-token` to your custom `FileIO`, you can directly configure it by `gravitino.bypass.security-token`. `security-token` will be included in the properties when the initialize method of `FileIO` is invoked.
+See [Catalog Properties Configuration](./gravitino-server-config.md#catalog-properties-configuration) for credential leakage risks when passing credentials or security tokens through `gravitino.bypass.` properties.
 
 :::info
 Please set the `warehouse` parameter to `{storage_prefix}://{bucket_name}/${prefix_name}`. Additionally, download corresponding jars in the `catalogs/lakehouse-iceberg/libs/` directory.
@@ -227,17 +301,17 @@ Please set the `warehouse` parameter to `{storage_prefix}://{bucket_name}/${pref
 
 #### Catalog Backend Security
 
-Users can use the following properties to configure the security of the catalog backend if needed. For example, if you are using a Kerberos Hive catalog backend, you must set `authentication.type` to `Kerberos` and provide `authentication.kerberos.principal` and `authentication.kerberos.keytab-uri`.
+Users can use the following properties to configure warehouse storage security when needed. For example, if you are using a Hive or JDBC catalog backend with a Kerberos-secured HDFS warehouse, set `authentication.type` to `kerberos` and provide `authentication.kerberos.principal` and `authentication.kerberos.keytab-uri`. For JDBC backend, JDBC username/password authentication for the metadata store is configured separately via `jdbc-user` and `jdbc-password`.
 
-| Property name                                      | Description                                                                                                                                                                                                                                      | Default value | Required                                                                                                                                                             |
-|----------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `authentication.type`                              | The type of authentication for Iceberg catalog backend. This configuration only applicable for for Hive backend, and only supports `Kerberos`, `simple` currently. As for JDBC backend, only username/password authentication was supported now. | `simple`      | No                                                                                                                                                                   |
-| `authentication.impersonation-enable`              | Whether to enable impersonation for the Iceberg catalog                                                                                                                                                                                          | `false`       | No                                                                                                                                                                   |
-| `hive.metastore.sasl.enabled`                      | Whether to enable SASL authentication protocol when connect to Kerberos Hive metastore. This is a raw Hive configuration                                                                                                                         | `false`       | No, This value should be true in most case(Some will use SSL protocol, but it rather rare) if the value of `gravitino.iceberg-rest.authentication.type` is Kerberos. |
-| `authentication.kerberos.principal`                | The principal of the Kerberos authentication                                                                                                                                                                                                     | (none)        | required if the value of `authentication.type` is Kerberos.                                                                                                          |
-| `authentication.kerberos.keytab-uri`               | The URI of The keytab for the Kerberos authentication.                                                                                                                                                                                           | (none)        | required if the value of `authentication.type` is Kerberos.                                                                                                          |
-| `authentication.kerberos.check-interval-sec`       | The check interval of Kerberos credential for Iceberg catalog.                                                                                                                                                                                   | 60            | No                                                                                                                                                                   |
-| `authentication.kerberos.keytab-fetch-timeout-sec` | The fetch timeout of retrieving Kerberos keytab from `authentication.kerberos.keytab-uri`.                                                                                                                                                       | 60            | No                                                                                                                                                                   |
+| Property name                                      | Description                                                                                                             | Default value | Required                                                                                                                     |
+|----------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------|
+| `authentication.type`                              | The authentication type for HDFS warehouse access. Supports `kerberos` and `simple` for Hive and JDBC catalog backends. | `simple`      | No                                                                                                                           |
+| `authentication.impersonation-enable`              | Whether to enable impersonation for the Iceberg catalog.                                                                | `false`       | No                                                                                                                           |
+| `hive.metastore.sasl.enabled`                      | Whether to enable SASL when connecting to a Kerberos Hive Metastore. This is a raw Hive configuration.                  | `false`       | No. Set to true in most cases when `authentication.type` is `kerberos` (some deployments use SSL instead, but that is rare). |
+| `authentication.kerberos.principal`                | The principal for Kerberos authentication.                                                                              | (none)        | Yes, if `authentication.type` is `kerberos`.                                                                                 |
+| `authentication.kerberos.keytab-uri`               | The URI of the keytab for Kerberos authentication.                                                                      | (none)        | Yes, if `authentication.type` is `kerberos`.                                                                                 |
+| `authentication.kerberos.check-interval-sec`       | The check interval of Kerberos credential for the Iceberg catalog.                                                      | 60            | No                                                                                                                           |
+| `authentication.kerberos.keytab-fetch-timeout-sec` | The fetch timeout for retrieving Kerberos keytab from `authentication.kerberos.keytab-uri`.                             | 60            | No                                                                                                                           |
 
 #### Table Metadata Cache
 
@@ -256,7 +330,7 @@ Gravitino provides the build-in `org.apache.gravitino.iceberg.common.cache.Local
 Refer to [Manage Catalogs and Schemas](./manage-catalogs-and-schemas.md#catalog-operations) for more details.
 
 :::note
-Sensitive catalog properties such as `jdbc-password`, `s3-access-key-id`, `s3-secret-access-key`, `oss-access-key-id`, and `oss-secret-access-key` are hidden from the load catalog response (`jdbc-user` is returned in plaintext). Use the [credential vending API](security/credential-vending.md) to retrieve them at runtime.
+Sensitive catalog properties such as `jdbc-password` and cloud credential keys are hidden from the default load catalog response (`jdbc-user` is returned in plaintext). Recover JDBC and cloud credential fields via the [credential vending API](security/credential-vending.md) (`getCredentials`). Other non-credential secrets (secret-manager URNs, declared `hidden` properties, undeclared sensitive-named keys) use `getSecrets` / `GET .../objects/{type}/{fullName}/secrets`.
 :::
 
 ## Schema
@@ -366,7 +440,19 @@ children: List[str] = catalog.as_schemas().list_schemas(parent_schema="a:b")
 
 ### Table Capabilities
 
-- Doesn't support column default value.
+- For format-version 3 tables, Iceberg column defaults in table metadata are
+  reported when the table is loaded:
+
+  | Iceberg field     | Column field           |
+  |-------------------|------------------------|
+  | `write-default`   | `defaultValue`         |
+  | `initial-default` | `initialDefaultValue`  |
+
+  Iceberg `timestamptz` defaults are exposed as a UTC `LocalDateTime` with
+  Gravitino type `timestamp_tz`. Clients should treat those `LocalDateTime`
+  fields as UTC when recovering the instant.
+
+- Setting column default values through the Gravitino API is not supported yet.
 
 ### Table Partitions
 
@@ -414,25 +500,38 @@ If you doesn't specify distribution expressions, the table distribution will be 
 
 ### Table Column Types
 
-| Gravitino Type    | Apache Iceberg Type         |
-|-------------------|-----------------------------|
-| `Struct`          | `Struct`                    |
-| `Map`             | `Map`                       |
-| `List`            | `Array`                     |
-| `Boolean`         | `Boolean`                   |
-| `Integer`         | `Integer`                   |
-| `Long`            | `Long`                      |
-| `Float`           | `Float`                     |
-| `Double`          | `Double`                    |
-| `String`          | `String`                    |
-| `Date`            | `Date`                      |
-| `Time(6)`         | `Time`                      |
-| `Timestamp(6)`    | `TimestampType withZone`    |
-| `Timestamp_tz(6)` | `TimestampType withoutZone` |
-| `Decimal`         | `Decimal`                   |
-| `Fixed`           | `Fixed`                     |
-| `Binary`          | `Binary`                    |
-| `UUID`            | `UUID`                      |
+| Gravitino Type    | Apache Iceberg Type             |
+|-------------------|---------------------------------|
+| `Struct`          | `Struct`                        |
+| `Map`             | `Map`                           |
+| `List`            | `Array`                         |
+| `Boolean`         | `Boolean`                       |
+| `Integer`         | `Integer`                       |
+| `Long`            | `Long`                          |
+| `Float`           | `Float`                         |
+| `Double`          | `Double`                        |
+| `String`          | `String`                        |
+| `Date`            | `Date`                          |
+| `Time(6)`         | `Time`                          |
+| `Timestamp(6)`    | `TimestampType withoutZone`     |
+| `Timestamp_tz(6)` | `TimestampType withZone`        |
+| `Timestamp(9)`    | `TimestampNanoType withoutZone` |
+| `Timestamp_tz(9)` | `TimestampNanoType withZone`    |
+| `Decimal`         | `Decimal`                       |
+| `Fixed`           | `Fixed`                         |
+| `Binary`          | `Binary`                        |
+| `UUID`            | `UUID`                          |
+| `Variant`         | `Variant`                       |
+| `Null`            | `Unknown`                       |
+| `Geometry`        | `Geometry`                      |
+| `Geography`       | `Geography`                     |
+
+:::note
+Gravitino `Null` maps to Apache Iceberg's V3 `unknown` type — a null-only placeholder for a column
+whose type is not yet known. It requires table `format-version` 3, must be an optional (nullable)
+column, and can be promoted to a concrete type via schema evolution. This is the recommended way to
+represent an Iceberg `unknown` column in Gravitino.
+:::
 
 :::info
 Apache Iceberg doesn't support Gravitino `Varchar` `Fixedchar` `Byte` `Short` `Union` type.
@@ -449,19 +548,21 @@ Pass [Iceberg table properties](https://iceberg.apache.org/docs/1.5.2/configurat
 **Immutable**: Fields that cannot be modified once set.
 :::
 
-| Configuration item        | Description                                                                           | Default value | Required | Reserved | Immutable |
-|---------------------------|---------------------------------------------------------------------------------------|---------------|----------|----------|-----------|
-| `location`                | Iceberg location for table storage.                                                   | (none)        | No       | No       | Yes       |
-| `provider`                | The storage provider for table storage.                                               | (none)        | No       | No       | Yes       |
-| `format`                  | The format of table storage.                                                          | (none)        | No       | No       | Yes       |
-| `format-version`          | The format version of table storage.                                                  | (none)        | No       | No       | Yes       |
-| `comment`                 | The table comment; use the `comment` field in table meta instead.                     | (none)        | No       | Yes      | No        |
-| `creator`                 | The table creator.                                                                    | (none)        | No       | Yes      | No        |
-| `current-snapshot-id`     | The snapshot represents the current state of the table.                               | (none)        | No       | Yes      | No        |
-| `cherry-pick-snapshot-id` | Selecting a specific snapshot in a merge operation.                                   | (none)        | No       | Yes      | No        |
-| `sort-order`              | Iceberg table sort order; use `SortOrder` in table meta instead.                      | (none)        | No       | Yes      | No        |
-| `identifier-fields`       | The identifier fields for defining the table.                                         | (none)        | No       | Yes      | No        |
-| `write.distribution-mode` | Defines distribution of write data; use `distribution` in table meta instead.         | (none)        | No       | Yes      | No        |
+| Configuration item        | Description                                                                                                                                                                                                                                                                         | Default value | Required | Reserved | Immutable |
+|---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|----------|----------|-----------|
+| `location`                | Iceberg location for table storage.                                                                                                                                                                                                                                                 | (none)        | No       | No       | Yes       |
+| `provider`                | The storage provider for table storage.                                                                                                                                                                                                                                             | (none)        | No       | No       | Yes       |
+| `format`                  | The format of table storage.                                                                                                                                                                                                                                                        | (none)        | No       | No       | Yes       |
+| `format-version`          | The Iceberg table format version. Gravitino supports creating tables at versions `1`–`4` (the range the bundled Iceberg version can write) and defaults to `2` when unset. Version `3` is required for V3 types such as `variant`; version `4` is not yet a finalized Iceberg spec. | `2`           | No       | No       | Yes       |
+| `comment`                 | The table comment; use the `comment` field in table meta instead.                                                                                                                                                                                                                   | (none)        | No       | Yes      | No        |
+| `creator`                 | The table creator.                                                                                                                                                                                                                                                                  | (none)        | No       | Yes      | No        |
+| `current-snapshot-id`     | The snapshot represents the current state of the table.                                                                                                                                                                                                                             | (none)        | No       | Yes      | No        |
+| `default-spec-id`         | The current default partition spec ID projected from Iceberg metadata. Read-only; cannot be set or removed.                                                                                                                                                                         | (none)        | No       | Yes      | No        |
+| `partition-specs`         | Every Iceberg partition spec, including historical specs, as a JSON array of Iceberg partition-spec objects. Read-only; cannot be set or removed.                                                                                                                                   | (none)        | No       | Yes      | No        |
+| `cherry-pick-snapshot-id` | Selecting a specific snapshot in a merge operation.                                                                                                                                                                                                                                 | (none)        | No       | Yes      | No        |
+| `sort-order`              | Iceberg table sort order; use `SortOrder` in table meta instead.                                                                                                                                                                                                                    | (none)        | No       | Yes      | No        |
+| `identifier-fields`       | The identifier fields for defining the table.                                                                                                                                                                                                                                       | (none)        | No       | Yes      | No        |
+| `write.distribution-mode` | Defines distribution of write data; use `distribution` in table meta instead.                                                                                                                                                                                                       | (none)        | No       | Yes      | No        |
 
 ### Table Indexes
 

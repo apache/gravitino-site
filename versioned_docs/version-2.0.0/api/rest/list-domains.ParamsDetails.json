@@ -1,0 +1,1 @@
+{"parameters":[{"name":"details","in":"query","description":"Return domain snapshots instead of names.","schema":{"type":"boolean","default":false}},{"name":"metalake","in":"path","description":"The name of the metalake","required":true,"schema":{"type":"string"}}]}

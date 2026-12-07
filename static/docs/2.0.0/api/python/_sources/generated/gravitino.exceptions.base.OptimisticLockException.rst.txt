@@ -1,0 +1,6 @@
+gravitino.exceptions.base.OptimisticLockException
+=================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: OptimisticLockException

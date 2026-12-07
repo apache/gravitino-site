@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","required":["roleNames"],"properties":{"roleNames":{"type":"array","description":"The role names need to revoke","items":{"type":"string"}}},"title":"RoleRevokeRequest"},"examples":{"RoleRevokeRequest":{"value":{"roleNames":["role1"]}}}}}}}

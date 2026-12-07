@@ -1,0 +1,6 @@
+gravitino.dto.semantic.semantic\_dto\_utils.is\_none
+====================================================
+
+.. currentmodule:: gravitino.dto.semantic.semantic_dto_utils
+
+.. autofunction:: is_none

@@ -1,0 +1,69 @@
+---
+id: bulk-add-roles
+title: "Add roles in bulk"
+description: "Adds roles in best-effort mode. Failed items are returned in the top-level errors array. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100."
+sidebar_label: "Add roles in bulk"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Add roles in bulk"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/bulk/metalakes/{metalake}/roles/add"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Adds roles in best-effort mode. Failed items are returned in the top-level errors array. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./bulk-add-roles.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./bulk-add-roles.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./bulk-add-roles.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

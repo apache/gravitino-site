@@ -1,0 +1,71 @@
+.. Licensed to the Apache Software Foundation (ASF) under one
+   or more contributor license agreements.  See the NOTICE file
+   distributed with this work for additional information
+   regarding copyright ownership.  The ASF licenses this file
+   to you under the Apache License, Version 2.0 (the
+   "License"); you may not use this file except in compliance
+   with the License.  You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing,
+   software distributed under the License is distributed on an
+   "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+   KIND, either express or implied.  See the License for the
+   specific language governing permissions and limitations
+   under the License.
+
+gravitino.api.policy.policy\_content.IcebergSnapshotExpirationContent
+=====================================================================
+
+.. currentmodule:: gravitino.api.policy.policy_content
+
+.. autoclass:: IcebergSnapshotExpirationContent
+   :members:                                    
+   :show-inheritance:                           
+   :inherited-members:                          
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~IcebergSnapshotExpirationContent.__init__
+      ~IcebergSnapshotExpirationContent.execution_spec
+      ~IcebergSnapshotExpirationContent.older_than_days
+      ~IcebergSnapshotExpirationContent.properties
+      ~IcebergSnapshotExpirationContent.retain_last
+      ~IcebergSnapshotExpirationContent.rules
+      ~IcebergSnapshotExpirationContent.stream_results
+      ~IcebergSnapshotExpirationContent.supported_object_types
+      ~IcebergSnapshotExpirationContent.validate
+      ~IcebergSnapshotExpirationContent.validate_older_than_days
+      ~IcebergSnapshotExpirationContent.validate_retain_last
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~IcebergSnapshotExpirationContent.DEFAULT_OLDER_THAN_DAYS
+      ~IcebergSnapshotExpirationContent.DEFAULT_RETAIN_LAST
+      ~IcebergSnapshotExpirationContent.DEFAULT_STREAM_RESULTS
+      ~IcebergSnapshotExpirationContent.JOB_OPTIONS_PREFIX
+      ~IcebergSnapshotExpirationContent.JOB_TEMPLATE_NAME_KEY
+      ~IcebergSnapshotExpirationContent.JOB_TEMPLATE_NAME_VALUE
+      ~IcebergSnapshotExpirationContent.MAX_OLDER_THAN_DAYS
+      ~IcebergSnapshotExpirationContent.OLDER_THAN_DAYS_KEY
+      ~IcebergSnapshotExpirationContent.RETAIN_LAST_KEY
+      ~IcebergSnapshotExpirationContent.SCORE_EXPR_KEY
+      ~IcebergSnapshotExpirationContent.STRATEGY_TYPE_KEY
+      ~IcebergSnapshotExpirationContent.STRATEGY_TYPE_VALUE
+      ~IcebergSnapshotExpirationContent.STREAM_RESULTS_KEY
+      ~IcebergSnapshotExpirationContent.TRIGGER_EXPR_KEY
+   
+   

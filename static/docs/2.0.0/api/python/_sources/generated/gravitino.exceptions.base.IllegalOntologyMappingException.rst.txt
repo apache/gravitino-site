@@ -1,0 +1,6 @@
+gravitino.exceptions.base.IllegalOntologyMappingException
+=========================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: IllegalOntologyMappingException

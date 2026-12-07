@@ -1,0 +1,69 @@
+---
+id: create-term
+title: "Create a glossary term"
+description: "Creates the definition, memberships and relations atomically. With no explicit status, the default policy publishes an APPROVED term and an approval policy submits a private candidate. Send DRAFT to save a draft under an approval policy. With authorization enabled, the registered caller becomes the owner on publication. The caller needs effective VIEW_DEFINITION and CREATE_DEFINITION on the selected domain, including General when no domain is selected. Referenced terms and selected domains other than General must also be readable. Under immediate publication, explicit APPROVED and DEPRECATED require MANAGE_DEFINITIONS. With authorization disabled, creation leaves the owner unset."
+sidebar_label: "Create a glossary term"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a glossary term"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/metalakes/{metalake}/terms"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Creates the definition, memberships and relations atomically. With no explicit status, the default policy publishes an APPROVED term and an approval policy submits a private candidate. Send DRAFT to save a draft under an approval policy. With authorization enabled, the registered caller becomes the owner on publication. The caller needs effective VIEW_DEFINITION and CREATE_DEFINITION on the selected domain, including General when no domain is selected. Referenced terms and selected domains other than General must also be readable. Under immediate publication, explicit APPROVED and DEPRECATED require MANAGE_DEFINITIONS. With authorization disabled, creation leaves the owner unset.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-term.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-term.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-term.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

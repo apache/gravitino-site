@@ -1,0 +1,69 @@
+---
+id: bulk-remove-groups
+title: "Remove groups in bulk"
+description: "Removes groups in best-effort mode. Failed items are returned in the top-level errors array. Group names in the same request must be unique. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100."
+sidebar_label: "Remove groups in bulk"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Remove groups in bulk"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/bulk/metalakes/{metalake}/groups/remove"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Removes groups in best-effort mode. Failed items are returned in the top-level errors array. Group names in the same request must be unique. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./bulk-remove-groups.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./bulk-remove-groups.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./bulk-remove-groups.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,6 @@
+gravitino.exceptions.base.NoSuchPolicyException
+===============================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: NoSuchPolicyException

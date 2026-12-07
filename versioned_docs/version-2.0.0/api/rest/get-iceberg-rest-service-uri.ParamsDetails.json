@@ -1,0 +1,1 @@
+{"parameters":[{"name":"metalake","in":"query","description":"The metalake the caller intends to route through the Iceberg REST service. When omitted or blank, the endpoint is reported regardless of which metalake it serves.\n","required":false,"schema":{"type":"string"}}]}

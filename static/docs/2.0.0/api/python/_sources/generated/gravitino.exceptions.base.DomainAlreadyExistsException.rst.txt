@@ -1,0 +1,6 @@
+gravitino.exceptions.base.DomainAlreadyExistsException
+======================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: DomainAlreadyExistsException

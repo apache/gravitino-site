@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","required":["names"],"properties":{"names":{"type":"array","items":{"type":"string"},"description":"The names of the statistics to drop for the metadata object"}},"title":"StatisticsDropRequest"},"examples":{"StatisticsDropRequest":{"value":{"names":["custom-row_count","custom-file_size"]}}}}}}}

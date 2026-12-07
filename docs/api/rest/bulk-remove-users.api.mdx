@@ -1,0 +1,69 @@
+---
+id: bulk-remove-users
+title: "Remove users in bulk"
+description: "Removes users in best-effort mode. Failed items are returned in the top-level errors array. User names in the same request must be unique. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100."
+sidebar_label: "Remove users in bulk"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Remove users in bulk"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/bulk/metalakes/{metalake}/users/remove"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Removes users in best-effort mode. Failed items are returned in the top-level errors array. User names in the same request must be unique. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./bulk-remove-users.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./bulk-remove-users.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./bulk-remove-users.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

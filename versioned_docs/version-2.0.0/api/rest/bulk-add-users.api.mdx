@@ -1,0 +1,69 @@
+---
+id: bulk-add-users
+title: "Add users in bulk"
+description: "Adds users in best-effort mode. Failed items are returned in the top-level errors array. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100."
+sidebar_label: "Add users in bulk"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Add users in bulk"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/bulk/metalakes/{metalake}/users/add"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Adds users in best-effort mode. Failed items are returned in the top-level errors array. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./bulk-add-users.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./bulk-add-users.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./bulk-add-users.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

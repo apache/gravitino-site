@@ -1,0 +1,73 @@
+.. Licensed to the Apache Software Foundation (ASF) under one
+   or more contributor license agreements.  See the NOTICE file
+   distributed with this work for additional information
+   regarding copyright ownership.  The ASF licenses this file
+   to you under the Apache License, Version 2.0 (the
+   "License"); you may not use this file except in compliance
+   with the License.  You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing,
+   software distributed under the License is distributed on an
+   "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+   KIND, either express or implied.  See the License for the
+   specific language governing permissions and limitations
+   under the License.
+
+gravitino.dto.policy\_dto.IcebergCompactionContentDTO
+=====================================================
+
+.. currentmodule:: gravitino.dto.policy_dto
+
+.. autoclass:: IcebergCompactionContentDTO
+   :members:                                    
+   :show-inheritance:                           
+   :inherited-members:                          
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~IcebergCompactionContentDTO.__init__
+      ~IcebergCompactionContentDTO.commit_trigger
+      ~IcebergCompactionContentDTO.data_file_mse_weight
+      ~IcebergCompactionContentDTO.delete_file_number_weight
+      ~IcebergCompactionContentDTO.execution_spec
+      ~IcebergCompactionContentDTO.from_dict
+      ~IcebergCompactionContentDTO.from_dict_by_type
+      ~IcebergCompactionContentDTO.from_json
+      ~IcebergCompactionContentDTO.job_options
+      ~IcebergCompactionContentDTO.max_partition_num
+      ~IcebergCompactionContentDTO.min_data_file_mse
+      ~IcebergCompactionContentDTO.min_delete_file_number
+      ~IcebergCompactionContentDTO.min_interval_ms
+      ~IcebergCompactionContentDTO.properties
+      ~IcebergCompactionContentDTO.rewrite_options
+      ~IcebergCompactionContentDTO.rewrite_strategy
+      ~IcebergCompactionContentDTO.rules
+      ~IcebergCompactionContentDTO.schema
+      ~IcebergCompactionContentDTO.sort_order
+      ~IcebergCompactionContentDTO.supported_object_types
+      ~IcebergCompactionContentDTO.time_trigger
+      ~IcebergCompactionContentDTO.to_dict
+      ~IcebergCompactionContentDTO.to_domain_content
+      ~IcebergCompactionContentDTO.to_json
+      ~IcebergCompactionContentDTO.updater_options
+      ~IcebergCompactionContentDTO.validate
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~IcebergCompactionContentDTO.dataclass_json_config
+   
+   

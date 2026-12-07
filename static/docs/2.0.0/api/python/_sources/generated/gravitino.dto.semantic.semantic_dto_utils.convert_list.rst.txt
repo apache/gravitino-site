@@ -1,0 +1,6 @@
+gravitino.dto.semantic.semantic\_dto\_utils.convert\_list
+=========================================================
+
+.. currentmodule:: gravitino.dto.semantic.semantic_dto_utils
+
+.. autofunction:: convert_list

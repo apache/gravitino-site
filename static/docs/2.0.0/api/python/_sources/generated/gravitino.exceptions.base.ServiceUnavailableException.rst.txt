@@ -1,0 +1,6 @@
+gravitino.exceptions.base.ServiceUnavailableException
+=====================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: ServiceUnavailableException

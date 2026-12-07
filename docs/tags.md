@@ -49,19 +49,20 @@ attached to directly.
 ### What Can Carry a Tag
 
 A metadata object is identified by a type and a name, with each level below the catalog separated by
-a dot. Nine object types can carry a tag.
+a dot. Ten object types can carry a tag.
 
-| Object type | Name form                                                 |
-|-------------|-----------------------------------------------------------|
-| `CATALOG`   | `{catalog_name}`                                          |
-| `SCHEMA`    | `{catalog_name}.{schema_name}`                            |
-| `TABLE`     | `{catalog_name}.{schema_name}.{table_name}`               |
-| `VIEW`      | `{catalog_name}.{schema_name}.{view_name}`                |
-| `COLUMN`    | `{catalog_name}.{schema_name}.{table_name}.{column_name}` |
-| `FILESET`   | `{catalog_name}.{schema_name}.{fileset_name}`             |
-| `TOPIC`     | `{catalog_name}.{schema_name}.{topic_name}`               |
-| `MODEL`     | `{catalog_name}.{schema_name}.{model_name}`               |
-| `FUNCTION`  | `{catalog_name}.{schema_name}.{function_name}`            |
+| Object type      | Name form                                                 |
+|------------------|-----------------------------------------------------------|
+| `CATALOG`        | `{catalog_name}`                                          |
+| `SCHEMA`         | `{catalog_name}.{schema_name}`                            |
+| `TABLE`          | `{catalog_name}.{schema_name}.{table_name}`               |
+| `VIEW`           | `{catalog_name}.{schema_name}.{view_name}`                |
+| `SEMANTIC_MODEL` | `{catalog_name}.{schema_name}.{semantic_model_name}`      |
+| `COLUMN`         | `{catalog_name}.{schema_name}.{table_name}.{column_name}` |
+| `FILESET`        | `{catalog_name}.{schema_name}.{fileset_name}`             |
+| `TOPIC`          | `{catalog_name}.{schema_name}.{topic_name}`               |
+| `MODEL`          | `{catalog_name}.{schema_name}.{model_name}`               |
+| `FUNCTION`       | `{catalog_name}.{schema_name}.{function_name}`            |
 
 A metalake cannot carry a tag, so there is no single attachment point that covers everything at
 once. To reach every object in a catalog, attach the tag to the catalog.
@@ -69,18 +70,57 @@ once. To reach every object in a catalog, attach the tag to the catalog.
 The UI attaches tags on catalogs, schemas, tables, and columns. For the other types, use the
 REST API described at the end of this page.
 
-### Names and Properties
+### Names, Properties, and Assignment Values
 
 A tag name is unique within its metalake and is the identifier used everywhere else, so renaming a
 tag changes what every stored request has to ask for.
 
-A name is up to 64 characters of letters, digits, underscores, slashes, equals signs, and hyphens.
+The server accepts any characters in a name, with these exceptions. Creating or renaming a tag fails
+with a 400 error if the name:
+
+- is blank;
+- is longer than 128 characters;
+- contains a `.`, which is reserved as the qualified-name separator;
+- starts with `gravitino_hidden_` in any letter case, which is reserved for internal use.
+
+The server keeps the name exactly as sent, so leading and trailing whitespace is part of the name.
+The 128-character limit counts Unicode code points. The default H2 store counts UTF-16 code units
+instead, so on H2 a character outside the Basic Multilingual Plane, such as an emoji, uses two of
+the 128 units.
+
+The UI create and edit form is stricter. It rejects whitespace and accepts up to 64 characters: the
+first an ASCII letter, digit, or underscore, and the rest may also include slashes, equals signs,
+and hyphens. A tag whose name breaks this rule, such as one created over the
+REST API, cannot be saved from the UI edit form.
+
 A separator convention such as `pii/email` keeps a growing set readable.
+
+In REST paths, percent-encode the raw name as a single path segment, including spaces and `%`
+signs. For example, use `pii%2Femail` for `pii/email` and `completion%2050%25` for
+`completion 50%`. An unencoded `/` is read as an extra path segment.
 
 Properties are free-form key and value pairs on the tag itself rather than on the attachment, so
 every object carrying the tag sees the same values. Properties suit facts about the tag, such as
 which team owns it or which external system it came from. Properties do not suit facts about one
 tagged object.
+
+Assignment values describe one tag on one object. For example, the same `data_domain` tag can have
+the value `finance` on one table and `risk` on another. An assignment can have no value, one value,
+or several values. Adding a value is incremental, so adding `risk` to an assignment that already has
+`finance` leaves both values in place.
+
+When you create a tag, you can choose one of three value constraints:
+
+| Constraint     | Meaning                                                                        |
+| -------------- | ------------------------------------------------------------------------------ |
+| Any value      | The tag accepts any non-blank string, and can also be assigned without a value |
+| No value       | The tag can only be assigned without a value                                   |
+| Allowed values | The tag accepts only values from the configured list                           |
+
+Values are case-sensitive strings of up to 256 characters. The constraint cannot be changed after
+the tag is created. Tag properties and assignment values are separate: changing a property affects
+the tag everywhere, while changing an assignment value affects only that object. Assignment values
+are currently managed through the REST API or the Java and Python clients.
 
 ### Inheritance
 
@@ -91,6 +131,12 @@ inherits from both of the schemas above it.
 
 Each tag appears once, whether it reaches the object through one ancestor or several. A tag attached
 directly to the object counts as direct even when an ancestor carries it too.
+
+Assignment values follow the same inheritance path. If a child has no direct assignment for a tag,
+it receives the values from the nearest effective ancestor. A direct assignment on the child
+overrides the inherited assignment for that tag; its values are not merged with ancestor values.
+For example, a table assigned `data_domain = risk` shows only `risk` even when its catalog is
+assigned `data_domain = finance`.
 
 The two are distinguishable. In the UI an inherited tag is marked with a lock icon. Over REST, a tag
 listing requested with `details=true` carries an `inherited` field on each tag, which a plain listing
@@ -150,3 +196,8 @@ user is allowed to read.
 Tags can be created, attached, and read over REST and through the Java and Python clients, which is
 also the only way to tag views, filesets, topics, models, and functions today. Endpoints, payload
 shapes, and worked examples are in [Manage Tags](./manage-tags-in-gravitino.md).
+
+[Domains](./domains.md) use explicit backing tags to derive business membership from these same
+assignments, including catalog/schema inheritance. See
+[Manage domains](./manage-domains-in-gravitino.md#backing-tag-operations) for binding conflicts,
+tag identity and the separation of Domain and tag permissions.

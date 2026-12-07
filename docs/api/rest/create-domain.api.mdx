@@ -1,0 +1,69 @@
+---
+id: create-domain
+title: "Create a domain"
+description: "Creates a DRAFT domain, its optional parent edge and an optional new backing tag atomically. A failure leaves no new domain or tag behind. Requires MANAGE_DOMAIN on the metalake and, when specified, the parent. The backing tag must be explicit: create=true creates a new valueless tag and never adopts an existing tag; create=false binds an existing tag that accepts an assignment without a value; a tag with an allowed-values list returns 400. Bindings use tag identity, so tag rename preserves a binding while delete/recreate does not. A tag backs at most one domain. An object is a member only through an assignment of the tag without a value; an assignment with a value does not count. A new tag additionally requires CREATE_TAG on the metalake; an existing tag requires ownership of that tag or the metalake. Hidden drafts return 404; other permission failures return 403."
+sidebar_label: "Create a domain"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a domain"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/metalakes/{metalake}/domains"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Creates a DRAFT domain, its optional parent edge and an optional new backing tag atomically. A failure leaves no new domain or tag behind. Requires MANAGE_DOMAIN on the metalake and, when specified, the parent. The backing tag must be explicit: create=true creates a new valueless tag and never adopts an existing tag; create=false binds an existing tag that accepts an assignment without a value; a tag with an allowed-values list returns 400. Bindings use tag identity, so tag rename preserves a binding while delete/recreate does not. A tag backs at most one domain. An object is a member only through an assignment of the tag without a value; an assignment with a value does not count. A new tag additionally requires CREATE_TAG on the metalake; an existing tag requires ownership of that tag or the metalake. Hidden drafts return 404; other permission failures return 403.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-domain.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-domain.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-domain.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

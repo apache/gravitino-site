@@ -1,0 +1,6 @@
+gravitino.exceptions.base.PolicyAlreadyAssociatedException
+==========================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: PolicyAlreadyAssociatedException

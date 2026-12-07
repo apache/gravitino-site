@@ -1,0 +1,69 @@
+---
+id: list-knowledge-base-articles
+title: "List or search Knowledge Base Articles"
+description: "Returns readable Articles ordered by title, then immutable name. All supplied filters apply together before pagination. Ordinary lists include readable drafts and deprecated Articles. Filtering by Term or asset matches live direct bindings and always excludes drafts. A missing or unreadable Term or asset returns 404. Without effective Article VIEW, the ordinary list returns an empty page."
+sidebar_label: "List or search Knowledge Base Articles"
+hide_title: true
+hide_table_of_contents: true
+api: eJztW21vG7kR/iuDbT8k7XqtOGnRCG0BxVYSXR3bsORLAVUNqN2RljWX3CO5llWf/nsxJHe1smQl5+sBRU+fbC3J4bzx4XA4fIhUiZpZruQgi7qR4Mb+TaqFwGyO75jBnrY8FWiiOLJsbqLuOLqt24+mzGA0iaMMTap5SVSibnSNttLSgEaWsalAqGmA0hlqzGC6BMutwBhsjhJ4UVTW9ZSswAR6QoCpylJwzGDGhUVtgJWlWIJVc7Q5apjiTGmEks25dOwncKkzLpleAglhgMtUVBmu2cg0m1kDTGaQYakxZRazhrkE3ruZuJwTfyPUBSgNzBi0UDCb5mhA8DuEjGtMLUy5zLice4JMLNjSAN67OU2YK4EeFNwYoqk0VLLhZZO8Dhp703mTwGduc1VZwNkMU0sTBhbh+0H/s1MZKXItajOcScCitEvSCiZRHJVMswJJfVF3/BBxss4PFeplFEekavoZPTbfKTN4xKVBabibXnCLmpFJpsY6/aiZ4yKttEZpa1syMEup5NIJRu3GKmdtlS3jYA4aXTB9W5UJXKFOUdoYKpmhNqnSGDsNssJZ1HV02p2y9NYIZnJguuEngQslj3rD08EAUmbQG4kmyLBEmRlQ0rGRMcvIU0GolAmnGJPmWLCo+xDZZUlq8IJFq1W8W02ZKhiXW7r6RFNCgcWUXNSphRs4c51JC9y2loGppp6MSWBE6kF9hxo0GiXu0Pix3t1hpjSkTAgiu+A23/CBtlut58p5lqH0nrfpUT0oq6ngJses7k/0FzlPc29INxMIUjPcDPut4a/3qSuOCi7PUc5tHnVfPak8Y5mtzJbyhihoHSm59nDfE2ZaFWBzZRBQ8Dkn7c2cU3HS5w8VGrufr82Zzq5770cxXN28Ox8MP/bPSF1n/avr/mlv1D9LYCDLygI3zo/avp/ANZpSSYMGKoNQlSVq6uRXl7Woif4/X4zPssn4Wk/GPTYZv59NxiM7+XF8VU7GN9Vk/G46GZ+LyXjAJ+OhmYw/5pNxHyc06Ec3kn5QZ6JA/5+mntLINh1f/jaKI7xnRSlI0kYWAmZaf1E3ClocenU/aQ61kKi3deRRzTUClySu7v6ZhvyV1DXXqirr3zOliwQ+0Kfa+XNekgKlsoD3JZMZZvst1NYezfWjm+FlN/n9b6NVW1I/83sumUwxekooi7rYkql/z1LrNhVam2y9FKeqkpkD4f+Ce6vpvzC1Ixr6mAH6WKOln9MBPrnVDxXXaDxzhHHUhX6YkqUIqSpKJVFaExyfWSDm9vrqsCpLpWlTo67GgeVpb9Q7v/wQw/D0Y/9TL4ZR7915Pw57yfvBeX/YH8UwurwanMbw6fKsfx7DsP+pdzEanH5xvx17p5fnN58u4IXfp1MlqkK+3AulbRv60U8ar5F7S4HXWCIjjEgRStSAzqJ+19yhrdhDh6rIHZSxYBVwKf2PBC4Lbp0+g1YSuGLGOARqSLj2Wll2odxvBl5MSHMusthvcBo9KnnhCGYzZR1acwmsRZGbZs8ihdml0wktIrekS6EyjLpWV7hDnUxrRqoq2P3AYmGi7us44v6/rzrs2gTjiKc4RU2dDPMBnQvHTDTZZ5avrKmnHXu9KhI4U9ZsbN3fvujaXmSVZSJhhaqkfdKXQth31kR4WxIMQmC4IwgEJpScG55ha8tsGhcUrM6ejBJ3SjVVSiDzkcOMVcJG3RkTBp9EE8ELbncEGve8qAqQFaEtab7Bsibsafi0KmzgOzni0uLcbQDkgcz6T69PvOZplqj7yvlb+L/T6bS4P+k8DYSzmcFt3i++kWdzy8tnc9xm0XMYmCrQMsFuyZEdzyWz+TZOB/CtXbo1SHuHzp5coE3oOKHOIVqg9pNOh/5sztRzwTnN08Q8VVEwzekE0pPAsoxTVyYeaQsMWgM5M5/o3GMVEDsJjBSkSlouK4zhFrH0kTfJ0pycaHVmd7R9+sODM5M7hJHYjXUaW3jn8Rs4EUdpSRA6gfHUhebH/zIkzcO2Nvyy39DbOEoJ4OKIrc+SQQ46PJaajqCWe6W5rrtMj5LMPO5MVi1C2zD5GBl38hOAzcdNcSs+9eE5QWOIkWgfMfXfj4HpOGJVxu0XLmdqWwLvdzu2wxCm7WgJDBzi2J1x7NouXzf3U5tITfqCYgYi6Q28tTxPw5E2a0XDCVxUQnj0p9wD+kA3hMoahc8/kACPfE5WQtAKrrFjlw/SkJ/gQ+7DtrhhdUQUSUexj5mjyWq1pdRLJ/eq9uwtBVxpvOO4IDyoSoKZk86usNkkGyHJSSeOmBCXM5dn+BlLMqyEb1fIeuk8Dhzb/k5A1/g8mBKF4HKegHcx4LRufISytXLWZt1StluOURz1rq6uL793LrxejSRDrXvSWHMq27aJU2i0mqwe4czuKGJjN9m9YaztBDMlhFoYp4HS2zYhvbUQbIdlHs1CfYH66pCZ8THxB83uuOVSuRxGpVMPJ5t4rpFZpb+ObbQFk/fCIlfgRqE/FNW0iWv/fcR3OUMrOsiYxSPLd0SvNAs1bFCGBTP1lDSLYMZ+UhmfcfypjNNQKPzYbfZbhLNfRIiN6aMNVyMbRjucb+jCj6Vryp90vB0Dz7mx9Sojt17F0ZtdEc9A3jHBKZGLIjNxK2Ubu9QgGP5vjIFnKK1TOe1q5KmGPM2qW5Q/KxDZ5Oa74eUFoNZKQ8mWQrGsCXfAHdvqEM6n3WaVdunmDC3jokkpOgKPEKxAY9i8wfTYhzLfHuCsg28XcK/j71c+/m5L8XE0ulpzGsKrZlN91emc7NkrHpuHNn8mXM4AMpxx6fCkDoW9qKu4ke+rFHuQVwWTR+v4NYz0cJ3e7tjH12exeq98FPmsz2oZZ3OpjOUpOGpgNUsxgUt3kaG0AZOrSlBH46bn/lAO8xquEp95TRY4Df+FQ2OfZB0S0RHR/Is7qcEUU0abCLeQUor9vqTEJK/1xknpBUrroTF4SgIDysK6uAVQEiPu3iMcUkBJd5sB7E7xDKYa2S2dhwTOWbqEVHCX+3F5H7wvKRYJ6WEUWQJDRBhffu4Nr+C6PxzBENNKc7vsghMBciYz2uEmL3JrS9M9Pk5zZNbkiNagO2yoBTNlovS83XRM1L7U1L6cUsuXITUluS3Eb5wzHNXUX7qjxfj0c//opPO2NdcCk4JbjY48pd+P135ljk86bx01lz56IoDb2CadTJ9UhqLBmdfbOPNe6alPgR+59HpIaoekJKNtkCBZUR6JQNafherbrwQ+U3zHKpsrzf/tbckb09HtRp1yrw+H7uBfT0PgX08VcqKPD5PAhFGPU+sHWDvA2gHWfvWw1nLzei296nT+1Jw9GnDr36fovaflus2x1cWhTPAUd4FRA0T1P6/i+qq2acoU1rc43NgGb99s4+3IBZ/uLm6dJI030FHjDDXKlHCX6Tm63ETrQtxfWR5g8ACDBxg8wOA6uvvjNtpcKAu9lLDPWd2HeC34uRrAHWoTorZKmvoutIG4Vj2NowM5sgypzEIS3k1DQYavTiJrPI4N62HMZf/WyY/W3O0yl8c4FsPvjn/nuGES2NQQXnsWfE1PKAepDPpsTS2Ou9E89fh45C6U+YxSOcbddyoCsAUPOa7a/1osJfBO2dzlterMPjiAedP5o185DBxsru3QYM8BmQ/IfEDmAzK3A1Q36GaNr72Sf++RhhrumKg2Y9hXTQw7EKRl0dPzisy2O5JtUW4Q8O7tW8KIgPYBNF1KciCpyoJZqhDz8LybiU7DBCl698wNKG5uNW5T8tvS291BcBPxhpDbF08dsPOAnQfsPGBnHdX+4e9/33U3EgwyY1xUVP88w4xcAn3RM8qMyjskBa4UCvpe8OIPnZOXPrDFolSaaS6WUEl2x7jwte6uBBpluqTOr18e0OiARgc0OqCRRyPnizZX9OJn7ir2XFVcNzquYxlz/FD/uzq+nR61Sre8wf2LkkqLqBs9OOjAVff4+CFXxq66DxTBrY4f6NnFFbP5asvFP6BEzVNwDzPC0ffm+jwOR1IhoGTaGkK/GZ9XmsxP0t4xzel/00AW7o7KfFu9Bm+uBzEgd0hESnbZR1J20q7MjOgTLTKSYjdZaqGaC42mLs12BSWpv/H3kmzQdK9OHMFVHJFedhOmFoobM19oFKYgj7Zh2g2qf+q87RDBWsPbRC/LUBZSapzxe1oqU6SsBG0M7iKMtKypVtpskGYlJy+ZkKm9GztbX/Yqm5/Q66TvPo8IrklWniJVFlCO19cRv2OGp9Qz6o7dh7+hnqJWpvnWojt0NnKmfER9vQnRjdzJlvv47t5ZaEAczajMxW0PbuWfanQFBUz4tUFlBDfOW+s1hvcefo7cFEcBx1JVHLvOrhBVlcHRHonqTcbCT1866sy2zgq5PI5jE5hP6NA0xFJKGJuEsKClr0Zm54Vx491kY56SsTd1+WR/iXNlObPozkhNjU/AgjWLDvh6V4MojujKgOo4mlKrqFeyNEc4STpRHNZ5rbnFYpEw1+zgKYw1x+eD0/7FsH90knQcPBHLd/XZMKKvne2SRoK1kPEKyyhd1xjR1xnXxjZnwbCet4VI/iH9AjO2YLIlCNWp0HI3yHSaQ/O6Eeh5I7TeN24w9rAOlw4PGv9nHjQGh7d4b49LQS/yVsE5H8IWNm4Kvsmk3VYhd3sXm9QQP44e3CZ1o8VqRZ99STvhXQh+slCwv8c/fg0vJndq/haX4QlpSLlE7lnGt2vuV/J+co/ymoelz9Tgz39EuYe5pjD+mcz9Mm8K9zBcl+0/k99vfC+4h4HwDPGZ8/8KngvuM177HeUzNfh/+F5wj8ba7yb/Ky7//Od8X+Hy+Qz+kq/19jC96xnhsze5577d28Nf/UzwmTz91Dd5+5Zt/epvzcpkfU7/iaHUi+Bw2UvY8yZvJzd1Pkwu27zUXDaj3TOLcIVEvPnmcHm0HriVISWhmqTJh/4oWq3+A82ZN60=
+sidebar_class_name: "get api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"List or search Knowledge Base Articles"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/metalakes/{metalake}/kb-articles"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns readable Articles ordered by title, then immutable name. All supplied filters apply together before pagination. Ordinary lists include readable drafts and deprecated Articles. Filtering by Term or asset matches live direct bindings and always excludes drafts. A missing or unreadable Term or asset returns 404. Without effective Article VIEW, the ordinary list returns an empty page.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./list-knowledge-base-articles.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-knowledge-base-articles.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-knowledge-base-articles.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

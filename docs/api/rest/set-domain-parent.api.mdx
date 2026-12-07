@@ -1,0 +1,69 @@
+---
+id: set-domain-parent
+title: "Attach or move a domain"
+description: "Attaches the child addressed by this path under a top-level parent, replacing its current parent. The backing tag and member assignments are unchanged; inherited permissions and membership roll-ups follow the new parent. The destination must be top-level, not this domain, and published if the child is published. The built-in General domain and domains with children must stay top-level. Requires MANAGE_DOMAIN on both the domain and the new parent, inherited from their current scopes. Hidden drafts return 404; other permission failures return 403."
+sidebar_label: "Attach or move a domain"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "put api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Attach or move a domain"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/metalakes/{metalake}/domains/{domain}/parent"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Attaches the child addressed by this path under a top-level parent, replacing its current parent. The backing tag and member assignments are unchanged; inherited permissions and membership roll-ups follow the new parent. The destination must be top-level, not this domain, and published if the child is published. The built-in General domain and domains with children must stay top-level. Requires MANAGE_DOMAIN on both the domain and the new parent, inherited from their current scopes. Hidden drafts return 404; other permission failures return 403.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./set-domain-parent.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./set-domain-parent.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./set-domain-parent.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

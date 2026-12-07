@@ -1,0 +1,1 @@
+{"parameters":[{"name":"metalake","in":"path","description":"The name of the metalake","required":true,"schema":{"type":"string"}},{"name":"jobTemplate","in":"path","description":"The name of the job template","required":true,"schema":{"type":"string"}}]}

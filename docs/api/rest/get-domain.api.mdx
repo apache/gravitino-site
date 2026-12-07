@@ -1,0 +1,69 @@
+---
+id: get-domain
+title: "Get a domain"
+description: "Get a domain. MANAGE_DOMAIN includes USE_DOMAIN. Owners of the domain, its current parent or the metalake bypass privilege denies. Published domains require USE_DOMAIN; drafts require MANAGE_DOMAIN or inherited ownership. Hidden drafts return 404 and are omitted from lists."
+sidebar_label: "Get a domain"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get a domain"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/metalakes/{metalake}/domains/{domain}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Get a domain. MANAGE_DOMAIN includes USE_DOMAIN. Owners of the domain, its current parent or the metalake bypass privilege denies. Published domains require USE_DOMAIN; drafts require MANAGE_DOMAIN or inherited ownership. Hidden drafts return 404 and are omitted from lists.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./get-domain.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./get-domain.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./get-domain.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

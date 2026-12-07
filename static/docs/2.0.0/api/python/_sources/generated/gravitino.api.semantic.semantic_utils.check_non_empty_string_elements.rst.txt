@@ -1,0 +1,6 @@
+gravitino.api.semantic.semantic\_utils.check\_non\_empty\_string\_elements
+==========================================================================
+
+.. currentmodule:: gravitino.api.semantic.semantic_utils
+
+.. autofunction:: check_non_empty_string_elements

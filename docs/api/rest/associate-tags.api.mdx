@@ -1,28 +1,24 @@
 ---
 id: associate-tags
 title: "Associate tags with metadata object"
-description: "Associate and disassociate tags with metadata object, please be aware that supported metadata objects are CATALOG, SCHEMA, TABLE, VIEW, FILESET, TOPIC, COLUMN, MODEL, FUNCTION"
+description: "Associate and disassociate tags with metadata object, please be aware that supported metadata objects are CATALOG, SCHEMA, TABLE, VIEW, SEMANTIC_MODEL, FILESET, TOPIC, COLUMN, MODEL, FUNCTION. Tag names in `tagsToAdd` or `tagsToRemove` that do not exist in the metalake are ignored instead of failing the request, including tags dropped or renamed while the request runs. The response lists the tags associated with the object after the change, so callers can compare it with the request to find names that took no effect."
 sidebar_label: "Associate tags with metadata object"
 hide_title: true
 hide_table_of_contents: true
-api: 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
+api: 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
 sidebar_class_name: "post api-method"
 info_path: docs/api/rest/gravitino-rest-api
 custom_edit_url: null
 ---
 
-import ApiTabs from "@theme/ApiTabs";
-import DiscriminatorTabs from "@theme/DiscriminatorTabs";
 import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
-import SecuritySchemes from "@theme/ApiExplorer/SecuritySchemes";
-import MimeTabs from "@theme/MimeTabs";
-import ParamsItem from "@theme/ParamsItem";
-import ResponseSamples from "@theme/ResponseSamples";
-import SchemaItem from "@theme/SchemaItem";
-import SchemaTabs from "@theme/SchemaTabs";
-import Heading from "@theme/Heading";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
 import OperationTabs from "@theme/OperationTabs";
 import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
 
 <Heading
   as={"h1"}
@@ -34,537 +30,40 @@ import TabItem from "@theme/TabItem";
 <MethodEndpoint
   method={"post"}
   path={"/metalakes/{metalake}/objects/{metadataObjectType}/{metadataObjectFullName}/tags"}
+  context={"endpoint"}
 >
   
 </MethodEndpoint>
 
 
 
-Associate and disassociate tags with metadata object, please be aware that supported metadata objects are CATALOG, SCHEMA, TABLE, VIEW, FILESET, TOPIC, COLUMN, MODEL, FUNCTION
+Associate and disassociate tags with metadata object, please be aware that supported metadata objects are CATALOG, SCHEMA, TABLE, VIEW, SEMANTIC_MODEL, FILESET, TOPIC, COLUMN, MODEL, FUNCTION. Tag names in `tagsToAdd` or `tagsToRemove` that do not exist in the metalake are ignored instead of failing the request, including tags dropped or renamed while the request runs. The response lists the tags associated with the object after the change, so callers can compare it with the request to find names that took no effect.
 
 <Heading
   id={"request"}
   as={"h2"}
   className={"openapi-tabs__heading"}
-  children={"Request"}
 >
+  <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<details
-  style={{"marginBottom":"1rem"}}
-  className={"openapi-markdown__details"}
-  data-collapsed={false}
-  open={true}
+<ParamsDetails
+  {...require("./associate-tags.ParamsDetails.json")}
 >
-  <summary
-    style={{}}
-  >
-    <h3
-      className={"openapi-markdown__details-summary-header-params"}
-    >
-      Path Parameters
-    </h3>
-  </summary><div>
-    <ul>
-      <ParamsItem
-        className={"paramsItem"}
-        param={{"name":"metalake","in":"path","description":"The name of the metalake","required":true,"schema":{"type":"string"}}}
-      >
-        
-      </ParamsItem><ParamsItem
-        className={"paramsItem"}
-        param={{"name":"metadataObjectType","in":"path","description":"The type of the metadata object","required":true,"schema":{"type":"string","enum":["METALAKE","CATALOG","SCHEMA","TABLE","VIEW","COLUMN","FILESET","TOPIC","MODEL","FUNCTION","ROLE"]}}}
-      >
-        
-      </ParamsItem><ParamsItem
-        className={"paramsItem"}
-        param={{"name":"metadataObjectFullName","in":"path","description":"The full name of the metadata object","required":true,"schema":{"type":"string"}}}
-      >
-        
-      </ParamsItem>
-    </ul>
-  </div>
-</details><MimeTabs
-  className={"openapi-tabs__mime"}
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./associate-tags.RequestSchema.json")}
 >
-  <TabItem
-    label={"application/json"}
-    value={"application/json-schema"}
-  >
-    <details
-      style={{}}
-      className={"openapi-markdown__details mime"}
-      data-collapsed={false}
-      open={true}
-    >
-      <summary
-        style={{}}
-        className={"openapi-markdown__details-summary-mime"}
-      >
-        <h3
-          className={"openapi-markdown__details-summary-header-body"}
-        >
-          Body
-        </h3>
-      </summary><div
-        style={{"textAlign":"left","marginLeft":"1rem"}}
-      >
-        
-      </div><ul
-        style={{"marginLeft":"1rem"}}
-      >
-        <SchemaItem
-          collapsible={false}
-          name={"tagsToAdd"}
-          required={false}
-          schemaName={"string[]"}
-          qualifierMessage={undefined}
-          schema={{"type":"array","items":{"type":"string"},"description":"The tags to add","nullable":true}}
-        >
-          
-        </SchemaItem><SchemaItem
-          collapsible={false}
-          name={"tagsToRemove"}
-          required={false}
-          schemaName={"string[]"}
-          qualifierMessage={undefined}
-          schema={{"type":"array","items":{"type":"string"},"description":"The tags to remove","nullable":true}}
-        >
-          
-        </SchemaItem>
-      </ul>
-    </details>
-  </TabItem>
-</MimeTabs><div>
-  <div>
-    <ApiTabs
-      label={undefined}
-      id={undefined}
-    >
-      <TabItem
-        label={"200"}
-        value={"200"}
-      >
-        <div>
-          
-          
-          Returns the list of tag names associated with the specified metadata object
-          
-          
-        </div><div>
-          <MimeTabs
-            className={"openapi-tabs__mime"}
-            schemaType={"response"}
-          >
-            <TabItem
-              label={"application/vnd.gravitino.v1+json"}
-              value={"application/vnd.gravitino.v1+json"}
-            >
-              <SchemaTabs
-                className={"openapi-tabs__schema"}
-              >
-                <TabItem
-                  label={"Schema"}
-                  value={"Schema"}
-                >
-                  <details
-                    style={{}}
-                    className={"openapi-markdown__details response"}
-                    data-collapsed={false}
-                    open={true}
-                  >
-                    <summary
-                      style={{}}
-                      className={"openapi-markdown__details-summary-response"}
-                    >
-                      <strong>
-                        Schema
-                      </strong>
-                    </summary><div
-                      style={{"textAlign":"left","marginLeft":"1rem"}}
-                    >
-                      
-                    </div><ul
-                      style={{"marginLeft":"1rem"}}
-                    >
-                      <SchemaItem
-                        collapsible={false}
-                        name={"code"}
-                        required={false}
-                        schemaName={"int32"}
-                        qualifierMessage={"**Possible values:** [`0`]"}
-                        schema={{"type":"integer","format":"int32","description":"Status code of the response","enum":[0]}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"names"}
-                        required={false}
-                        schemaName={"string[]"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"array","items":{"type":"string"}}}
-                      >
-                        
-                      </SchemaItem>
-                    </ul>
-                  </details>
-                </TabItem><TabItem
-                  label={"Example (from schema)"}
-                  value={"Example (from schema)"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 0,\n  \"names\": [\n    \"string\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"NameListResponse"}
-                  value={"NameListResponse"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 0,\n  \"names\": [\n    \"my_tag1\",\n    \"my_tag2\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem>
-              </SchemaTabs>
-            </TabItem>
-          </MimeTabs>
-        </div>
-      </TabItem><TabItem
-        label={"404"}
-        value={"404"}
-      >
-        <div>
-          
-          
-          Not Found - The specified metalake does not exist
-          
-          
-        </div><div>
-          <MimeTabs
-            className={"openapi-tabs__mime"}
-            schemaType={"response"}
-          >
-            <TabItem
-              label={"application/vnd.gravitino.v1+json"}
-              value={"application/vnd.gravitino.v1+json"}
-            >
-              <SchemaTabs
-                className={"openapi-tabs__schema"}
-              >
-                <TabItem
-                  label={"Schema"}
-                  value={"Schema"}
-                >
-                  <details
-                    style={{}}
-                    className={"openapi-markdown__details response"}
-                    data-collapsed={false}
-                    open={true}
-                  >
-                    <summary
-                      style={{}}
-                      className={"openapi-markdown__details-summary-response"}
-                    >
-                      <strong>
-                        Schema
-                      </strong>
-                    </summary><div
-                      style={{"textAlign":"left","marginLeft":"1rem"}}
-                    >
-                      
-                    </div><ul
-                      style={{"marginLeft":"1rem"}}
-                    >
-                      <SchemaItem
-                        collapsible={false}
-                        name={"code"}
-                        required={true}
-                        schemaName={"integer"}
-                        qualifierMessage={"**Possible values:** `>= 1000` and `<= 1100`"}
-                        schema={{"type":"integer","minimum":1000,"maximum":1100,"description":"HTTP response code","example":1002}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"type"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"Internal type definition of the error"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"message"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"A human-readable message"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"stack"}
-                        required={false}
-                        schemaName={"string[]"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"array","items":{"type":"string"}}}
-                      >
-                        
-                      </SchemaItem>
-                    </ul>
-                  </details>
-                </TabItem><TabItem
-                  label={"Example (from schema)"}
-                  value={"Example (from schema)"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1002,\n  \"type\": \"string\",\n  \"message\": \"string\",\n  \"stack\": [\n    \"string\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"NoSuchMetalakeException"}
-                  value={"NoSuchMetalakeException"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1003,\n  \"type\": \"NoSuchMetalakeException\",\n  \"message\": \"Failed to operate metalake(s) [test] operation [LOAD], reason [NoSuchMetalakeException]\",\n  \"stack\": [\n    \"org.apache.gravitino.exceptions.NoSuchMetalakeException: Metalake test does not exist\",\n    \"...\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem>
-              </SchemaTabs>
-            </TabItem>
-          </MimeTabs>
-        </div>
-      </TabItem><TabItem
-        label={"409"}
-        value={"409"}
-      >
-        <div>
-          
-          
-          Conflict - The target tag already associated with the specified metadata object
-          
-          
-        </div><div>
-          <MimeTabs
-            className={"openapi-tabs__mime"}
-            schemaType={"response"}
-          >
-            <TabItem
-              label={"application/vnd.gravitino.v1+json"}
-              value={"application/vnd.gravitino.v1+json"}
-            >
-              <SchemaTabs
-                className={"openapi-tabs__schema"}
-              >
-                <TabItem
-                  label={"Schema"}
-                  value={"Schema"}
-                >
-                  <details
-                    style={{}}
-                    className={"openapi-markdown__details response"}
-                    data-collapsed={false}
-                    open={true}
-                  >
-                    <summary
-                      style={{}}
-                      className={"openapi-markdown__details-summary-response"}
-                    >
-                      <strong>
-                        Schema
-                      </strong>
-                    </summary><div
-                      style={{"textAlign":"left","marginLeft":"1rem"}}
-                    >
-                      
-                    </div><ul
-                      style={{"marginLeft":"1rem"}}
-                    >
-                      <SchemaItem
-                        collapsible={false}
-                        name={"code"}
-                        required={true}
-                        schemaName={"integer"}
-                        qualifierMessage={"**Possible values:** `>= 1000` and `<= 1100`"}
-                        schema={{"type":"integer","minimum":1000,"maximum":1100,"description":"HTTP response code","example":1002}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"type"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"Internal type definition of the error"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"message"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"A human-readable message"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"stack"}
-                        required={false}
-                        schemaName={"string[]"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"array","items":{"type":"string"}}}
-                      >
-                        
-                      </SchemaItem>
-                    </ul>
-                  </details>
-                </TabItem><TabItem
-                  label={"Example (from schema)"}
-                  value={"Example (from schema)"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1002,\n  \"type\": \"string\",\n  \"message\": \"string\",\n  \"stack\": [\n    \"string\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"TagAlreadyAssociatedException"}
-                  value={"TagAlreadyAssociatedException"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1004,\n  \"type\": \"TagAlreadyAssociatedException\",\n  \"message\": \"Failed to operate tag(s) [my_tag] operation [ASSOCIATE] under metalake [my_test_metalake], reason [TagAlreadyAssociatedException]\",\n  \"stack\": [\n    \"org.apache.gravitino.exceptions.TagAlreadyAssociatedException: Tag my_tag already associated\",\n    \"...\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem>
-              </SchemaTabs>
-            </TabItem>
-          </MimeTabs>
-        </div>
-      </TabItem><TabItem
-        label={"5xx"}
-        value={"5xx"}
-      >
-        <div>
-          
-          
-          A server-side problem that might not be addressable from the client side. Used for server 5xx errors without more specific documentation in individual routes.
-          
-          
-        </div><div>
-          <MimeTabs
-            className={"openapi-tabs__mime"}
-            schemaType={"response"}
-          >
-            <TabItem
-              label={"application/vnd.gravitino.v1+json"}
-              value={"application/vnd.gravitino.v1+json"}
-            >
-              <SchemaTabs
-                className={"openapi-tabs__schema"}
-              >
-                <TabItem
-                  label={"Schema"}
-                  value={"Schema"}
-                >
-                  <details
-                    style={{}}
-                    className={"openapi-markdown__details response"}
-                    data-collapsed={false}
-                    open={true}
-                  >
-                    <summary
-                      style={{}}
-                      className={"openapi-markdown__details-summary-response"}
-                    >
-                      <strong>
-                        Schema
-                      </strong>
-                    </summary><div
-                      style={{"textAlign":"left","marginLeft":"1rem"}}
-                    >
-                      
-                    </div><ul
-                      style={{"marginLeft":"1rem"}}
-                    >
-                      <SchemaItem
-                        collapsible={false}
-                        name={"code"}
-                        required={true}
-                        schemaName={"integer"}
-                        qualifierMessage={"**Possible values:** `>= 1000` and `<= 1100`"}
-                        schema={{"type":"integer","minimum":1000,"maximum":1100,"description":"HTTP response code","example":1002}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"type"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"Internal type definition of the error"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"message"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"A human-readable message"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"stack"}
-                        required={false}
-                        schemaName={"string[]"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"array","items":{"type":"string"}}}
-                      >
-                        
-                      </SchemaItem>
-                    </ul>
-                  </details>
-                </TabItem><TabItem
-                  label={"Example (from schema)"}
-                  value={"Example (from schema)"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1002,\n  \"type\": \"string\",\n  \"message\": \"string\",\n  \"stack\": [\n    \"string\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"Example"}
-                  value={"Example"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1002,\n  \"type\": \"RuntimeException\",\n  \"message\": \"Internal Server Error\",\n  \"stack\": [\n    \"java.lang.RuntimeException: Internal Server Error\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem>
-              </SchemaTabs>
-            </TabItem>
-          </MimeTabs>
-        </div>
-      </TabItem>
-    </ApiTabs>
-  </div>
-</div>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./associate-tags.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
       

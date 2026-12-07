@@ -1,0 +1,69 @@
+---
+id: alter-term
+title: "Alter a glossary term"
+description: "Applies all edits in order in one transaction. A matching no-op preserves the revision. The response identifies the exact returned business revision. To continue a pending rename, address a published term by its live name and a term awaiting first publication by its current candidate name. A stale expectedRevision returns 409. Clearing a definition or source reference requires an explicit null. With authorization enabled, editing requires effective VIEW_DEFINITION and either MANAGE_DEFINITIONS or current ownership with CREATE_DEFINITION. Move a term by removing its old domain and adding its new domain in one update. Clearing the domain moves the term to General. Immediate and draft moves require effective CREATE_DEFINITION at the destination. Moving an approved term under review requires MANAGE_DEFINITIONS at the destination for approval. Referenced terms and newly selected domains other than General must be readable. Moving a term to APPROVED or DEPRECATED requires effective MANAGE_DEFINITIONS."
+sidebar_label: "Alter a glossary term"
+hide_title: true
+hide_table_of_contents: true
+api: eJztXI1uIzeSfhWibw9IsLKs8U4WNwYOOI2tZJ2dsQ1JzuxC8Q2o7pKbMZvskGzJOq/e/VBF9o/UbdnjzCHARQtkx+omi1XF4seqYrEfI52D4U5odZFEpxGXDswUTBb1IsfvbHQ6i+6ktpabdXTbixKwsRE5to9Oo2GeSwGWcSkZJMJZJhTTJgFDfyhgznBleYzt+2zIMu7iVKg7pvSRzlluwIJZgmUuBWZgKSw1nNIvm2tlgYkElBMLEVrBA48dM+AKoyBh88IKBdY2e2sWa+WEKoBxloNKcEQDimfQYzxJDLbnLC/mUtgUEubAZGy+ZiiBFEtg2JRxlTDu3/EVFw6pLISxzveMSWtlt7gwBpRjMVeJSLjzNFBm67hEtnOIHSTjwGaQwLK3g3d9diaBG6TPWQILoQSR1oZZXZgYlbEAA4r++rUQBnWukKYUsXBMFVL22SfhUsYLl2oj/sczB4rPJSQ9mh2vhdAdFguIHcr608Xo0+fz0fcXlxfTi6tLEhuES8Gwj8PL4Q+jxssJ8lSKqlcKjE1FzlY48tl4NJw2G/fZR72EUoXzNTOQ6SVygQrTMmGJzrhQXtFJUr5RsCrfBCsqctRoQ01oCKFJpkv7oWGcZj+AAsNln11kGSQC5wJHSAxfuNA8qKGhhRb3jDs/DFgnFPcW/NHzzxXjeW70srSdQqHNownCqtZxh/raRNlCm0ANeR6XM+0pW2JdwUqumQVJJhQkt0zTJLmUq1JmlhXWsTmaCU9w6muWK/UMr6/HVz+NznEqz0fX49HZcDo677KMNv/9qBdhQ7DuvU7W0eljFPol0akzBfQiXHqgHL7iCA9+mRz/YhExHiMbp5Bx/Mutc4hOIz3/BWIX6HpCs8hPuEXEyQ0ilBNgsdPuMmoQsg5NI9rFqDOdrytwmOp7UGxhdIbr3whtSFN+DhA1Elp53MNZn11lAidMWLYQIEM7xQrVbnpZSIkqzbhcaJPh/OFgNix09nYw6AVI8YhAr7dgINr0KslrubgxfB31IuEgo+dawdUiOp3tV+F/0ctepGB1yTNoq9I36NAfqCJDCh4xo9tNTaTVerPZ9F7Mx3kFba/gxiumSWKzS7SjNyIjrgNvnS/n1jruig77e5ZNC24S+m4qMs8bKbdwJJQFZQUtPVqsvjeuuZw7BwZb/vc3s/PkdjY2t7Mhv519v7idTd3tv+jHde7/w5dX+nb20/J2NoJb7PAv6oU/ygb491nsqUxd1fDbP6EwDzzLUWlRCRboDghHj9A78CJeqLxwX2ACdq20Wmev0CpPkknZeVMT+g3m+HpeaBeDr8yOh/TXaeY89N1UZH4PRrxaviovc6N5AuZ1Wnlfdt7UhH4XXrxivjI7BiR3kLxONeOy86Ym9Lvw4lXzldmRQt2/Brn9BvPB996UdPbsw3sdGCPbLEg+B/mCXapH3TvaoWPBXXQaFUa09pChYnxutSwcsL9Np9fojOC/E3Yz/tCPNpttCEdBUasvBkyKRMaweOWmWHffNIl9xT07MIVztOSyeI3LY8Fdl1SQz4pk2x7LQX6DpVbUX7tyXsrrZoMNMqEuvO2+2TWGG+91jr1r780iKiNw4uhkMMB/tk1uUsQxWLsoJCuTBKzKJ6Df8kQwsFRJ/87wJcakur988+d2dLA9UO3k9RgvEuF6VfgH2TxEoRTkCQOxYwFh6VGAlBBOxToDHwD4lENII9TZg0tujF5hXOXDL4PRmhEY6lE3bDeXwOJUyMSAwvjLNQJ0ihawb5nGCPG+d/djrjA8Kyz4YAKZUPDg2rFH1Iu4lMHR39bGlJxDxXObaueDb4ybm1mJDBxPuOPbZPYZZawTtEnkvG2P9LK2K6Ec3IGp7XGA9kVdn8FFiigqvxjfNQIzXLhgKKzrRTTNtaNmK2Tf4q10M2xji+5FKszhvs1JdccziKpfEFA0+Ht+p6iWYzMw2J7acbnm0ETIOoo8BxNzC8zmIKVQd33m3W8m0P/2JhrvBBA4709hx/l4+P006jV9+zoPgIpqe/qol4Z5dc3ythzXHbbI9IJxtjLCAe5NqbBOGxFzSTF4n11XmTpvE5alfAlMwh2P182IiJEE/R3TwgYXScOm6Af2IKwtk33j5tsqW9d42rKUQLjDGBph2Wxw9O72z39qKWLi0Fo89z6T6dYMFC6ohHFLCb9YZFwyTxUzNGValP317dFcOPwde3SKNlvida3IykcQyv31bUSwLzKc+Te7vL3fzZ3iDG3BYgkyNLBX5Z5N6frm/YeLyd+8RQUjm9y8/3gxndKz8ejH0Zn/c3JzPRpPRudocJvu2XmRcNvLsRVWh0xlnektJe2hBWJnNoeFNtBO7JLIXfbxFfmqk8VtvlYpKKZ0o42w1ebjNM1TzKUE0/btGqsPpaCsOyTv1228uUZTw1yuYgk4LiQkTGp9X+SYgC+ks332SZuE0li437oUhGEhB1hDUg03X+Qmr7TBZUjJtfbCo7ddEO3b77HEy+HHEVrZPy+vLv/5Mbr1Ds1cEMB0wG6tBrn2mg9tMcfOFa0NYUuxIemQN+MPwbs6GbxQ+nuhUPrwriV+eP4MkUUh5aXfValZi0zV4Nks1PeFlGv2a8ElHrck/hQkQIIfm9L/WqEloHIsZFw5EbNMJyBpxXQ7rl7/TycutzkmveyZXYHJqQyUg+Tz3Du/T+tqB8uf8atj7rjU+CS4ongMhuu4F2Fun1xaWWSKjFaCBRzC6VzEaAKohdLYlHbb6fFZlIEzIsYGzwQIZcMvVQy6lV9bI+Ucf66l65UM7t0Sf/550rKwER3e+d7evDyk7DWqzWbHJ3nv12bUXNNTU6i4TB10L25ylMv2fTY1BTQWPFf+OKWE2BoAhHW2seDnWkvgBKyl79ka8ge9BEPSlGc13cjNrmRShRoYGwSUzQrpRC6hEd7YF2Bsw8Fs55he0KmdfXlBpz9GnuTLchbdi6xWAZ52+mDvuqtdQ7tVKPNFc0JHs10D7/olL4yJns2dWXKD7owucsK3rqDPb0+bMrR7NoYYYjMmlJ/N6qiU/VBmDtBFoUnpt1AtNsCd7kix7g6CMTpyz1apZtQLUwW+/oBokxtIz6eiexOtrA29tCMnSNj2KPhiizJbcVsOiaNIbt1HneDe+6WMY1fES79v77LfIJz8nwixNfzWCqI5pGRZCOxf4D1vdtMCz+riKue/FlDHVz7tUyVeWIxnwEI53S7DWHiPZiv3Ytso0HpQBupR117ejh+fw8FmcH3b3vFKdutRdxp8wqi6fkub9NuulN2FWnIpktKV7bGFwJKfHksFGG7idB1yaKEApcrrxSlXd1TQEuIDeIgBqqKNlTb3bF4kd+CqM+0P1HCqNR1+jB5iyH0ZBR2r486WYBRcbskU+hDckYX9WoBZ70kiPl9RsC35j5OrSwbGaMNyvpaaJ3Wci0UodcUROQqLwpA/4MMiixESlR8hgZa7Zi2/qyCu59NlL0+i1RH6YDCgSCL8fIM/t6WgHaviNCTtqvPaN4PByR643jUF9NS4ZNhsq+5o0RCVvD0v37MUhywtMq6OyuoTVvb02YP4vmMXSwDTG97t6IqVz6v3LBH8TmmLviFRw+qyGPrsilLO2lhmU11gXZGwNLwITl+da6a8iumvYB7+EiqWRQIjlHWCRKdI8z8XXFpgc4g55uEEheoIHhp/lXqr4hC/OwVL6bMLXALe7QsFWFj9lMCCFzLEmE4zvtQiYXMD/B4XUUhzxVKActZnlT1aNQpQ+mwCwGZXn4aTazYeTaZsAnFhhFufMhKBpVwlGJHffpM6l9vT4+M4Be5sCuAsGAG2r1fc5n1t7pqvjpHa55La5zN883mCr/qpy+S/kTEcldS/JYidnX0aHZ0M3jXGWkE/E84Akcek33FtV/b4ZPCOqH3b3+e+NJCWZPpIgUeJaX9pY9q0cqiZ5PF9WU3oFyiW+SyFBMSuT+Tob1XICVsXyWE3TFZKft/0vFmcQnzPuLS6Ua7zl+CNZMJanL+y4wGxDoh1QKwDYtWI9bYbsTAqSmo/WtgKSuhwJElg3xHqAUsOWHLAkj8clrzrxpLKaxGWKY1JE8wNeI/GZ/E7rhJwiZa6DhnOXrhd4ePjOnwW1tcr08kU1UiX9f8+4A+HvLmBJWXkiQwd8h7Q64BeB/Q6oFeFXm++6yp48SfJZx4ojqZoz+Utll3IOCDKAVEOiHJAlBJRvvvHP9qIMmR+Mo+sSIDlRs8lZF6DmbhLHTlICC7+IiiZRlUQ6hXOsGuf3ZRVmp4g++7hwS8DS4akC/SBDBXmxegJsUTHRW0BdH8xEUuRFFjjpgsH9rcVxR4g7QBpB0j7/wppDTMv1xKae1X1MS4UHr9W52hRw3BrW594rBqFZRyschb9wpe8L7m66+/SOWXdnamQCUsZuOEZODCWard8kUBUhpwoKJpxzl3aeWTcrCJrdNq9N9xCubqcoRrT+Q8TNMfbJdNRKe8v4o+o5hZv30pu07LuyF/0t+zfT77vR/uYuKWip1TjRxLw1mPPM3AaHZcy2ePH8s/NMVX0HD/iPxukS3r1+qOaleiRhoLN6fHxY6qt25w+5tq4zfHjnFu45i7dtLRJl7xFzOZUDe6n6mb8oecxAD/CkHOD3yLQaiHuCkMXwOk2jBH4t612E+hOI/h35WTdjC965ZcA0P4pL4nroE+c0WKPTiN8hMaLUnSTxTfVdxfKWw9h08QiY5Jki6bUMZdEEO1PmycI4xt/l8KXcPkhyg8EUP8m1f8YvBsgwVLDbaJXeSgDyA0sxAOimA9DQCV0o5u07LfyLdI8F6FQzQaEobm+GhYuPcEPM/z4aeqr6cxSxIBlEZiDwXKYx+g9tyLGltHpjB78HcwcjLbVswbdCc0RTeUO9do/wCOuk3aVBDX3xoIdetFC6pXfuQmUzwxQBQWXHraw+OKGrLWEP3jwQHFEQxyFLSbW2bELFzhsrPNgaDui+inj4adfeTRtdT1PgRcfiE1ck46auxRZinH76we3r6GvSmaywl5l3TjHIsbJ3tblk+0V3GmH34qgSg90vcb1dw5GNS63P0BQ+wrV3f1ZdYOrvETfuEJfl1XVrVqX21tX27t61XfN6wsl9a2OZsvG/enGdeUumtu3m59pXF8+rq/7Pk30RU0bN3cbRYxPE31h48at10aZ49NkX9i4eWe0qoScVRWMDdMwjZ+b291ZrEoLt8oMn5jz6/qeY33nrx4qXEt8Wra9/emmINbc0VoJXkq9QsklG15fkLQxYLFRVTcYDXMep8BO+oNK4hI4VqtVn9NrcpxCX3v84eJsdDkZHZ30B+Q4bZWKRfh00MIxWhbhmy9l6FXXB+JTf5kj0Cm3s7YQ/Z+V31+sy7hqCoIlUYzXxU/B8dji47EO5A4fQjp8COnwIaQ/2oeQAqg6eHDHucQdra5I98HBrIqScHs4bUQ/JBI+K+/beu95Fj2S/39j5GaDj6kIEl3A2ov3F4J9AiCJTimQ3wNN34xDhPQt2xONdcpS7p1q3dhWol50D+tmAIg7zOv4+cLo7BVMknppT0vBewezx/CqeeLQ6No6VEDxfI9hjBHzE22703dbceP1DTrd8/DhrIwi/MhwvFWE/09sa1IZOdD0DH0JdVf4IN+TxP/9L1WB9+s=
+sidebar_class_name: "put api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Alter a glossary term"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/metalakes/{metalake}/terms/{term}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Applies all edits in order in one transaction. A matching no-op preserves the revision. The response identifies the exact returned business revision. To continue a pending rename, address a published term by its live name and a term awaiting first publication by its current candidate name. A stale expectedRevision returns 409. Clearing a definition or source reference requires an explicit null. With authorization enabled, editing requires effective VIEW_DEFINITION and either MANAGE_DEFINITIONS or current ownership with CREATE_DEFINITION. Move a term by removing its old domain and adding its new domain in one update. Clearing the domain moves the term to General. Immediate and draft moves require effective CREATE_DEFINITION at the destination. Moving an approved term under review requires MANAGE_DEFINITIONS at the destination for approval. Referenced terms and newly selected domains other than General must be readable. Moving a term to APPROVED or DEPRECATED requires effective MANAGE_DEFINITIONS.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./alter-term.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./alter-term.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./alter-term.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

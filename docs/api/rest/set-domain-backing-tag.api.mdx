@@ -1,0 +1,69 @@
+---
+id: set-domain-backing-tag
+title: "Set or remove the backing tag"
+description: "Binds an existing tag by name, or removes the binding when backingTag is null. When the binding changes, the new tag must accept an assignment without a value; a tag with an allowed-values list returns 400. Setting the current backing tag again returns 200 and leaves the binding unchanged. A tag backs at most one domain. Members are not migrated; previous tag assignments remain unchanged. Requires MANAGE_DOMAIN on the domain, inherited from its current parent or the metalake. Binding a tag additionally requires ownership of that tag or the metalake; removing a binding needs no tag privilege. Hidden drafts return 404; other permission failures return 403."
+sidebar_label: "Set or remove the backing tag"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "put api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Set or remove the backing tag"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/metalakes/{metalake}/domains/{domain}/backingTag"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Binds an existing tag by name, or removes the binding when backingTag is null. When the binding changes, the new tag must accept an assignment without a value; a tag with an allowed-values list returns 400. Setting the current backing tag again returns 200 and leaves the binding unchanged. A tag backs at most one domain. Members are not migrated; previous tag assignments remain unchanged. Requires MANAGE_DOMAIN on the domain, inherited from its current parent or the metalake. Binding a tag additionally requires ownership of that tag or the metalake; removing a binding needs no tag privilege. Hidden drafts return 404; other permission failures return 403.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./set-domain-backing-tag.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./set-domain-backing-tag.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./set-domain-backing-tag.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

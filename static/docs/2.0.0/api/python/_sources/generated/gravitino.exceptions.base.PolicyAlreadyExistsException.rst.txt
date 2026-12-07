@@ -1,0 +1,6 @@
+gravitino.exceptions.base.PolicyAlreadyExistsException
+======================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: PolicyAlreadyExistsException

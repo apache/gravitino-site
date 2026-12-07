@@ -1,0 +1,6 @@
+gravitino.exceptions.base.NonEmptyDomainException
+=================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: NonEmptyDomainException

@@ -1,0 +1,88 @@
+.. Licensed to the Apache Software Foundation (ASF) under one
+   or more contributor license agreements.  See the NOTICE file
+   distributed with this work for additional information
+   regarding copyright ownership.  The ASF licenses this file
+   to you under the Apache License, Version 2.0 (the
+   "License"); you may not use this file except in compliance
+   with the License.  You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing,
+   software distributed under the License is distributed on an
+   "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+   KIND, either express or implied.  See the License for the
+   specific language governing permissions and limitations
+   under the License.
+
+gravitino.api.policy.policy\_content.IcebergDataCompactionContent
+=================================================================
+
+.. currentmodule:: gravitino.api.policy.policy_content
+
+.. autoclass:: IcebergDataCompactionContent
+   :members:                                    
+   :show-inheritance:                           
+   :inherited-members:                          
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~IcebergDataCompactionContent.__init__
+      ~IcebergDataCompactionContent.data_file_mse_weight
+      ~IcebergDataCompactionContent.delete_file_number_weight
+      ~IcebergDataCompactionContent.execution_spec
+      ~IcebergDataCompactionContent.max_partition_num
+      ~IcebergDataCompactionContent.min_data_file_mse
+      ~IcebergDataCompactionContent.min_delete_file_number
+      ~IcebergDataCompactionContent.properties
+      ~IcebergDataCompactionContent.rewrite_options
+      ~IcebergDataCompactionContent.rewrite_strategy
+      ~IcebergDataCompactionContent.rules
+      ~IcebergDataCompactionContent.sort_order
+      ~IcebergDataCompactionContent.supported_object_types
+      ~IcebergDataCompactionContent.validate
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~IcebergDataCompactionContent.DATA_FILE_MSE_METRIC
+      ~IcebergDataCompactionContent.DATA_FILE_MSE_WEIGHT_KEY
+      ~IcebergDataCompactionContent.DEFAULT_DATA_FILE_MSE_WEIGHT
+      ~IcebergDataCompactionContent.DEFAULT_DELETE_FILE_NUMBER_WEIGHT
+      ~IcebergDataCompactionContent.DEFAULT_MAX_PARTITION_NUM
+      ~IcebergDataCompactionContent.DEFAULT_MIN_DATA_FILE_MSE
+      ~IcebergDataCompactionContent.DEFAULT_MIN_DELETE_FILE_NUMBER
+      ~IcebergDataCompactionContent.DEFAULT_REWRITE_OPTIONS
+      ~IcebergDataCompactionContent.DEFAULT_REWRITE_STRATEGY
+      ~IcebergDataCompactionContent.DEFAULT_SORT_ORDER
+      ~IcebergDataCompactionContent.DELETE_FILE_NUMBER_METRIC
+      ~IcebergDataCompactionContent.DELETE_FILE_NUMBER_WEIGHT_KEY
+      ~IcebergDataCompactionContent.JOB_OPTIONS_PREFIX
+      ~IcebergDataCompactionContent.JOB_TEMPLATE_NAME_KEY
+      ~IcebergDataCompactionContent.JOB_TEMPLATE_NAME_VALUE
+      ~IcebergDataCompactionContent.MAX_PARTITION_NUM_KEY
+      ~IcebergDataCompactionContent.MIN_DATA_FILE_MSE_KEY
+      ~IcebergDataCompactionContent.MIN_DELETE_FILE_NUMBER_KEY
+      ~IcebergDataCompactionContent.REWRITE_STRATEGY_BINPACK
+      ~IcebergDataCompactionContent.REWRITE_STRATEGY_KEY
+      ~IcebergDataCompactionContent.REWRITE_STRATEGY_SORT
+      ~IcebergDataCompactionContent.SCORE_EXPR
+      ~IcebergDataCompactionContent.SCORE_EXPR_KEY
+      ~IcebergDataCompactionContent.SORT_ORDER_KEY
+      ~IcebergDataCompactionContent.STRATEGY_TYPE_KEY
+      ~IcebergDataCompactionContent.STRATEGY_TYPE_VALUE
+      ~IcebergDataCompactionContent.TRIGGER_EXPR
+      ~IcebergDataCompactionContent.TRIGGER_EXPR_KEY
+   
+   
