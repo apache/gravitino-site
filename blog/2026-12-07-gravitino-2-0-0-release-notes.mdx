@@ -17,7 +17,7 @@ For the complete list of commits and pull requests included in this release, see
 
 A data catalog knows tables and columns, but not what the data means to the business. That knowledge lives in wikis, BI tools and people's heads. The same metric ends up defined differently by different teams, and an AI agent that queries data has no reliable way to learn what "active customer" or "net revenue" means. Gravitino 2.0.0 adds a business semantic layer next to the technical metadata, governed with the same ownership and access control, so people and agents find business meaning in the same place they find the data.
 
-The layer is made of five pieces that build on each other: domains organize the data by business area, the glossary defines the words the business uses, knowledge base articles explain the details, semantic models turn definitions into consistent metrics, and ontologies connect it all into one shared model of the business. Semantic models and ontologies are exchanged through the open Apache Ossie specification, so business definitions are not trapped in any single tool.
+The layer is made of five pieces that build on each other: domains organize the data by business area, the glossary defines the words the business uses, knowledge base articles explain the details, semantic models turn definitions into consistent metrics, and ontologies connect it all into one shared model of the business. Semantic models and ontologies are exchanged through the open Apache Ossie (incubating) specification, so business definitions are not trapped in any single tool.
 
 ### Domains
 
@@ -41,7 +41,7 @@ Learn more: [#15067](https://github.com/apache/gravitino/issues/15067) · [Knowl
 
 Terms and articles describe metrics in words, while semantic models make those definitions precise and reusable. Today metric definitions are scattered across dbt, BI tools and engine-specific semantic views, so the same KPI is often calculated in several different ways, and moving a definition from one tool to another means rewriting it. A semantic model defines business metrics and dimensions on top of the physical tables, once, in a vendor-neutral place, and glossary terms can point to the metrics that implement them.
 
-**First-class Apache Ossie support.** Gravitino 2.0.0 adopts [Apache Ossie](https://github.com/apache/ossie), the open specification for exchanging semantic definitions between tools. Semantic models can be imported from and exported to Ossie documents in YAML or JSON, including earlier revisions of a model. A definition authored in one tool can be governed in Gravitino and handed to any other tool that speaks Ossie, without being locked into a single vendor.
+**First-class Apache Ossie (incubating) support.** Gravitino 2.0.0 adopts [Apache Ossie (incubating)](https://github.com/apache/ossie), the open specification for exchanging semantic definitions between tools. Semantic models can be imported from and exported to Ossie documents in YAML or JSON, including earlier revisions of a model. A definition authored in one tool can be governed in Gravitino and handed to any other tool that speaks Ossie, without being locked into a single vendor.
 
 Learn more: [#12209](https://github.com/apache/gravitino/issues/12209) · [Semantic models documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/semantic-models.md)
 
@@ -49,7 +49,7 @@ Learn more: [#12209](https://github.com/apache/gravitino/issues/12209) · [Seman
 
 The last piece ties the layer together. Semantic models describe metrics, but not the business entities behind them or how those entities relate. An ontology captures the shared business concepts of a metalake, such as Customer and Order and the relationships between them. A mapping connects these concepts to semantic models and to where they live in the data. Because Gravitino knows every mapping that uses an ontology, one team's change cannot silently break another team's work.
 
-Ontologies and mappings speak Apache Ossie as well. Gravitino imports them as Ossie documents, governs them with ownership and access control, and exports them again, so the same business vocabulary moves between tools instead of being redefined in each one.
+Ontologies and mappings speak Apache Ossie (incubating) as well. Gravitino imports them as Ossie documents, governs them with ownership and access control, and exports them again, so the same business vocabulary moves between tools instead of being redefined in each one.
 
 Learn more: [#15255](https://github.com/apache/gravitino/issues/15255) · [Ontologies and mappings documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/ontologies-and-mappings.md)
 
