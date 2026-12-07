@@ -1,0 +1,69 @@
+---
+id: delete-domain
+title: "Delete a domain"
+description: "Only a draft domain can be deleted. Deleting a published domain returns HTTP 400 (IllegalArgumentException). The server checks the status before the subdomains and direct definition memberships. A draft domain with subdomains, Knowledge Base Articles or glossary terms returns HTTP 409 (NonEmptyDomainException, code 1005). Detach or delete its subdomains and remove its definition memberships before retrying. Under immediate publication or for a draft term, clearing its governing domain takes term edit access and effective CREATE_DEFINITION on General. Under an approval policy, a source editor can propose clearing an approved term's domain. A steward with MANAGE_DEFINITIONS on General must approve the move. The built-in General domain cannot be deleted. Deletion keeps the backing tag, its assignments and tagged objects. Returns dropped=false if the domain is absent or is a draft hidden from the caller. Requires MANAGE_DOMAIN on the domain, inherited from its current parent or the metalake. Other permission failures return 403."
+sidebar_label: "Delete a domain"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "delete api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Delete a domain"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/metalakes/{metalake}/domains/{domain}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Only a draft domain can be deleted. Deleting a published domain returns HTTP 400 (IllegalArgumentException). The server checks the status before the subdomains and direct definition memberships. A draft domain with subdomains, Knowledge Base Articles or glossary terms returns HTTP 409 (NonEmptyDomainException, code 1005). Detach or delete its subdomains and remove its definition memberships before retrying. Under immediate publication or for a draft term, clearing its governing domain takes term edit access and effective CREATE_DEFINITION on General. Under an approval policy, a source editor can propose clearing an approved term's domain. A steward with MANAGE_DEFINITIONS on General must approve the move. The built-in General domain cannot be deleted. Deletion keeps the backing tag, its assignments and tagged objects. Returns dropped=false if the domain is absent or is a draft hidden from the caller. Requires MANAGE_DOMAIN on the domain, inherited from its current parent or the metalake. Other permission failures return 403.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./delete-domain.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./delete-domain.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./delete-domain.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

@@ -253,6 +253,11 @@ const sidebars: SidebarsConfig = {
               type: 'doc'
             },
             {
+              id: 'fileset-catalog-with-cos',
+              label: 'Fileset catalog with COS',
+              type: 'doc'
+            },
+            {
               id: 'fileset-catalog-with-adls',
               label: 'Fileset catalog with adls',
               type: 'doc'
@@ -281,6 +286,57 @@ const sidebars: SidebarsConfig = {
             }
           ]
         }
+      ]
+    },
+    {
+      label: 'Sematics',
+      type: 'category',
+      items: [
+        {
+          id: 'domains',
+          label: 'Domains',
+          type: 'doc'
+        },
+        {
+          id: 'business-glossary',
+          label: 'Business Glossary',
+          type: 'doc'
+        },
+        {
+          id: 'knowledge-base-articles',
+          label: 'Knowledge base articles',
+          type: 'doc'
+        },
+        {
+          id: 'semantic-models',
+          label: 'Semantic models',
+          type: 'doc'
+        },
+        {
+          id: 'ontologies-and-mappings',
+          label: 'Ontologies and mappings',
+          type: 'doc'
+        },
+        {
+          id: 'manage-domains-in-gravitino',
+          label: 'Manage domains in Gravitino',
+          type: 'doc'
+        },
+        {
+          id: 'manage-glossary-terms-in-gravitino',
+          label: 'Manage glossary terms in Gravitino',
+          type: 'doc'
+        },
+        {
+          id: 'manage-semantic-model-metadata-using-gravitino',
+          label: 'Manage semantic model metadata',
+          type: 'doc'
+        },
+        {
+          id: 'manage-ontologies-and-mappings-in-gravitino',
+          label: 'Manage ontologies and mappings',
+          type: 'doc'
+        },
       ]
     },
     {
@@ -316,6 +372,26 @@ const sidebars: SidebarsConfig = {
           id: 'iceberg-compaction-policy',
           label: 'Iceberg compaction policy',
           type: 'doc'
+        },
+        {
+          id: 'iceberg-orphan-file-removal-policy',
+          label: 'Iceberg orphan file removal policy',
+          type: 'doc'
+        },
+        {
+          id: 'iceberg-rewrite-manifests-policy',
+          label: 'Iceberg rewrite manifests policy',
+          type: 'doc'
+        },
+        {
+          id: 'iceberg-snapshot-expiration-policy',
+          label: 'Iceberg snapshot expiration policy',
+          type: 'doc'
+        },
+        {
+          id: 'table-maintenance-service/service',
+          label: 'Service',
+          type: 'doc'
         }
       ]
     },
@@ -331,6 +407,11 @@ const sidebars: SidebarsConfig = {
               label: 'Trino',
               type: 'category',
               items: [
+                {
+                  id: 'trino-connector/index',
+                  label: 'Index',
+                  type: 'doc'
+                },
                 {
                   id: 'trino-connector/trino-connector',
                   label: 'Overview',
@@ -457,6 +538,16 @@ const sidebars: SidebarsConfig = {
                   id: 'spark-connector/spark-authentication-with-gravitino',
                   label: 'Authentication',
                   type: 'doc'
+                },
+                {
+                  id: 'spark-connector/spark-rest-catalog-discovery',
+                  label: 'REST catalog discovery',
+                  type: 'doc'
+                },
+                {
+                  id: 'spark-connector/spark-integration-test',
+                  label: 'Integration test',
+                  type: 'doc'
                 }
               ]
             },
@@ -536,6 +627,11 @@ const sidebars: SidebarsConfig = {
               id: 'iceberg-rest-engine/pyiceberg',
               label: 'PyIceberg',
               type: 'doc'
+            },
+            {
+              id: 'iceberg-rest-engine/ray',
+              label: 'Ray',
+              type: 'doc'
             }
           ]
         }
@@ -559,6 +655,16 @@ const sidebars: SidebarsConfig = {
           id: 'how-to-use-relational-backend-storage',
           label: 'How to use relational backend storage',
           type: 'doc'
+        },
+        {
+          id: 'health-and-readiness',
+          label: 'Health and readiness',
+          type: 'doc'
+        },
+        {
+          id: 'cli',
+          label: 'Command line interface',
+          type: 'doc'
         }
       ]
     },
@@ -579,6 +685,11 @@ const sidebars: SidebarsConfig = {
         {
           id: 'lineage/gravitino-server-lineage',
           label: 'Gravitino Server Lineage support',
+          type: 'doc'
+        },
+        {
+          id: 'lineage/gravitino-flink-lineage',
+          label: 'Gravitino Flink Lineage support',
           type: 'doc'
         }
       ]
@@ -621,6 +732,11 @@ const sidebars: SidebarsConfig = {
           id: 'security/credential-vending',
           label: 'Credential Vending',
           type: 'doc'
+        },
+        {
+          id: 'security/secret-manager',
+          label: 'Secret manager',
+          type: 'doc'
         }
       ]
     },
@@ -645,13 +761,103 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       items: [
         {
-          id: 'manage-metalake-using-gravitino',
-          label: 'Manage metalake',
+          id: 'metalakes',
+          label: 'Metalakes',
+          type: 'doc'
+        },
+        {
+          id: 'catalogs-and-schemas',
+          label: 'Catalogs and schemas',
+          type: 'doc'
+        },
+        {
+          id: 'tables-and-views',
+          label: 'Tables and views',
+          type: 'doc'
+        },
+        {
+          id: 'partitions',
+          label: 'Partitions',
+          type: 'doc'
+        },
+        {
+          id: 'filesets',
+          label: 'Filesets',
+          type: 'doc'
+        },
+        {
+          id: 'functions',
+          label: 'Functions',
+          type: 'doc'
+        },
+        {
+          id: 'topics',
+          label: 'Topics',
+          type: 'doc'
+        },
+        {
+          id: 'tags',
+          label: 'Tags',
+          type: 'doc'
+        },
+        {
+          id: 'policies',
+          label: 'Policies',
+          type: 'doc'
+        },
+        {
+          id: 'jobs',
+          label: 'Jobs',
+          type: 'doc'
+        },
+        {
+          id: 'statistics',
+          label: 'Statistics',
+          type: 'doc'
+        },
+        {
+          id: 'expression',
+          label: 'Expression system',
           type: 'doc'
         },
         {
           id: 'table-partitioning-distribution-sort-order-indexes',
           label: 'Table partitioning, distribution, sort ordering and indexes',
+          type: 'doc'
+        },
+        {
+          id: 'jdbc-catalog-connection-validation',
+          label: 'JDBC catalog connection validation',
+          type: 'doc'
+        },
+        {
+          id: 'k8s-job-executor',
+          label: 'Kubernetes job executor',
+          type: 'doc'
+        },
+        {
+          id: 'local-job-executor',
+          label: 'Local job executor',
+          type: 'doc'
+        },
+        {
+          id: 'development/custom-job-executor',
+          label: 'Custom job executor',
+          type: 'doc'
+        },
+        {
+          id: 'development/custom-partition-storage',
+          label: 'Custom partition storage',
+          type: 'doc'
+        },
+        {
+          id: 'manage-metalake-using-gravitino',
+          label: 'Manage metalake',
+          type: 'doc'
+        },
+        {
+          id: 'manage-catalogs-and-schemas',
+          label: 'Manage catalogs and schemas',
           type: 'doc'
         },
         {
@@ -665,11 +871,6 @@ const sidebars: SidebarsConfig = {
           type: 'doc'
         },
         {
-          id: 'expression',
-          label: 'Expression system',
-          type: 'doc'
-        },
-        {
           id: 'manage-view-metadata-using-gravitino',
           label: 'Manage view metadata',
           type: 'doc'
@@ -677,11 +878,6 @@ const sidebars: SidebarsConfig = {
         {
           id: 'manage-fileset-metadata-using-gravitino',
           label: 'Manage fileset metadata',
-          type: 'doc'
-        },
-        {
-          id: 'how-to-use-gvfs',
-          label: 'Use Gravitino Virtual File System with Filesets',
           type: 'doc'
         },
         {
@@ -717,6 +913,11 @@ const sidebars: SidebarsConfig = {
         {
           id: 'manage-statistics-in-gravitino',
           label: 'Manage statistics in Gravitino',
+          type: 'doc'
+        },
+        {
+          id: 'how-to-use-gvfs',
+          label: 'Use Gravitino Virtual File System with Filesets',
           type: 'doc'
         },
         {
@@ -779,7 +980,12 @@ const sidebars: SidebarsConfig = {
           id: 'how-to-upgrade',
           label: 'How to upgrade',
           type: 'doc'
-        }
+        },
+        {
+          id: 'migration-guide',
+          label: 'Migration guide',
+          type: 'doc'
+        },
       ]
     },
     'glossary'

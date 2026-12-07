@@ -1,0 +1,69 @@
+---
+id: test-existing-catalog-connection
+title: "Test an existing catalog connection"
+description: "Runs the provider's smallest meaningful, read-only catalog-level operation using the catalog's stored configuration and effective credentials. Optional proposed catalog changes are applied to a temporary effective configuration for this probe and are not persisted. This fail-fast preflight surfaces configuration and connectivity failures before regular catalog operations, but does not guarantee that every object-level or mutating operation will succeed. Fileset catalogs test all catalog-level `location` and `location-*` targets. Model and Generic catalogs do not support connection testing. Expected test failures are returned as application error codes in an HTTP 200 response. When authorization is enabled, testing with the stored configuration requires the same access as loading the catalog, and testing with proposed changes requires owning the metalake or the catalog, the same as altering it. Callers without that access receive an HTTP 403 response."
+sidebar_label: "Test an existing catalog connection"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Test an existing catalog connection"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/metalakes/{metalake}/catalogs/{catalog}/testConnection"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Runs the provider's smallest meaningful, read-only catalog-level operation using the catalog's stored configuration and effective credentials. Optional proposed catalog changes are applied to a temporary effective configuration for this probe and are not persisted. This fail-fast preflight surfaces configuration and connectivity failures before regular catalog operations, but does not guarantee that every object-level or mutating operation will succeed. Fileset catalogs test all catalog-level `location` and `location-*` targets. Model and Generic catalogs do not support connection testing. Expected test failures are returned as application error codes in an HTTP 200 response. When authorization is enabled, testing with the stored configuration requires the same access as loading the catalog, and testing with proposed changes requires owning the metalake or the catalog, the same as altering it. Callers without that access receive an HTTP 403 response.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./test-existing-catalog-connection.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./test-existing-catalog-connection.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./test-existing-catalog-connection.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

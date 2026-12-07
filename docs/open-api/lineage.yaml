@@ -233,7 +233,7 @@ components:
                 - ABORT
                 - FAIL
                 - OTHER
-              example: START|RUNNING|COMPLETE|ABORT|FAIL|OTHER
+              example: START
             run:
               $ref: '#/components/schemas/Run'
             job:
@@ -265,10 +265,6 @@ components:
               $ref: '#/components/schemas/StaticDataset'
           required:
             - dataset
-          not:
-            required:
-              - job
-              - run
     JobEvent:
       allOf:
         - $ref: '#/components/schemas/BaseEvent'
@@ -288,6 +284,3 @@ components:
                 $ref: '#/components/schemas/OutputDataset'
           required:
             - job
-          not:
-            required:
-              - run

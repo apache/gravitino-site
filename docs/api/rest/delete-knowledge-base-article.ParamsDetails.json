@@ -1,0 +1,1 @@
+{"parameters":[{"name":"metalake","in":"path","description":"The name of the metalake","required":true,"schema":{"type":"string"}},{"in":"path","name":"article","required":true,"description":"Immutable Article name, UTF-8 percent-encoded as one path segment. The server normalizes the decoded name to NFC.","schema":{"type":"string","minLength":1}}]}

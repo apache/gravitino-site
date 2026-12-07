@@ -21,9 +21,8 @@ import { Fragment, useState } from 'react'
 import { Listbox, Transition } from '@headlessui/react'
 import { CheckIcon, ChevronUpDownIcon } from '@heroicons/react/20/solid'
 import { useLocation, useHistory } from '@docusaurus/router'
-import { useVersions, useActiveDocContext } from '@docusaurus/plugin-content-docs/client'
+import { useVersions, useActiveDocContext, useDocsVersionCandidates } from '@docusaurus/plugin-content-docs/client'
 import { useDocsPreferredVersion } from '@docusaurus/theme-common'
-import { useDocsVersionCandidates } from '@docusaurus/theme-common/internal'
 
 const getVersionMainDoc = version => version.docs.find(doc => doc.id === version.mainDocId)
 

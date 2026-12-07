@@ -1,0 +1,70 @@
+.. Licensed to the Apache Software Foundation (ASF) under one
+   or more contributor license agreements.  See the NOTICE file
+   distributed with this work for additional information
+   regarding copyright ownership.  The ASF licenses this file
+   to you under the Apache License, Version 2.0 (the
+   "License"); you may not use this file except in compliance
+   with the License.  You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing,
+   software distributed under the License is distributed on an
+   "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+   KIND, either express or implied.  See the License for the
+   specific language governing permissions and limitations
+   under the License.
+
+gravitino.api.policy.policy\_content.IcebergRewriteManifestsContent
+===================================================================
+
+.. currentmodule:: gravitino.api.policy.policy_content
+
+.. autoclass:: IcebergRewriteManifestsContent
+   :members:                                    
+   :show-inheritance:                           
+   :inherited-members:                          
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~IcebergRewriteManifestsContent.__init__
+      ~IcebergRewriteManifestsContent.execution_spec
+      ~IcebergRewriteManifestsContent.manifest_count_threshold
+      ~IcebergRewriteManifestsContent.properties
+      ~IcebergRewriteManifestsContent.rules
+      ~IcebergRewriteManifestsContent.spec_id
+      ~IcebergRewriteManifestsContent.supported_object_types
+      ~IcebergRewriteManifestsContent.use_caching
+      ~IcebergRewriteManifestsContent.validate
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~IcebergRewriteManifestsContent.AVG_MANIFEST_SIZE_METRIC
+      ~IcebergRewriteManifestsContent.DEFAULT_MANIFEST_COUNT_THRESHOLD
+      ~IcebergRewriteManifestsContent.JOB_TEMPLATE_NAME_KEY
+      ~IcebergRewriteManifestsContent.JOB_TEMPLATE_NAME_VALUE
+      ~IcebergRewriteManifestsContent.MANIFEST_COUNT_THRESHOLD
+      ~IcebergRewriteManifestsContent.MANIFEST_NUMBER_METRIC
+      ~IcebergRewriteManifestsContent.MANIFEST_PARTITION_SPEC_METRIC
+      ~IcebergRewriteManifestsContent.MANIFEST_SPEC_ID_METRIC
+      ~IcebergRewriteManifestsContent.REWRITTEN_MANIFEST_NUMBER_METRIC
+      ~IcebergRewriteManifestsContent.SPEC_ID
+      ~IcebergRewriteManifestsContent.STRATEGY_TYPE_KEY
+      ~IcebergRewriteManifestsContent.STRATEGY_TYPE_VALUE
+      ~IcebergRewriteManifestsContent.TRIGGER_EXPR
+      ~IcebergRewriteManifestsContent.TRIGGER_EXPR_KEY
+      ~IcebergRewriteManifestsContent.USE_CACHING
+   
+   

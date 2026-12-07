@@ -1,0 +1,6 @@
+gravitino.exceptions.base.NoSuchSemanticModelRevisionException
+==============================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: NoSuchSemanticModelRevisionException

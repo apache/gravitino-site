@@ -1,0 +1,69 @@
+---
+id: list-domain-members
+title: "List domain members"
+description: "Lists members in the domain's scope, including subdomains, once each with all applicable relations. By default, lists the objects that directly carry the backing tag of the domain or a visible subdomain without a value, including catalogs and schemas; an assignment with a value matches no domain. Directly tagged descendants appear even when their container matches. Relations are DIRECT or VIA_SUBDOMAIN. With expand=true, catalogs and schemas tagged without a value expand to the recorded leaves whose nearest assignment of the tag has no value, with INHERITED relations where they apply; an empty result does not imply that unrecorded external objects are not members. Filters intersect. No paging or counts are provided. Only visible domains and objects accessible to the caller are returned. Hidden drafts return 404, and hidden subdomain relations are omitted. No tag privilege is required."
+sidebar_label: "List domain members"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"List domain members"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/metalakes/{metalake}/domains/{domain}/objects"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Lists members in the domain's scope, including subdomains, once each with all applicable relations. By default, lists the objects that directly carry the backing tag of the domain or a visible subdomain without a value, including catalogs and schemas; an assignment with a value matches no domain. Directly tagged descendants appear even when their container matches. Relations are DIRECT or VIA_SUBDOMAIN. With expand=true, catalogs and schemas tagged without a value expand to the recorded leaves whose nearest assignment of the tag has no value, with INHERITED relations where they apply; an empty result does not imply that unrecorded external objects are not members. Filters intersect. No paging or counts are provided. Only visible domains and objects accessible to the caller are returned. Hidden drafts return 404, and hidden subdomain relations are omitted. No tag privilege is required.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./list-domain-members.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-domain-members.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-domain-members.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

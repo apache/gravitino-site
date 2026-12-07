@@ -1,28 +1,24 @@
 ---
 id: list-fileset-files
 title: "List files"
-description: "List metadata of files and directories in a fileset"
+description: "Lists metadata of files and directories in a fileset. Returns HTTP 501 when the catalog property disable-filesystem-ops is true. The getFileLocation operation remains available in that configuration."
 sidebar_label: "List files"
 hide_title: true
 hide_table_of_contents: true
-api: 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
+api: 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
 sidebar_class_name: "get api-method"
 info_path: docs/api/rest/gravitino-rest-api
 custom_edit_url: null
 ---
 
-import ApiTabs from "@theme/ApiTabs";
-import DiscriminatorTabs from "@theme/DiscriminatorTabs";
 import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
-import SecuritySchemes from "@theme/ApiExplorer/SecuritySchemes";
-import MimeTabs from "@theme/MimeTabs";
-import ParamsItem from "@theme/ParamsItem";
-import ResponseSamples from "@theme/ResponseSamples";
-import SchemaItem from "@theme/SchemaItem";
-import SchemaTabs from "@theme/SchemaTabs";
-import Heading from "@theme/Heading";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
 import OperationTabs from "@theme/OperationTabs";
 import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
 
 <Heading
   as={"h1"}
@@ -34,518 +30,40 @@ import TabItem from "@theme/TabItem";
 <MethodEndpoint
   method={"get"}
   path={"/metalakes/{metalake}/catalogs/{catalog}/schemas/{schema}/filesets/{fileset}/files"}
+  context={"endpoint"}
 >
   
 </MethodEndpoint>
 
 
 
-List metadata of files and directories in a fileset
+Lists metadata of files and directories in a fileset. Returns HTTP 501 when the catalog property disable-filesystem-ops is true. The getFileLocation operation remains available in that configuration.
 
 <Heading
   id={"request"}
   as={"h2"}
   className={"openapi-tabs__heading"}
-  children={"Request"}
 >
+  <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<details
-  style={{"marginBottom":"1rem"}}
-  className={"openapi-markdown__details"}
-  data-collapsed={false}
-  open={true}
+<ParamsDetails
+  {...require("./list-fileset-files.ParamsDetails.json")}
 >
-  <summary
-    style={{}}
-  >
-    <h3
-      className={"openapi-markdown__details-summary-header-params"}
-    >
-      Path Parameters
-    </h3>
-  </summary><div>
-    <ul>
-      <ParamsItem
-        className={"paramsItem"}
-        param={{"name":"metalake","in":"path","description":"The name of the metalake","required":true,"schema":{"type":"string"}}}
-      >
-        
-      </ParamsItem><ParamsItem
-        className={"paramsItem"}
-        param={{"name":"catalog","in":"path","description":"The name of the catalog","required":true,"schema":{"type":"string"}}}
-      >
-        
-      </ParamsItem><ParamsItem
-        className={"paramsItem"}
-        param={{"name":"schema","in":"path","description":"The name of the schema","required":true,"schema":{"type":"string"}}}
-      >
-        
-      </ParamsItem><ParamsItem
-        className={"paramsItem"}
-        param={{"name":"fileset","in":"path","description":"The name of the fileset","required":true,"schema":{"type":"string"}}}
-      >
-        
-      </ParamsItem>
-    </ul>
-  </div>
-</details><details
-  style={{"marginBottom":"1rem"}}
-  className={"openapi-markdown__details"}
-  data-collapsed={false}
-  open={true}
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-fileset-files.RequestSchema.json")}
 >
-  <summary
-    style={{}}
-  >
-    <h3
-      className={"openapi-markdown__details-summary-header-params"}
-    >
-      Query Parameters
-    </h3>
-  </summary><div>
-    <ul>
-      <ParamsItem
-        className={"paramsItem"}
-        param={{"name":"sub_path","in":"query","required":false,"schema":{"type":"string","default":"/"},"description":"The sub path within the fileset to list files and directories from"}}
-      >
-        
-      </ParamsItem><ParamsItem
-        className={"paramsItem"}
-        param={{"name":"location_name","in":"query","required":false,"schema":{"type":"string"},"description":"The name of the storage location"}}
-      >
-        
-      </ParamsItem>
-    </ul>
-  </div>
-</details><div>
-  <div>
-    <ApiTabs
-      label={undefined}
-      id={undefined}
-    >
-      <TabItem
-        label={"200"}
-        value={"200"}
-      >
-        <div>
-          
-          
-          The response containing a list of file/directory metadata
-          
-          
-        </div><div>
-          <MimeTabs
-            className={"openapi-tabs__mime"}
-            schemaType={"response"}
-          >
-            <TabItem
-              label={"application/vnd.gravitino.v1+json"}
-              value={"application/vnd.gravitino.v1+json"}
-            >
-              <SchemaTabs
-                className={"openapi-tabs__schema"}
-              >
-                <TabItem
-                  label={"Schema"}
-                  value={"Schema"}
-                >
-                  <details
-                    style={{}}
-                    className={"openapi-markdown__details response"}
-                    data-collapsed={false}
-                    open={true}
-                  >
-                    <summary
-                      style={{}}
-                      className={"openapi-markdown__details-summary-response"}
-                    >
-                      <strong>
-                        Schema
-                      </strong>
-                    </summary><div
-                      style={{"textAlign":"left","marginLeft":"1rem"}}
-                    >
-                      
-                    </div><ul
-                      style={{"marginLeft":"1rem"}}
-                    >
-                      <SchemaItem
-                        collapsible={false}
-                        name={"code"}
-                        required={false}
-                        schemaName={"int32"}
-                        qualifierMessage={"**Possible values:** [`0`]"}
-                        schema={{"type":"integer","format":"int32","description":"Status code of the response","enum":[0]}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={true}
-                        className={"schemaItem"}
-                      >
-                        <details
-                          style={{}}
-                          className={"openapi-markdown__details"}
-                        >
-                          <summary
-                            style={{}}
-                          >
-                            <span
-                              className={"openapi-schema__container"}
-                            >
-                              <strong
-                                className={"openapi-schema__property"}
-                              >
-                                files
-                              </strong><span
-                                className={"openapi-schema__name"}
-                              >
-                                 object[]
-                              </span>
-                            </span>
-                          </summary><div
-                            style={{"marginLeft":"1rem"}}
-                          >
-                            <li>
-                              <div
-                                style={{"fontSize":"var(--ifm-code-font-size)","opacity":"0.6","marginLeft":"-.5rem","paddingBottom":".5rem"}}
-                              >
-                                Array [
-                              </div>
-                            </li><SchemaItem
-                              collapsible={false}
-                              name={"name"}
-                              required={true}
-                              schemaName={"string"}
-                              qualifierMessage={undefined}
-                              schema={{"type":"string","description":"The name of the file/directory"}}
-                            >
-                              
-                            </SchemaItem><SchemaItem
-                              collapsible={false}
-                              name={"isDir"}
-                              required={true}
-                              schemaName={"boolean"}
-                              qualifierMessage={undefined}
-                              schema={{"type":"boolean","description":"Whether this is a directory"}}
-                            >
-                              
-                            </SchemaItem><SchemaItem
-                              collapsible={false}
-                              name={"size"}
-                              required={true}
-                              schemaName={"int64"}
-                              qualifierMessage={undefined}
-                              schema={{"type":"integer","format":"int64","description":"The file size in bytes (0 if directory)"}}
-                            >
-                              
-                            </SchemaItem><SchemaItem
-                              collapsible={false}
-                              name={"lastModified"}
-                              required={true}
-                              schemaName={"int64"}
-                              qualifierMessage={undefined}
-                              schema={{"type":"integer","format":"int64","description":"The last modification time of the file/directory"}}
-                            >
-                              
-                            </SchemaItem><SchemaItem
-                              collapsible={false}
-                              name={"path"}
-                              required={true}
-                              schemaName={"string"}
-                              qualifierMessage={undefined}
-                              schema={{"type":"string","description":"The gvfs path of the file/directory"}}
-                            >
-                              
-                            </SchemaItem><li>
-                              <div
-                                style={{"fontSize":"var(--ifm-code-font-size)","opacity":"0.6","marginLeft":"-.5rem"}}
-                              >
-                                ]
-                              </div>
-                            </li>
-                          </div>
-                        </details>
-                      </SchemaItem>
-                    </ul>
-                  </details>
-                </TabItem><TabItem
-                  label={"Example (from schema)"}
-                  value={"Example (from schema)"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 0,\n  \"files\": [\n    {\n      \"name\": \"string\",\n      \"isDir\": true,\n      \"size\": 0,\n      \"lastModified\": 0,\n      \"path\": \"string\"\n    }\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"FileInfoListResponse"}
-                  value={"FileInfoListResponse"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 0,\n  \"files\": [\n    {\n      \"name\": \"file.txt\",\n      \"isDir\": false,\n      \"size\": 5,\n      \"lastModified\": 1748875070123,\n      \"path\": \"/fileset/catalog1/schema1/fileset1/file.txt\"\n    },\n    {\n      \"name\": \"sub_dir\",\n      \"isDir\": true,\n      \"size\": 0,\n      \"lastModified\": 1748875070124,\n      \"path\": \"/fileset/catalog1/schema1/fileset1/sub_dir\"\n    }\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem>
-              </SchemaTabs>
-            </TabItem>
-          </MimeTabs>
-        </div>
-      </TabItem><TabItem
-        label={"404"}
-        value={"404"}
-      >
-        <div>
-          
-          
-          Not Found – the target fileset or subPath or locationName does not exist
-          
-          
-        </div><div>
-          <MimeTabs
-            className={"openapi-tabs__mime"}
-            schemaType={"response"}
-          >
-            <TabItem
-              label={"application/vnd.gravitino.v1+json"}
-              value={"application/vnd.gravitino.v1+json"}
-            >
-              <SchemaTabs
-                className={"openapi-tabs__schema"}
-              >
-                <TabItem
-                  label={"Schema"}
-                  value={"Schema"}
-                >
-                  <details
-                    style={{}}
-                    className={"openapi-markdown__details response"}
-                    data-collapsed={false}
-                    open={true}
-                  >
-                    <summary
-                      style={{}}
-                      className={"openapi-markdown__details-summary-response"}
-                    >
-                      <strong>
-                        Schema
-                      </strong>
-                    </summary><div
-                      style={{"textAlign":"left","marginLeft":"1rem"}}
-                    >
-                      
-                    </div><ul
-                      style={{"marginLeft":"1rem"}}
-                    >
-                      <SchemaItem
-                        collapsible={false}
-                        name={"code"}
-                        required={true}
-                        schemaName={"integer"}
-                        qualifierMessage={"**Possible values:** `>= 1000` and `<= 1100`"}
-                        schema={{"type":"integer","minimum":1000,"maximum":1100,"description":"HTTP response code","example":1002}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"type"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"Internal type definition of the error"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"message"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"A human-readable message"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"stack"}
-                        required={false}
-                        schemaName={"string[]"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"array","items":{"type":"string"}}}
-                      >
-                        
-                      </SchemaItem>
-                    </ul>
-                  </details>
-                </TabItem><TabItem
-                  label={"Example (from schema)"}
-                  value={"Example (from schema)"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1002,\n  \"type\": \"string\",\n  \"message\": \"string\",\n  \"stack\": [\n    \"string\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"NoSuchMetalakeException"}
-                  value={"NoSuchMetalakeException"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1003,\n  \"type\": \"NoSuchMetalakeException\",\n  \"message\": \"Failed to operate metalake(s) [test] operation [LOAD], reason [NoSuchMetalakeException]\",\n  \"stack\": [\n    \"org.apache.gravitino.exceptions.NoSuchMetalakeException: Metalake test does not exist\",\n    \"...\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"NoSuchCatalogException"}
-                  value={"NoSuchCatalogException"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1003,\n  \"type\": \"NoSuchCatalogException\",\n  \"message\": \"Failed to operate catalog(s) [test] operation [LOAD] under metalake [my_test_metalake], reason [NoSuchCatalogException]\",\n  \"stack\": [\n    \"org.apache.gravitino.exceptions.NoSuchCatalogException: Catalog my_test_metalake.test does not exist\",\n    \"...\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"NoSuchSchemaException"}
-                  value={"NoSuchSchemaException"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1003,\n  \"type\": \"NoSuchSchemaException\",\n  \"message\": \"Failed to operate schema(s) [my_hive_schema1] operation [LOAD] under catalog [my_hive_catalog], reason [NoSuchSchemaException]\",\n  \"stack\": [\n    \"org.apache.gravitino.exceptions.NoSuchSchemaException: Hive schema (database) does not exist: my_hive_schema1 in Hive Metastore\",\n    \"...\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"NoSuchFilesetException"}
-                  value={"NoSuchFilesetException"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1003,\n  \"type\": \"NoSuchFilesetException\",\n  \"message\": \"Fileset does not exist\",\n  \"stack\": [\n    \"java.lang.NoSuchFilesetException: Fileset does not exist\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem>
-              </SchemaTabs>
-            </TabItem>
-          </MimeTabs>
-        </div>
-      </TabItem><TabItem
-        label={"5xx"}
-        value={"5xx"}
-      >
-        <div>
-          
-          
-          A server-side problem that might not be addressable from the client side. Used for server 5xx errors without more specific documentation in individual routes.
-          
-          
-        </div><div>
-          <MimeTabs
-            className={"openapi-tabs__mime"}
-            schemaType={"response"}
-          >
-            <TabItem
-              label={"application/vnd.gravitino.v1+json"}
-              value={"application/vnd.gravitino.v1+json"}
-            >
-              <SchemaTabs
-                className={"openapi-tabs__schema"}
-              >
-                <TabItem
-                  label={"Schema"}
-                  value={"Schema"}
-                >
-                  <details
-                    style={{}}
-                    className={"openapi-markdown__details response"}
-                    data-collapsed={false}
-                    open={true}
-                  >
-                    <summary
-                      style={{}}
-                      className={"openapi-markdown__details-summary-response"}
-                    >
-                      <strong>
-                        Schema
-                      </strong>
-                    </summary><div
-                      style={{"textAlign":"left","marginLeft":"1rem"}}
-                    >
-                      
-                    </div><ul
-                      style={{"marginLeft":"1rem"}}
-                    >
-                      <SchemaItem
-                        collapsible={false}
-                        name={"code"}
-                        required={true}
-                        schemaName={"integer"}
-                        qualifierMessage={"**Possible values:** `>= 1000` and `<= 1100`"}
-                        schema={{"type":"integer","minimum":1000,"maximum":1100,"description":"HTTP response code","example":1002}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"type"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"Internal type definition of the error"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"message"}
-                        required={true}
-                        schemaName={"string"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"string","description":"A human-readable message"}}
-                      >
-                        
-                      </SchemaItem><SchemaItem
-                        collapsible={false}
-                        name={"stack"}
-                        required={false}
-                        schemaName={"string[]"}
-                        qualifierMessage={undefined}
-                        schema={{"type":"array","items":{"type":"string"}}}
-                      >
-                        
-                      </SchemaItem>
-                    </ul>
-                  </details>
-                </TabItem><TabItem
-                  label={"Example (from schema)"}
-                  value={"Example (from schema)"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1002,\n  \"type\": \"string\",\n  \"message\": \"string\",\n  \"stack\": [\n    \"string\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem><TabItem
-                  label={"Example"}
-                  value={"Example"}
-                >
-                  <ResponseSamples
-                    responseExample={"{\n  \"code\": 1002,\n  \"type\": \"RuntimeException\",\n  \"message\": \"Internal Server Error\",\n  \"stack\": [\n    \"java.lang.RuntimeException: Internal Server Error\"\n  ]\n}"}
-                    language={"json"}
-                  >
-                    
-                  </ResponseSamples>
-                </TabItem>
-              </SchemaTabs>
-            </TabItem>
-          </MimeTabs>
-        </div>
-      </TabItem>
-    </ApiTabs>
-  </div>
-</div>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-fileset-files.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
       

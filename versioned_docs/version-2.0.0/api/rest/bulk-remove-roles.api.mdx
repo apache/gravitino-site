@@ -1,0 +1,69 @@
+---
+id: bulk-remove-roles
+title: "Remove roles in bulk"
+description: "Removes roles in best-effort mode. Failed items are returned in the top-level errors array. A role that an access control policy names is not removed; its error has code 1010 (`InUseException`). Role names in the same request must be unique. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100."
+sidebar_label: "Remove roles in bulk"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Remove roles in bulk"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/bulk/metalakes/{metalake}/roles/remove"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Removes roles in best-effort mode. Failed items are returned in the top-level errors array. A role that an access control policy names is not removed; its error has code 1010 (`InUseException`). Role names in the same request must be unique. The maximum request size is controlled by `gravitino.server.bulk.maxItems`, which defaults to 100.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./bulk-remove-roles.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./bulk-remove-roles.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./bulk-remove-roles.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

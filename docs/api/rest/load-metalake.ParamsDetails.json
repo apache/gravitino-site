@@ -1,0 +1,1 @@
+{"parameters":[{"name":"name","in":"path","description":"The name of the metalake to retrieve","required":true,"schema":{"type":"string"}}]}

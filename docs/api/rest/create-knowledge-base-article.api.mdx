@@ -1,0 +1,69 @@
+---
+id: create-knowledge-base-article
+title: "Create a Knowledge Base Article"
+description: "Creates the Article and its initial Domain, Term and asset relations in one transaction. A single governing domain is allowed. Omitting it or supplying an empty list selects General. Creation requires effective CREATE_DEFINITION at the destination. Selecting a domain other than General also requires domain read access (USE_DOMAIN for a published domain or MANAGE_DOMAIN for a draft). The server generates a name from the title if the caller omits it. New Term bindings require approved Terms."
+sidebar_label: "Create a Knowledge Base Article"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a Knowledge Base Article"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/metalakes/{metalake}/kb-articles"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Creates the Article and its initial Domain, Term and asset relations in one transaction. A single governing domain is allowed. Omitting it or supplying an empty list selects General. Creation requires effective CREATE_DEFINITION at the destination. Selecting a domain other than General also requires domain read access (USE_DOMAIN for a published domain or MANAGE_DOMAIN for a draft). The server generates a name from the title if the caller omits it. New Term bindings require approved Terms.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-knowledge-base-article.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-knowledge-base-article.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-knowledge-base-article.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

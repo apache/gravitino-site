@@ -1,0 +1,6 @@
+gravitino.exceptions.base.SemanticModelAlreadyExistsException
+=============================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: SemanticModelAlreadyExistsException

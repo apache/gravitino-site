@@ -1,0 +1,69 @@
+---
+id: list-semantic-model-datasets
+title: "List Semantic Model datasets associated with a source"
+description: "Lists datasets directly associated with a registered table or View in the same metalake, including models in other catalogs and schemas. Requires access to the source metadata and returns datasets only from models the caller can load, including access to each model's catalog and schema. Authorization evaluation failures exclude the affected models. Returns one identifier per matching dataset, with namespace [metalake, catalog, schema, semanticModel] and the exact, case-sensitive dataset name. Results are sorted by those components in order using UTF-16 code units, independently of database collation. Dataset names containing dots remain a single name component. An existing source with no visible matches returns an empty identifiers array; missing sources and storage failures fail the request. The response is unpaginated. Associations refer to source IDs resolved for the active revision. Renaming a source while preserving its ID keeps its associations; reusing its name for a new source does not. This lookup neither rewrites nor revalidates model definitions and does not follow View dependencies. The source full name uses catalog.schema.name; literal dots in source name components cannot be represented reliably by this route."
+sidebar_label: "List Semantic Model datasets associated with a source"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"List Semantic Model datasets associated with a source"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/metalakes/{metalake}/objects/{metadataObjectType}/{metadataObjectFullName}/semantic-model-datasets"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Lists datasets directly associated with a registered table or View in the same metalake, including models in other catalogs and schemas. Requires access to the source metadata and returns datasets only from models the caller can load, including access to each model's catalog and schema. Authorization evaluation failures exclude the affected models. Returns one identifier per matching dataset, with namespace [metalake, catalog, schema, semanticModel] and the exact, case-sensitive dataset name. Results are sorted by those components in order using UTF-16 code units, independently of database collation. Dataset names containing dots remain a single name component. An existing source with no visible matches returns an empty identifiers array; missing sources and storage failures fail the request. The response is unpaginated. Associations refer to source IDs resolved for the active revision. Renaming a source while preserving its ID keeps its associations; reusing its name for a new source does not. This lookup neither rewrites nor revalidates model definitions and does not follow View dependencies. The source full name uses catalog.schema.name; literal dots in source name components cannot be represented reliably by this route.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./list-semantic-model-datasets.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-semantic-model-datasets.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-semantic-model-datasets.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

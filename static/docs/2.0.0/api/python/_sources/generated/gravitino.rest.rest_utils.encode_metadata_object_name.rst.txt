@@ -1,0 +1,6 @@
+gravitino.rest.rest\_utils.encode\_metadata\_object\_name
+=========================================================
+
+.. currentmodule:: gravitino.rest.rest_utils
+
+.. autofunction:: encode_metadata_object_name

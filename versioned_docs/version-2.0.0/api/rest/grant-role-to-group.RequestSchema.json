@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","required":["roleNames"],"properties":{"roleNames":{"type":"array","description":"The role names need to grant","items":{"type":"string"}}},"title":"RoleGrantRequest"},"examples":{"RoleGrantRequest":{"value":{"roleNames":["role1"]}}}}}}}

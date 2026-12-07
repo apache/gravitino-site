@@ -1,0 +1,62 @@
+---
+id: readiness-check
+title: "Readiness check"
+description: "Returns 200 when the entity store is reachable within the configured probe timeout. Returns 503 when the entity store is unavailable or slow. Use this for Kubernetes readiness probes to control traffic routing. This endpoint is exempt from authentication so probes can reach it without credentials. A root-level alias at /health/ready (outside the /api base path) is also available for GTMs that require probes at well-known root paths."
+sidebar_label: "Readiness check"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Readiness check"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/health/ready"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns 200 when the entity store is reachable within the configured probe timeout. Returns 503 when the entity store is unavailable or slow. Use this for Kubernetes readiness probes to control traffic routing. This endpoint is exempt from authentication so probes can reach it without credentials. A root-level alias at /health/ready (outside the /api base path) is also available for GTMs that require probes at well-known root paths.
+
+
+<ParamsDetails
+  parameters={undefined}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./readiness-check.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./readiness-check.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

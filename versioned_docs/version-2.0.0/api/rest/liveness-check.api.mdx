@@ -1,0 +1,62 @@
+---
+id: liveness-check
+title: "Liveness check"
+description: "Returns 200 as long as the HTTP server thread can respond. Use this for Kubernetes liveness probes to determine whether to restart a pod. This endpoint is exempt from authentication so probes can reach it without credentials. A root-level alias at /health/live (outside the /api base path) is also available for GTMs that require probes at well-known root paths."
+sidebar_label: "Liveness check"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Liveness check"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/health/live"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns 200 as long as the HTTP server thread can respond. Use this for Kubernetes liveness probes to determine whether to restart a pod. This endpoint is exempt from authentication so probes can reach it without credentials. A root-level alias at /health/live (outside the /api base path) is also available for GTMs that require probes at well-known root paths.
+
+
+<ParamsDetails
+  parameters={undefined}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./liveness-check.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./liveness-check.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

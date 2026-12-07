@@ -1,0 +1,69 @@
+---
+id: test-connection
+title: "Test catalog connection"
+description: "Runs the provider's smallest meaningful, read-only catalog-level operation using the supplied configuration and effective credentials. This fail-fast preflight surfaces configuration and connectivity failures before regular catalog operations, but does not guarantee that every object-level or mutating operation will succeed. Fileset catalogs test all catalog-level `location` and `location-*` targets. Model and Generic catalogs do not support connection testing."
+sidebar_label: "Test catalog connection"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Test catalog connection"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/metalakes/{metalake}/catalogs/testConnection"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Runs the provider's smallest meaningful, read-only catalog-level operation using the supplied configuration and effective credentials. This fail-fast preflight surfaces configuration and connectivity failures before regular catalog operations, but does not guarantee that every object-level or mutating operation will succeed. Fileset catalogs test all catalog-level `location` and `location-*` targets. Model and Generic catalogs do not support connection testing.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./test-connection.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./test-connection.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./test-connection.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

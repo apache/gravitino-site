@@ -1,0 +1,6 @@
+gravitino.exceptions.base.OntologyAlreadyExistsException
+========================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: OntologyAlreadyExistsException

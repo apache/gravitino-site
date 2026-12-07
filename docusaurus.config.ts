@@ -35,6 +35,7 @@ const config: Config = {
   url: `https://${projectName.toLowerCase()}.apache.org/`,
   baseUrl: '/',
 
+
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
@@ -52,10 +53,16 @@ const config: Config = {
 
   plugins: [
     './src/plugins/postcss-tailwind-loader',
+    () => ({
+      name: 'node-path-webpack-fallback',
+      configureWebpack: () => ({
+        resolve: { fallback: { path: false } },
+      }),
+    }),
     [
       '@docusaurus/plugin-client-redirects',
       {
-        createRedirects(existingPath) {
+        createRedirects(existingPath: any) {
           if (existingPath.includes(`/docs/${currentVersion}`)) {
             return [
               existingPath.replace(`/docs/${currentVersion}`, '/docs/latest'),

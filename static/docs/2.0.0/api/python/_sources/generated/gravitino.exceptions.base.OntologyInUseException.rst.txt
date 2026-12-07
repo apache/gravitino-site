@@ -1,0 +1,6 @@
+gravitino.exceptions.base.OntologyInUseException
+================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: OntologyInUseException

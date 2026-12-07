@@ -1,0 +1,70 @@
+---
+id: get-iceberg-rest-service-uri
+title: "Discover the Iceberg REST service endpoint"
+description: "Reports the endpoint of the Iceberg REST service running as an auxiliary service of this Gravitino server, so that clients which already connect to the Gravitino server, such as the Trino connector, can discover it instead of configuring it separately. The reported `uri` is `null` when the service is not registered, does not use the dynamic catalog config provider, or serves a different metalake than the requested one. When `gravitino.iceberg-rest.advertised-uri` is configured, it is reported as-is; otherwise the endpoint is derived from the service's listener configuration, and a wildcard listener host is replaced with the host the caller used to reach the Gravitino server. The response is therefore marked `Cache-Control: no-store`."
+sidebar_label: "Discover the Iceberg REST service endpoint"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Discover the Iceberg REST service endpoint"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/system/iceberg-rest"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Reports the endpoint of the Iceberg REST service running as an auxiliary service of this Gravitino server, so that clients which already connect to the Gravitino server, such as the Trino connector, can discover it instead of configuring it separately. The reported `uri` is `null` when the service is not registered, does not use the dynamic catalog config provider, or serves a different metalake than the requested one. When `gravitino.iceberg-rest.advertised-uri` is configured, it is reported as-is; otherwise the endpoint is derived from the service's listener configuration, and a wildcard listener host is replaced with the host the caller used to reach the Gravitino server. The response is therefore marked `Cache-Control: no-store`.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./get-iceberg-rest-service-uri.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./get-iceberg-rest-service-uri.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./get-iceberg-rest-service-uri.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

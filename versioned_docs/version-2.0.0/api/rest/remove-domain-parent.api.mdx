@@ -1,0 +1,69 @@
+---
+id: remove-domain-parent
+title: "Detach a domain"
+description: "Removes the current parent edge and returns the child snapshot. A top-level domain is unchanged. The backing tag is unchanged. Requires MANAGE_DOMAIN on the domain, inherited from its current parent or the metalake. Hidden drafts return 404; other permission failures return 403."
+sidebar_label: "Detach a domain"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "delete api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Detach a domain"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/metalakes/{metalake}/domains/{domain}/parent"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Removes the current parent edge and returns the child snapshot. A top-level domain is unchanged. The backing tag is unchanged. Requires MANAGE_DOMAIN on the domain, inherited from its current parent or the metalake. Hidden drafts return 404; other permission failures return 403.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./remove-domain-parent.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./remove-domain-parent.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./remove-domain-parent.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

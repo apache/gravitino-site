@@ -1,0 +1,62 @@
+---
+id: aggregate-health
+title: "Aggregate health"
+description: "Returns aggregate health status combining liveness and readiness checks. Returns 200 when all checks pass; 503 when any check fails. This endpoint is exempt from authentication so probes can reach it without credentials. Root-level aliases at /health and /health.html (outside the /api base path) are also available for GTMs that require probes at well-known root paths."
+sidebar_label: "Aggregate health"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Aggregate health"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/health"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns aggregate health status combining liveness and readiness checks. Returns 200 when all checks pass; 503 when any check fails. This endpoint is exempt from authentication so probes can reach it without credentials. Root-level aliases at /health and /health.html (outside the /api base path) are also available for GTMs that require probes at well-known root paths.
+
+
+<ParamsDetails
+  parameters={undefined}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./aggregate-health.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./aggregate-health.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

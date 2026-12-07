@@ -1,0 +1,69 @@
+---
+id: delete-knowledge-base-article
+title: "Delete a Knowledge Base Article"
+description: "Returns dropped=true on deletion and dropped=false for a missing, previously deleted or hidden Article. A caller who can read the Article but lacks delete permission receives HTTP 403."
+sidebar_label: "Delete a Knowledge Base Article"
+hide_title: true
+hide_table_of_contents: true
+api: eJztWm1vGzcS/isD3pekWL3YSYtYwH1QHKfnNhcbsXwp4DOCETnSsuaSW5IrWRH03w/DfZFkOe2h9+FwOPmLd0XucF6eeWaWy7VwJXmM2tlLJUZCkaFIP1u3NKTm9BYDjX3U0pDIRMR5EKM78dAO96YYSNxnQlGQXpcsRozEJ4qVtwGUd2VJ6q/RVwTOQhKunQW0qhucoQkEM+cBodAhaDvPoPS00K4KZlU/RAqch1wrRRYahfowBonGkIdl7kCiBU+oIObUToFpFcGgfAiNGCjJp0UcT5akFxTgb5PJNbwevuqLTHgKpbOBghitxelwyP/2jXvXGuEpVCayFrUJCzQVgXQL8gGmLuZbgzp92HB8aofIhHQ2ko28Gpal0TJFZPBr4CXXIsicCuSruCpJjISb/koyJn1/q7QnxWGRTnGUGsdyWErP0Y26NieNb2VoG2lOXmSCbFWI0d3wfrN9ejtv6pwhtGKT/jLx+jmvXNoFGq1gpsmokEGJc22TERlMnVpB0F8pA63IRj3T5DmeHOQUiugeyP5HftjX5qebq49A3jsPJa6MQwU+YZIUaAsIbZhhqWMOs8rHnDwoiqhNYKgyiJKAJz4uKAScp2RgDbLaqf++qwttdcHePhkOh5ko8LG5PeHbfSsSLjtNm+jSIxaloSTgdNOosV0pRK/t/MAhlzaSt2iAp4GimbY6gdjNdkzdZJ19fyhxDHlVoO1xyuHUELRPbjIRIsqHHRHoPa6ShNKTxMiuZE54KvNdNw5K49y6ELWEJA2iR0l9uEps5XyAkLvK8MSQltexjuXc40JHbV0/kF+Q7y9p2lxpK02l6IJtvWGhE5bZENCUJFYhyWEmocfS8V3rN81OL8jGBMgWKX24jOCpQG0DkGVFFEyZs2ZYmQjOmhVEB7hwWsHUEz4wGxiao1yBNJpsDBBzjLwgyQgx16FOoj7cEMHd1efxzTV8uriZwA3Jyuu4GkEyAXK0ymg7v3+Rx1iG0WAgc8IYcqIYyGsKfbfEUPadn+8ODVjal1bal3Me+XLDQ/08FuYvCQy9VvrLRFp3558veqfDs521ltQvdPSUxCuMONjiKgxOh2dJ2ktOax2pCIeYSnQSdWQ4i2TT350iI1qeeXXIM++dn9bs2YNJTm0B0AGsi4DGuCUpdnlJfuZ8kdDdlbg+fM7JAlYxd15/rWOpu9BlO4xdUESDDwSpMO3UmXYpKKiYMo/VGdTNRxNcwzahrSpHWjvS2pHW/u9pbQfmbS6dDIdvWrRvye3iUVKNnh3oivPKe7IRqkAe0GhJz5FRR0TtxUnGHLbHUcpR/SA96hA7vn19yLeTbz92JLYjsR2J7Uhs237th0P++OgijCWzWYp63bRxglJg2IyvL4Hfl5s+rLKhKkvnI/diDWnRbEYy6gU1ciAnVOQ56kxFU4IElxTHFI2n3V77GDJ3wY8t3nbXzqDGGgf7KY9l8N3gu6QNWsBpYAauVciSfjVYmZRDum/NmXlXwHnNj70Jp7Ge8b4GC8jAMYEtdaD0TIu/HZX68Ja3ECSy3JoM242KH+rMQUi0uY1Dxz1HZj4y85GZj8y823Kmh263/Dou9T9qpuGBtHe515WedF3ppWEvm7GfVxy253vTHckdAy7OzpgjGrZvSFOwppdWuqLEqKeGanp+XolhpwQ7+vmVO1LcLzU725Vnf9DWNk20tkziR+48cueRO4/c2Xa13//yy3NfO5qAzFCbylMGM1IMCXY8ygeyCqSzlhtXbgXrWfDi++Hpy7qxpaJ0Hr02K6gsLlCbhB9FJVlFVq548quXRzY6stGRjY5sVLPRJhMleiwokucP8WthseB5bSvDYhk0Jcb8AJ3c8/D8p18s9rK5huABp3TKZeu9FZr1sTsi8FTSk5QriqreCGg/iLOADG4n73tv+JON5JdlspzXCpBZh4CXgkBzRlo/7R80r9zW+QKN/tq8eCuqH0s2Rgcf35+zn79lS+KdD2TnMRejk83mnhM95m57CkJktZkjMWh9FQbr9nIzeJj2GsPDYN1cbXjFpF4doMobMRLrpARtRoPBOnchbkZr7pU3gzUfoLjGmG8OwvUjWfJaAs9oLb799CFrXv6NgRJ9DFxnZnpeeXYr27tAr/k6dMWBnu9/67EWDbefLjMgnTif4ZzOWzCs+0mzlLtiJPgnpjO24nmxPAKolKcQ0rGOtElSkuTP/qqxZE+mcRJNEsgAd/4bgnmEO3QFy/QRr16CuSM2y+5JfTM8G7LA1sOHQq/SBRrelZnpR8bMlHj/h0tw+ojIXvauihT2RGOpOR/vOdQ1YaRYX42rmJ9+1jH/6fOECyPbqiWNK6XJShL3nD5vMWjJM8XoLv3wM/kpeRe633bk3qQYpVA+kb4t9/w18/QAPvX0Giz8QCZmxi3rQpw49txTOoyBpmYhPoJxm9Dashk91kTfS0v0moohXTFIk1NuubIB2hNT65Bhc1vnZArbdv8t7ZglNTnTY5oec1ZJcjXrNw3Yjr86mxMKsw7dHGMtOdj7vvzmfEtzFzVGSm+j2s5cmtyw7lbFVGLG15ciE/y5xYaUSg3pjUuUOcFpfyiyJs9bzy2Xyz6m4VQImmfD4MPl+cXHm4veaX+YCgGrvGjfwgX/OjwI5DsuIA3FNWlUd4Bdcs20D7F7627y+dCI/j9tnWAhFmh3DHlXH41C6I59AZ/7gu3Brz2N1tuO9H/5pFcDjUiPcVAa1Mk5KYzrhvbvurrK6T/aqZc7zM8jbfm7b3nxTqwTs996s9nwz79V5Jkk7rf8nCij6dSUGCXn/I6nX3xqKutL+J1C/qxRbcdpV6k8pE0WwVbQard3YC76U/r8N6r6nzC0jdKGj7k1m1Ecg3q02YbaPnfwrrXXIby7+HAxuRCbzb8AQ52HIg==
+sidebar_class_name: "delete api-method"
+info_path: docs/api/rest/gravitino-rest-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Delete a Knowledge Base Article"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/metalakes/{metalake}/kb-articles/{article}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns dropped=true on deletion and dropped=false for a missing, previously deleted or hidden Article. A caller who can read the Article but lacks delete permission receives HTTP 403.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./delete-knowledge-base-article.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./delete-knowledge-base-article.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./delete-knowledge-base-article.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

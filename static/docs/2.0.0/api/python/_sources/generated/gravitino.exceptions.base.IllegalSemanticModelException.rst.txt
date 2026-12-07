@@ -1,0 +1,6 @@
+gravitino.exceptions.base.IllegalSemanticModelException
+=======================================================
+
+.. currentmodule:: gravitino.exceptions.base
+
+.. autoexception:: IllegalSemanticModelException

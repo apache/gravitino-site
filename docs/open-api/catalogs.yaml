@@ -29,6 +29,7 @@ paths:
       operationId: listCatalogs
       parameters:
         - $ref: "#/components/parameters/details"
+        - $ref: "#/components/parameters/includeProperties"
       responses:
         "200":
           description: Returns the list of catalog objects if {details} is true, otherwise returns the list of catalog identifiers
@@ -45,6 +46,8 @@ paths:
                   $ref: "#/components/examples/CatalogInfoListResponse"
         "400":
           $ref: "./openapi.yaml#/components/responses/BadRequestErrorResponse"
+        "403":
+          $ref: "./openapi.yaml#/components/responses/ForbiddenErrorResponse"
         "5xx":
           $ref: "./openapi.yaml#/components/responses/ServerErrorResponse"
 
@@ -61,10 +64,23 @@ paths:
             examples:
               CatalogCreate:
                 $ref: "#/components/examples/CatalogCreate"
+              CatalogCreateIcebergStorageBackend:
+                $ref: "#/components/examples/CatalogCreateIcebergStorageBackend"
+              CatalogCreateIcebergRestBackend:
+                $ref: "#/components/examples/CatalogCreateIcebergRestBackend"
 
       responses:
         "200":
           $ref: "#/components/responses/CatalogResponse"
+        "403":
+          description: >-
+            Forbidden - The caller cannot create catalogs in the metalake, or the backend refuses
+            the credentials configured for the catalog at creation. When authorization is enabled,
+            a missing metalake also returns 403.
+          content:
+            application/json:
+              schema:
+                $ref: "./openapi.yaml#/components/schemas/ErrorModel"
         "409":
           description: Conflict - The target catalog already exists in the specified metalake
           content:
@@ -100,6 +116,10 @@ paths:
             examples:
               CatalogCreate:
                 $ref: "#/components/examples/CatalogCreate"
+              CatalogCreateIcebergStorageBackend:
+                $ref: "#/components/examples/CatalogCreateIcebergStorageBackend"
+              CatalogCreateIcebergRestBackend:
+                $ref: "#/components/examples/CatalogCreateIcebergRestBackend"
       responses:
         "200":
           description: Test connection completed
@@ -122,9 +142,16 @@ paths:
                     description: The message of the exception
                   stack:
                     type: array
+                    deprecated: true
+                    description: >-
+                      Deprecated diagnostic stack trace. Operators should disable it with
+                      gravitino.server.webserver.includeErrorStackTrace=false because it can
+                      expose internal implementation details. It remains enabled by default only
+                      to avoid breaking legacy clients that expect this field. See
+                      [OWASP REST Security: Error handling](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html#error-handling)
+                      and [CWE-209](https://cwe.mitre.org/data/definitions/209.html).
                     items:
                       type: string
-                      description: The stack trace of the exception
               examples:
                 TestConnectionSuccess:
                   value: {
@@ -138,6 +165,8 @@ paths:
                   $ref: "./metalakes.yaml#/components/examples/NoSuchMetalakeException"
         "400":
           $ref: "./openapi.yaml#/components/responses/BadRequestErrorResponse"
+        "403":
+          $ref: "./openapi.yaml#/components/responses/ForbiddenErrorResponse"
         "5xx":
           $ref: "./openapi.yaml#/components/responses/ServerErrorResponse"
 
@@ -224,9 +253,10 @@ paths:
         "403":
           description: >-
             Forbidden - The caller cannot load the catalog, or tests proposed changes without
-            owning the metalake or the catalog
+            owning the metalake or the catalog. When authorization is enabled, a missing metalake
+            also returns 403.
           content:
-            application/vnd.gravitino.v1+json:
+            application/json:
               schema:
                 $ref: "./openapi.yaml#/components/schemas/ErrorModel"
         "5xx":
@@ -242,14 +272,18 @@ paths:
         - catalog
       summary: Get catalog
       operationId: loadCatalog
-      description: Returns the specified catalog information in the specified metalake
+      description: Returns the specified catalog information in the specified metalake.
       responses:
         "200":
           $ref: "#/components/responses/CatalogResponse"
+        "403":
+          $ref: "./openapi.yaml#/components/responses/ForbiddenErrorResponse"
         "404":
-          description: Not Found - The specified catalog does not exist in the specified metalake
+          description: >-
+            Not Found - The specified catalog or its parent metalake does not exist. When
+            authorization is enabled, a missing metalake returns 403.
           content:
-            application/vnd.gravitino.v1+json:
+            application/json:
               schema:
                 $ref: "./openapi.yaml#/components/schemas/ErrorModel"
               examples:
@@ -274,10 +308,14 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/CatalogResponse"
+        "403":
+          $ref: "./openapi.yaml#/components/responses/ForbiddenErrorResponse"
         "404":
-          description: Not Found - The specified catalog does not exist in the specified metalake
+          description: >-
+            Not Found - The specified catalog or its parent metalake does not exist. When
+            authorization is enabled, a missing metalake returns 403.
           content:
-            application/vnd.gravitino.v1+json:
+            application/json:
               schema:
                 $ref: "./openapi.yaml#/components/schemas/ErrorModel"
               examples:
@@ -286,14 +324,23 @@ paths:
                 NoSuchCatalogException:
                   $ref: "#/components/examples/NoSuchCatalogException"
         "409":
-            description: Conflict - The target catalog already exists in the specified metalake
-            content:
-              application/vnd.gravitino.v1+json:
-                schema:
-                  $ref: "./openapi.yaml#/components/schemas/ErrorModel"
-                examples:
-                  CatalogAlreadyExistsException:
-                    $ref: "#/components/examples/CatalogAlreadyExistsException"
+          description: >-
+            Conflict - The rename target already exists, or the catalog is disabled
+            (CatalogNotInUseException).
+          content:
+            application/json:
+              schema:
+                $ref: "./openapi.yaml#/components/schemas/ErrorModel"
+              examples:
+                CatalogAlreadyExistsException:
+                  $ref: "#/components/examples/CatalogAlreadyExistsException"
+                CatalogNotInUseException:
+                  value:
+                    code: 1009
+                    type: CatalogNotInUseException
+                    message: >-
+                      Failed to operate catalog(s) [my_catalog] operation [ALTER] under metalake
+                      [my_metalake], reason [The catalog my_catalog is not in use]
         "5xx":
           $ref: "./openapi.yaml#/components/responses/ServerErrorResponse"
 
@@ -311,14 +358,18 @@ paths:
       responses:
         "200":
           $ref: "./openapi.yaml#/components/responses/BaseResponse"
+        "403":
+          $ref: "./openapi.yaml#/components/responses/ForbiddenErrorResponse"
         "404":
-          description: Not Found - The metalake does not exist
+          description: >-
+            Not Found - The specified catalog or its parent metalake does not exist. When
+            authorization is enabled, a missing metalake returns 403.
           content:
-            application/vnd.gravitino.v1+json:
+            application/json:
               schema:
                 $ref: "./openapi.yaml#/components/schemas/ErrorModel"
               examples:
-                NoSuchMetalakeException:
+                NoSuchCatalogException:
                   $ref: "#/components/examples/NoSuchCatalogException"
         "500":
           description:
@@ -343,10 +394,28 @@ paths:
           $ref: "./openapi.yaml#/components/responses/DropResponse"
         "400":
           $ref: "./openapi.yaml#/components/responses/BadRequestErrorResponse"
+        "403":
+          $ref: "./openapi.yaml#/components/responses/ForbiddenErrorResponse"
+        "409":
+          description: >-
+            Conflict - With force omitted or false, an active catalog raises CatalogInUseException.
+            Disable it before dropping it. If the disabled catalog still contains user-created
+            schemas, a non-forced drop raises NonEmptyCatalogException.
+          content:
+            application/json:
+              schema:
+                $ref: "./openapi.yaml#/components/schemas/ErrorModel"
+              examples:
+                CatalogInUseException:
+                  value:
+                    code: 1010
+                    type: CatalogInUseException
+                    message: >-
+                      Failed to operate catalog(s) [my_catalog] operation [DROP] under metalake
+                      [my_metalake], reason [Catalog my_metalake.my_catalog is in use, please
+                      disable it first or use force option]
         "5xx":
           $ref: "./openapi.yaml#/components/responses/ServerErrorResponse"
-
-
 
 components:
   parameters:
@@ -358,6 +427,14 @@ components:
       schema:
         type: boolean
         default: false
+    includeProperties:
+      name: includeProperties
+      in: query
+      description: Include resolved catalog properties when details is true. When false, retain only in-use from stored metadata (defaults to "true").
+      required: false
+      schema:
+        type: boolean
+        default: true
 
   schemas:
 
@@ -478,6 +555,22 @@ components:
           default: { }
           additionalProperties:
             type: string
+        secretBindings:
+          type: object
+          description: >
+            Optional map of property key to write-through binding. Persisted value
+            becomes a URN.
+          nullable: true
+          additionalProperties:
+            $ref: "./secrets.yaml#/components/schemas/SecretBinding"
+        secretReferences:
+          type: object
+          description: >
+            Optional map of property key to secret locator. Server builds and
+            persists the URN. Must not overlap with secretBindings.
+          nullable: true
+          additionalProperties:
+            $ref: "./secrets.yaml#/components/schemas/SecretReference"
 
     CatalogSetRequest:
       type: object
@@ -507,6 +600,8 @@ components:
         - $ref: "#/components/schemas/UpdateCatalogCommentRequest"
         - $ref: "#/components/schemas/SetCatalogPropertyRequest"
         - $ref: "#/components/schemas/RemoveCatalogPropertyRequest"
+        - $ref: "#/components/schemas/SetCatalogSecretBindingRequest"
+        - $ref: "#/components/schemas/SetCatalogSecretReferenceRequest"
       discriminator:
         propertyName: "@type"
         mapping:
@@ -514,6 +609,8 @@ components:
           updateComment: "#/components/schemas/UpdateCatalogCommentRequest"
           setProperty: "#/components/schemas/SetCatalogPropertyRequest"
           removeProperty: "#/components/schemas/RemoveCatalogPropertyRequest"
+          setSecretBinding: "#/components/schemas/SetCatalogSecretBindingRequest"
+          setSecretReference: "#/components/schemas/SetCatalogSecretReferenceRequest"
 
     RenameCatalogRequest:
       type: object
@@ -567,7 +664,11 @@ components:
           description: The property to set
         value:
           type: string
-          description: The value to set
+          description: >
+            The value to set. If the property holds a write-through secret URN of this catalog, the
+            value is written as a new version of that secret. If it holds another secret URN, the
+            value is written through that secret's provider right away, and a failed alter does not
+            undo it.
       example: {
         "@type": "setProperty",
         "property": "key1",
@@ -590,6 +691,67 @@ components:
       example: {
         "@type": "removeProperty",
         "property": "key2"
+      }
+
+    SetCatalogSecretBindingRequest:
+      type: object
+      required:
+        - "@type"
+        - property
+        - provider
+        - plaintext
+      properties:
+        "@type":
+          type: string
+          enum:
+            - setSecretBinding
+        property:
+          type: string
+          description: The property to bind
+        provider:
+          type: string
+          description: Registered secrets-provider instance name
+        plaintext:
+          type: string
+          description: Plaintext secret to write through
+          format: password
+      example: {
+        "@type": "setSecretBinding",
+        "property": "password",
+        "provider": "env",
+        "plaintext": "secret-value"
+      }
+
+    SetCatalogSecretReferenceRequest:
+      type: object
+      required:
+        - "@type"
+        - property
+        - provider
+      properties:
+        "@type":
+          type: string
+          enum:
+            - setSecretReference
+        property:
+          type: string
+          description: The property to bind
+        provider:
+          type: string
+          description: Registered secrets-provider instance name
+        attributes:
+          type: object
+          description: Provider-specific locator keys (empty object if none)
+          additionalProperties:
+            type: string
+          default: {}
+      example: {
+        "@type": "setSecretReference",
+        "property": "password",
+        "provider": "vault",
+        "attributes": {
+          "path": "secret/data/my-password"
+        }
       }
 
 
@@ -673,6 +835,47 @@ components:
         "properties": {
           "metastore.uris": "thrift://127.0.0.1:9083",
           "key1": "value1"
+        }
+      }
+
+    # Iceberg with a storage backend (hive/jdbc): `warehouse` is a physical storage LOCATION.
+    CatalogCreateIcebergStorageBackend:
+      summary: "Iceberg catalog (hive/jdbc backend): warehouse is a storage location"
+      description: >-
+        For the `lakehouse-iceberg` provider with `catalog-backend` set to `hive` or `jdbc`,
+        the `warehouse` property is a physical storage location (e.g. `s3a://bucket/path` or
+        `hdfs://ns/path`) and is required.
+      value: {
+        "name": "my_iceberg_catalog",
+        "type": "relational",
+        "provider": "lakehouse-iceberg",
+        "comment": "Iceberg catalog backed by a Hive metastore",
+        "properties": {
+          "catalog-backend": "hive",
+          "uri": "thrift://127.0.0.1:9083",
+          "warehouse": "s3a://my-bucket/warehouse"
+        }
+      }
+
+    # Iceberg with the REST backend: `warehouse` is a CATALOG SELECTOR, not a storage location.
+    CatalogCreateIcebergRestBackend:
+      summary: "Iceberg catalog (REST backend): warehouse selects a catalog, or omit for the default"
+      description: >-
+        For the `lakehouse-iceberg` provider with `catalog-backend` set to `rest`, the
+        `warehouse` property is NOT a storage location. It is forwarded to the Iceberg REST
+        server (`GET /v1/config?warehouse=...`) as a catalog selector: a catalog name for
+        Gravitino's Iceberg REST server (omit it to use the default catalog), or a
+        server-defined identifier such as an Amazon S3 Tables bucket ARN. A storage URI like
+        `s3://...` here is a common mistake copied from hive/jdbc examples and will fail to
+        resolve.
+      value: {
+        "name": "my_iceberg_rest_catalog",
+        "type": "relational",
+        "provider": "lakehouse-iceberg",
+        "comment": "Iceberg catalog backed by a remote Iceberg REST server",
+        "properties": {
+          "catalog-backend": "rest",
+          "uri": "http://127.0.0.1:9001/iceberg"
         }
       }
 
