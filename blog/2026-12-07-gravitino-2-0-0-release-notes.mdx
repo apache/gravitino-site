@@ -1,0 +1,219 @@
+---
+title: Apache Gravitino 2.0.0 - The semantic and governance foundation for data and AI
+slug: gravitino-2-0-0-release-notes
+authors: [jerryshao]
+tags: [apache,gravitino,metadata,semantic,governance,ai,security]
+---
+
+Apache Gravitino 2.0.0 is the biggest leap in the project's history. With more than 1,300 commits from 86 contributors since 1.3.0, it turns Gravitino from a unified metadata catalog into the semantic and governance foundation that both people and AI agents build on.
+
+AI agents now read and act on enterprise data, and they expose a hard truth: knowing where data lives is not enough. To use data correctly, people and agents must know what it means, who may see which rows and columns, and whether it is healthy. 2.0.0 answers all three in one place. It introduces a complete business semantic layer (domains, a business glossary, knowledge base articles, semantic models and ontologies), rebuilds governance around tags with row- and column-level access control, brings Lance datasets under the same access control as the rest of the lakehouse, turns table maintenance into an always-on service, and adds secrets, KMS, Iceberg V3 and the latest Spark, Flink and Trino releases.
+
+If 1.0.0 made metadata actionable, 2.0.0 makes it meaningful, governed and ready for AI. The sections below walk through the major features, followed by other improvements by module and the behavior changes to review before upgrading.
+
+For the complete list of commits and pull requests included in this release, see the [full changelog](https://github.com/apache/gravitino/compare/v1.3.0...v2.0.0).
+
+## Business semantic layer
+
+A data catalog knows tables and columns, but not what the data means to the business. That knowledge lives in wikis, BI tools and people's heads. The same metric ends up defined differently by different teams, and an AI agent that queries data has no reliable way to learn what "active customer" or "net revenue" means. Gravitino 2.0.0 adds a business semantic layer next to the technical metadata, governed with the same ownership and access control, so people and agents find business meaning in the same place they find the data.
+
+The layer is made of five pieces that build on each other: domains organize the data by business area, the glossary defines the words the business uses, knowledge base articles explain the details, semantic models turn definitions into consistent metrics, and ontologies connect it all into one shared model of the business. Semantic models and ontologies are exchanged through the open Apache Ossie specification, so business definitions are not trapped in any single tool.
+
+### Domains
+
+Business meaning starts with knowing which part of the business data belongs to. As a metalake grows to thousands of tables, that gets hard to tell, and so does who is responsible for what. A domain is a business area, such as Finance or Sales, that groups data assets and can be nested into sub-domains. Assets join a domain through a tag, and membership flows down the metadata tree, so tagging a schema brings all of its tables into the domain. Glossary terms and knowledge base articles belong to domains too, so each business area holds both its data and its knowledge.
+
+Learn more: [#13864](https://github.com/apache/gravitino/issues/13864) · [Domains documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/domains.md)
+
+### Business glossary
+
+Within and across domains, teams use the same business words with different meanings, and nobody can tell which definition is the authoritative one. The business glossary is a curated list of business terms for the whole metalake. Each term has an agreed definition, an owner and a review status, relates to other terms, and links to the tables, columns and metrics that implement it. A term can be traced to its data, and data can be traced back to its meaning.
+
+Learn more: [#14913](https://github.com/apache/gravitino/issues/14913) · [Glossary documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/glossary.md)
+
+### Knowledge base articles
+
+A glossary term gives a short, agreed definition, but much business knowledge needs more room: how a metric is calculated, the caveats of a dataset, or how a business process works. Knowledge base articles keep this longer-form knowledge next to the data. An article links to the domains, glossary terms and data assets it explains, so it can be found from any of them.
+
+Learn more: [#15067](https://github.com/apache/gravitino/issues/15067) · [Knowledge base articles documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/knowledge-base-articles.md)
+
+### Semantic models
+
+Terms and articles describe metrics in words, while semantic models make those definitions precise and reusable. Today metric definitions are scattered across dbt, BI tools and engine-specific semantic views, so the same KPI is often calculated in several different ways, and moving a definition from one tool to another means rewriting it. A semantic model defines business metrics and dimensions on top of the physical tables, once, in a vendor-neutral place, and glossary terms can point to the metrics that implement them.
+
+**First-class Apache Ossie support.** Gravitino 2.0.0 adopts [Apache Ossie](https://github.com/apache/ossie), the open specification for exchanging semantic definitions between tools. Semantic models can be imported from and exported to Ossie documents in YAML or JSON, including earlier revisions of a model. A definition authored in one tool can be governed in Gravitino and handed to any other tool that speaks Ossie, without being locked into a single vendor.
+
+Learn more: [#12209](https://github.com/apache/gravitino/issues/12209) · [Semantic models documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/semantic-models.md)
+
+### Ontologies and mappings
+
+The last piece ties the layer together. Semantic models describe metrics, but not the business entities behind them or how those entities relate. An ontology captures the shared business concepts of a metalake, such as Customer and Order and the relationships between them. A mapping connects these concepts to semantic models and to where they live in the data. Because Gravitino knows every mapping that uses an ontology, one team's change cannot silently break another team's work.
+
+Ontologies and mappings speak Apache Ossie as well. Gravitino imports them as Ossie documents, governs them with ownership and access control, and exports them again, so the same business vocabulary moves between tools instead of being redefined in each one.
+
+Learn more: [#15255](https://github.com/apache/gravitino/issues/15255) · [Ontologies and mappings documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/ontologies-and-mappings.md)
+
+## Tag-based governance
+
+Once data carries business meaning, the next question is who may use it and under which rules. Governing data object by object does not scale. Every new table needs its own grants and policies, and they are easy to miss. Most organizations already classify their data, as PII, finance or gold tier for example, and that classification is what should drive governance.
+
+In 2.0.0, tags become the unit of governance. Data is tagged once, and policies and privileges follow the tag down the metadata tree:
+
+- **Policies through tags.** A policy is attached to a tag and applies to everything that carries it ([#12176](https://github.com/apache/gravitino/issues/12176)).
+- **Tag values.** A tag can carry values, such as `data_domain=finance`, so a policy can target one specific classification ([#12163](https://github.com/apache/gravitino/issues/12163)).
+- **Tag-based access control.** Privileges granted to roles on a tag apply to every object that carries it, alongside regular role-based grants ([#12758](https://github.com/apache/gravitino/issues/12758)).
+- **Active roles.** A client can act with only some of its roles, similar to `SET ROLE` in databases ([#11965](https://github.com/apache/gravitino/issues/11965)).
+
+Learn more: [Tag-based access control](https://github.com/apache/gravitino/blob/branch-2.0/docs/policies.md#tag-based-access-control) · [Access control](https://github.com/apache/gravitino/blob/branch-2.0/docs/security/access-control.md)
+
+## Row- and column-level access control (experimental)
+
+Tags decide where governance applies; the next step is making it finer than a whole table. Table-level privileges are all or nothing: a user can read the whole table, or none of it. Real requirements are finer. An analyst should see only the rows of their own region, and only HR should see salaries unmasked. Teams work around this by copying data into a filtered view for each audience, which multiplies data and drifts out of sync.
+
+Gravitino 2.0.0 adds two new policy types. A row filter decides which rows a user can see. A column mask decides how a column's values appear to them, for example only the last four digits of a phone number. Both can depend on who the user is and which groups they belong to, and both are applied through tags like other policies. They only narrow what a user sees and never grant access. The experimental Iceberg REST service enforces them end to end, together with an experimental Iceberg client build that supports the Iceberg read-restrictions specification ([apache/iceberg#13879](https://github.com/apache/iceberg/pull/13879)).
+
+Learn more: [#13545](https://github.com/apache/gravitino/issues/13545) · [Policies documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/policies.md)
+
+## Authorization for the Lance REST service
+
+Governance only works if it covers all of the data, not just tables in one format. Lance is a popular format for AI and ML data, but requests to Gravitino's Lance REST service were not checked against Gravitino's access control. Lance data sat outside the governance that applied to the rest of the lakehouse.
+
+The Lance REST service now authorizes every request as the calling user. Lance datasets are governed by the same users, roles, privileges and ownership as Iceberg and other tables, and engines such as Spark pass the user's identity through.
+
+Learn more: [#12558](https://github.com/apache/gravitino/issues/12558), [#12559](https://github.com/apache/gravitino/issues/12559), [#12560](https://github.com/apache/gravitino/issues/12560), [#12561](https://github.com/apache/gravitino/issues/12561), [#12562](https://github.com/apache/gravitino/issues/12562), [#14754](https://github.com/apache/gravitino/issues/14754) · [Lance REST service documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/lance-rest-service.md#authentication-and-authorization)
+
+## Table maintenance service and the Kubernetes job executor
+
+Data that is understood and governed also has to stay healthy. Iceberg tables degrade without upkeep. Small files pile up, old snapshots and orphan files consume storage, and queries slow down. Most teams handle this with scripts and external schedulers, configured table by table.
+
+The table maintenance service makes maintenance a built-in, policy-driven part of Gravitino. A policy describes the maintenance a table needs, such as compaction, snapshot expiration, manifest rewrite or orphan file cleanup. The policy is applied through tags, and the service runs the work on a schedule or after commits, recording metrics before and after each run. The new Kubernetes job executor runs these jobs, and other Spark jobs, on Kubernetes.
+
+Learn more: [#13760](https://github.com/apache/gravitino/issues/13760), [#13764](https://github.com/apache/gravitino/issues/13764) · [Table maintenance service documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/table-maintenance-service/service.md) · [#13554](https://github.com/apache/gravitino/issues/13554) · [Kubernetes job executor documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/k8s-job-executor.md)
+
+## Secret management and KMS
+
+As Gravitino connects to and acts on more systems, it also handles more of their credentials. Catalogs, schemas and filesets need passwords and access keys to reach the systems behind them. Until now these were stored as plain properties of the metadata, where they could leak through APIs, logs and backups.
+
+The secret manager keeps sensitive values out of the metadata. An entity stores only a reference to its secret, while the value lives in a pluggable secret provider and is handed only to the connectors and services that need it. 2.0.0 also adds key management (KMS) interfaces as the foundation for encryption in later releases.
+
+Learn more: [#12297](https://github.com/apache/gravitino/issues/12297), [#12131](https://github.com/apache/gravitino/issues/12131) · [Secret manager documentation](https://github.com/apache/gravitino/blob/branch-2.0/docs/security/secret-manager.md)
+
+## Iceberg V3 and Iceberg REST enhancements
+
+Alongside these new capabilities, 2.0.0 keeps pace with the table formats underneath. Iceberg V3 brings types that users want to adopt, such as variant for semi-structured data, geometry and geography, and nanosecond timestamps. At the same time, Iceberg REST catalogs are moving into production, where retries, multi-node deployments and large scans must just work.
+
+Gravitino 2.0.0 supports Iceberg V3 tables and types across its API and the Spark, Flink and Trino connectors ([#12056](https://github.com/apache/gravitino/issues/12056)). The Iceberg REST service adds:
+
+- **Idempotent writes**, so client retries are safe ([#12049](https://github.com/apache/gravitino/issues/12049)).
+- **Server-side scan planning** ([#11284](https://github.com/apache/gravitino/issues/11284), [#10685](https://github.com/apache/gravitino/issues/10685)).
+- **Federation** of remote Iceberg REST catalogs ([#14594](https://github.com/apache/gravitino/issues/14594)).
+- **More endpoints**, including pagination, `registerView` and `registerTable` with overwrite ([#10669](https://github.com/apache/gravitino/issues/10669), [#10548](https://github.com/apache/gravitino/issues/10548), [#11059](https://github.com/apache/gravitino/issues/11059)).
+- **An experimental service** that tracks newer Iceberg versions without affecting the stable one ([#13568](https://github.com/apache/gravitino/issues/13568)).
+
+## Engine support
+
+The same holds for compute engines. Users are moving to Spark 4, Flink 2 and recent Trino releases, and Gravitino 2.0.0 moves its connectors with them:
+
+- **Spark** 4.0 and 4.1 are supported alongside 3.5. Spark 3.3 and 3.4 are no longer supported ([#8771](https://github.com/apache/gravitino/issues/8771), [#13018](https://github.com/apache/gravitino/issues/13018)).
+- **Flink** 2.1 and 2.2 are supported ([#12640](https://github.com/apache/gravitino/issues/12640), [#13739](https://github.com/apache/gravitino/issues/13739)).
+- **Trino** 479 to 483 are supported, and 435 to 439 are no longer supported. The Trino connector can also read and manage views ([#12632](https://github.com/apache/gravitino/issues/12632), [#12707](https://github.com/apache/gravitino/issues/12707), [#11925](https://github.com/apache/gravitino/issues/11925)).
+
+## Other features and improvements
+
+### Core and server
+
+- Optimistic concurrency control for every entity type, so concurrent writes from multiple server nodes fail with a conflict response instead of overwriting each other ([#13853](https://github.com/apache/gravitino/issues/13853), [#12341](https://github.com/apache/gravitino/issues/12341)).
+- The tree lock is removed from partition, tag, policy, owner, model and statistics operations, and table creation locks only the new entity, which improves throughput in multi-node deployments ([#10238](https://github.com/apache/gravitino/issues/10238), [#13731](https://github.com/apache/gravitino/issues/13731), [#13206](https://github.com/apache/gravitino/issues/13206)).
+- Catalogs of the same type share class loaders, which lowers memory use when a server manages many catalogs ([#10093](https://github.com/apache/gravitino/issues/10093)).
+- Bulk user, group and role access-control APIs ([#12287](https://github.com/apache/gravitino/issues/12287)).
+- Users and groups can carry an external ID from an identity provider, be enabled or disabled, and be listed with pagination ([#11831](https://github.com/apache/gravitino/issues/11831), [#11832](https://github.com/apache/gravitino/issues/11832), [#11833](https://github.com/apache/gravitino/issues/11833), [#11834](https://github.com/apache/gravitino/issues/11834)).
+- Catalog connections can be tested for existing catalogs and for proposed changes before they are applied ([#12552](https://github.com/apache/gravitino/issues/12552), [#12794](https://github.com/apache/gravitino/issues/12794)).
+- Health endpoints report the server as unhealthy after an out-of-memory error ([#13066](https://github.com/apache/gravitino/issues/13066)).
+- Allowlisted request headers can be captured in logs and audit events ([#15371](https://github.com/apache/gravitino/issues/15371)).
+- Sensitive property key keywords are configurable ([#13294](https://github.com/apache/gravitino/issues/13294)), and the JDBC backend's idle connection retention is configurable ([#13582](https://github.com/apache/gravitino/issues/13582)).
+- Jobs report queued, start and finish times, can be filtered and sorted by time, expose the resolved job template and output logs, and job template placeholders support default values ([#12495](https://github.com/apache/gravitino/issues/12495), [#12508](https://github.com/apache/gravitino/issues/12508), [#12521](https://github.com/apache/gravitino/issues/12521), [#12676](https://github.com/apache/gravitino/issues/12676), [#12716](https://github.com/apache/gravitino/issues/12716), [#13385](https://github.com/apache/gravitino/issues/13385)).
+- Tags, policies, owners and privileges stay consistent when metadata objects are dropped, renamed or registered again, including column tags across column changes and tables renamed across schemas ([#13303](https://github.com/apache/gravitino/issues/13303)).
+- Performance and stability fixes for multi-node deployments, covering cache deadlocks, JDBC connection pool starvation, change-log catch-up and authorization overhead ([#13594](https://github.com/apache/gravitino/issues/13594)).
+- Users and groups can be managed by their Gravitino-assigned ID ([#12330](https://github.com/apache/gravitino/issues/12330)).
+
+### Catalogs
+
+- **ClickHouse:** set, n-gram, token, text and vector similarity indexes; projections; altering table settings; week, month, quarter and year partition transforms; Date32 mapping ([#11912](https://github.com/apache/gravitino/issues/11912), [#11933](https://github.com/apache/gravitino/issues/11933), [#11934](https://github.com/apache/gravitino/issues/11934), [#11935](https://github.com/apache/gravitino/issues/11935), [#11973](https://github.com/apache/gravitino/issues/11973), [#12768](https://github.com/apache/gravitino/issues/12768), [#13391](https://github.com/apache/gravitino/issues/13391), [#13490](https://github.com/apache/gravitino/issues/13490), [#12272](https://github.com/apache/gravitino/issues/12272)).
+- **Doris:** type system updated for Doris 3.0 and 4.0, and common table properties are supported ([#11590](https://github.com/apache/gravitino/issues/11590), [#12102](https://github.com/apache/gravitino/issues/12102)).
+- **JDBC:** catalog creation checks that the backend is reachable and fails fast when the driver is missing ([#13767](https://github.com/apache/gravitino/issues/13767), [#13192](https://github.com/apache/gravitino/issues/13192)).
+- **Lakehouse generic:** pluggable table location provider ([#12429](https://github.com/apache/gravitino/issues/12429)).
+- **Fileset:** Tencent Cloud COS storage and credential vending, conversion between managed and external filesets, and a guard against creating managed filesets on non-empty locations ([#11748](https://github.com/apache/gravitino/issues/11748), [#12198](https://github.com/apache/gravitino/issues/12198), [#14123](https://github.com/apache/gravitino/issues/14123), [#12550](https://github.com/apache/gravitino/issues/12550)).
+- **Credentials:** AWS and Alibaba Cloud DLF secret-key credentials ([#13598](https://github.com/apache/gravitino/issues/13598)).
+- **Iceberg REST service:** the config endpoint advertises only the endpoints the backend supports, an init script creates the metadata tables of the JDBC backend, and the JDBC backend supports HDFS with Kerberos ([#11584](https://github.com/apache/gravitino/issues/11584), [#9208](https://github.com/apache/gravitino/issues/9208), [#11900](https://github.com/apache/gravitino/issues/11900)).
+
+### Lance REST service
+
+- Health check endpoints and `AddColumn` through the Gravitino API ([#11553](https://github.com/apache/gravitino/issues/11553), [#12382](https://github.com/apache/gravitino/issues/12382)).
+- Upgraded to lance-core 12.0.0 and lance-namespace 0.11.1 ([#13803](https://github.com/apache/gravitino/issues/13803)).
+- Blob columns, in both the blob v2 and legacy layouts, are exposed as readable types, and new datasets use the file format version their blob columns need ([#13338](https://github.com/apache/gravitino/issues/13338)).
+
+### Engine connectors
+
+- **Spark:** governed batch reads from Doris, Paimon procedures, an SPI for external catalog types, lazy catalog initialization, Lance REST catalogs with automatic user authentication, and lakehouse-iceberg catalogs routed through the Iceberg REST server ([#13489](https://github.com/apache/gravitino/issues/13489), [#4723](https://github.com/apache/gravitino/issues/4723), [#13208](https://github.com/apache/gravitino/issues/13208), [#13561](https://github.com/apache/gravitino/issues/13561), [#14754](https://github.com/apache/gravitino/issues/14754), [#12709](https://github.com/apache/gravitino/issues/12709)).
+- **Trino:** Starburst SPI compatibility, an adapter SPI for external connectors, catalog registration status in system tables, TLS for the internal JDBC connection, and an optional `gravitino.metalake` ([#12526](https://github.com/apache/gravitino/issues/12526), [#13211](https://github.com/apache/gravitino/issues/13211), [#12546](https://github.com/apache/gravitino/issues/12546), [#12542](https://github.com/apache/gravitino/issues/12542), [#13301](https://github.com/apache/gravitino/issues/13301)).
+- **Flink:** an `excludedCatalogs` option, a session catalog shadowing option, and JDBC catalogs without a default database ([#14756](https://github.com/apache/gravitino/issues/14756), [#15073](https://github.com/apache/gravitino/issues/15073), [#13798](https://github.com/apache/gravitino/issues/13798)).
+- All connectors support custom HTTP request headers ([#15357](https://github.com/apache/gravitino/issues/15357)).
+- UBI-based Docker images are available for the Trino, Flink and Spark connectors ([#13265](https://github.com/apache/gravitino/issues/13265)).
+- When a Spark query touches tables the user cannot access, a single error lists every such table and the Gravitino privileges it needs ([#10198](https://github.com/apache/gravitino/issues/10198)).
+
+### Clients
+
+- **Java:** TLS configuration helpers, and OAuth2 `client_secret_basic` authentication ([#12300](https://github.com/apache/gravitino/issues/12300), [#12301](https://github.com/apache/gravitino/issues/12301), [#14900](https://github.com/apache/gravitino/issues/14900), [#12436](https://github.com/apache/gravitino/issues/12436)).
+- **Python:** view APIs, policy APIs, metadata object role operations, tag assignment values, and optional storage dependencies ([#12441](https://github.com/apache/gravitino/issues/12441), [#12039](https://github.com/apache/gravitino/issues/12039), [#14622](https://github.com/apache/gravitino/issues/14622), [#12464](https://github.com/apache/gravitino/issues/12464), [#12211](https://github.com/apache/gravitino/issues/12211)).
+
+### MCP server
+
+- Authentication, per-request authorization and audit logging ([#11565](https://github.com/apache/gravitino/issues/11565)).
+- Write tools for tags, catalogs, schemas, tables, models, topics and filesets, plus read tools for views and partitions ([#11567](https://github.com/apache/gravitino/issues/11567), [#12129](https://github.com/apache/gravitino/issues/12129), [#12099](https://github.com/apache/gravitino/issues/12099)).
+- The metalake can be chosen per tool call ([#12953](https://github.com/apache/gravitino/issues/12953)).
+
+### Web UI
+
+- Pages for the MCP gateway ([#15143](https://github.com/apache/gravitino/issues/15143)).
+- Column metadata can be viewed and edited ([#11547](https://github.com/apache/gravitino/issues/11547)).
+- Full column types are shown in table and view details ([#13951](https://github.com/apache/gravitino/issues/13951)).
+
+### Deployment
+
+- The Helm chart supports Gateway API HTTPRoute, topologySpreadConstraints, schema migration through a regular Job, and a configurable PostgreSQL init step ([#10866](https://github.com/apache/gravitino/issues/10866), [#10864](https://github.com/apache/gravitino/issues/10864), [#11099](https://github.com/apache/gravitino/issues/11099), [#11696](https://github.com/apache/gravitino/issues/11696)).
+
+## Behavior changes
+
+Read the [migration guide](https://github.com/apache/gravitino/blob/branch-2.0/docs/migration-guide.md) before upgrading from 1.3. The database upgrade script for 2.0.0 must be applied before the new server starts; follow the backup and shutdown steps in [Upgrade Gravitino](https://github.com/apache/gravitino/blob/branch-2.0/docs/how-to-upgrade.md).
+
+### Compatible changes
+
+- Domains, glossary terms, knowledge base articles, semantic models and ontologies are new. Existing tags and assignments are kept and are not converted into domains.
+- Existing string-based tag assignments keep working. Adding or removing a tag-value pair uses the v2 media type `application/vnd.gravitino.v2+json`. A direct tag assignment now overrides values inherited from ancestors.
+- Optimistic concurrency conflicts are reported with a defined conflict response ([#12341](https://github.com/apache/gravitino/issues/12341)).
+- The filesystem-fuse module is deprecated ([#12592](https://github.com/apache/gravitino/issues/12592)).
+
+### Breaking changes
+
+- **Policies are selected through tags.** Direct policy bindings on metadata objects are removed. A policy applies to the objects that carry a tag the policy is attached to. Run `bin/migrate-policy-bindings.sh` offline to move existing bindings to tags. Object policy lookup now returns only enabled policies: in 1.3 disabling a policy was advisory, so re-enable any disabled policy that consumers must keep receiving before upgrading. In addition, `supportedObjectTypes` no longer filters which objects a policy applies to ([#12176](https://github.com/apache/gravitino/issues/12176), [#12179](https://github.com/apache/gravitino/issues/12179)).
+- **External catalog registration.** Schema, table, topic and view primary keys change to `(entity_id, deleted_at)`. Each external identifier can have only one active registration, and dropping a catalog clears owner, privilege, tag and statistic associations of its objects.
+- **Audit client address.** `X-Forwarded-For` is ignored unless the request comes from a proxy listed in `trustedProxies`, and IPv6 addresses are recorded in compressed form ([#14021](https://github.com/apache/gravitino/issues/14021)).
+- **Kafka catalog.** The Kafka client is upgraded to 3.9.2, and `gravitino.bypass.config.providers*` properties are rejected.
+- **Engine versions.** Spark 3.3 and 3.4 and Trino 435 to 439 are no longer supported ([#8771](https://github.com/apache/gravitino/issues/8771), [#12707](https://github.com/apache/gravitino/issues/12707)).
+- **MCP server.** Python 3.11 or later is required ([#14949](https://github.com/apache/gravitino/issues/14949)).
+- **Password change.** Users changing their own password must provide `oldPassword` ([#13925](https://github.com/apache/gravitino/issues/13925)).
+- **API responses.** Reserved and hidden properties are omitted from API responses ([#12750](https://github.com/apache/gravitino/issues/12750)).
+- **Java API.** `NoSuchEntityException` subclasses follow a new hierarchy, and an `equals` overload on `Distribution` is removed ([#13234](https://github.com/apache/gravitino/issues/13234), [#13232](https://github.com/apache/gravitino/issues/13232)).
+- **Built-in IdP passwords.** Basic authentication now hashes passwords with 5,000 SHA3-512 iterations instead of 100,000, and hashes stored by 1.3 with 100,000 iterations are rejected. Users of the built-in IdP must have their passwords reset after the upgrade ([#13341](https://github.com/apache/gravitino/issues/13341)).
+
+The migration guide lists the REST and client API changes in detail.
+
+## Overall
+
+Gravitino 2.0.0 gives data and AI teams one place to describe what data means, decide who may use which rows and columns of it, and keep it healthy, across Iceberg, Lance, Hive, JDBC and other sources and across Spark, Flink and Trino. We encourage users to try it, read the migration guide before upgrading, and share feedback on the mailing list and GitHub.
+
+## Acknowledgements
+
+[1fanwang](https://github.com/1fanwang), [Abhijeetsng97](https://github.com/Abhijeetsng97), [AlfieLyu6](https://github.com/AlfieLyu6), [AzazelSensei](https://github.com/AzazelSensei), [FANNG1](https://github.com/FANNG1), [Fayupable](https://github.com/Fayupable), [IcebreakerSA](https://github.com/IcebreakerSA), [JandyTenedora](https://github.com/JandyTenedora), [JoegenUSTC](https://github.com/JoegenUSTC), [LauraXia123](https://github.com/LauraXia123), [LiJie20190102](https://github.com/LiJie20190102), [LuciferYang](https://github.com/LuciferYang), [MehulBatra](https://github.com/MehulBatra), [Octavi00](https://github.com/Octavi00), [PiotrAndrzejewsky](https://github.com/PiotrAndrzejewsky), [Rimaz17](https://github.com/Rimaz17), [Roshan1299](https://github.com/Roshan1299), [Santoshkumarpuppala](https://github.com/Santoshkumarpuppala), [Valerde](https://github.com/Valerde), [VedantMadane](https://github.com/VedantMadane), [Yohahaha](https://github.com/Yohahaha), [Ystk-hsn](https://github.com/Ystk-hsn), [a19920714liou](https://github.com/a19920714liou), [agnes-xinyi-lu](https://github.com/agnes-xinyi-lu), [anfebladi](https://github.com/anfebladi), [autoCAT6](https://github.com/autoCAT6), [bbiiaaoo](https://github.com/bbiiaaoo), [bharos](https://github.com/bharos), [brucearctor](https://github.com/brucearctor), [chl-wxp](https://github.com/chl-wxp), [cwq222](https://github.com/cwq222), [danhuawang](https://github.com/danhuawang), [dengc367](https://github.com/dengc367), [dennismdejong](https://github.com/dennismdejong), [diqiu50](https://github.com/diqiu50), [dprmfl](https://github.com/dprmfl), [eskabetxe](https://github.com/eskabetxe), [eye-gu](https://github.com/eye-gu), [flaming-archer](https://github.com/flaming-archer), [freesinger](https://github.com/freesinger), [gaohong](https://github.com/gaohong), [geyanggang](https://github.com/geyanggang), [helmanofer](https://github.com/helmanofer), [henry3260](https://github.com/henry3260), [hqbhoho](https://github.com/hqbhoho), [hussain-s](https://github.com/hussain-s), [hutiefang76](https://github.com/hutiefang76), [iamoceans](https://github.com/iamoceans), [jarredhj0214](https://github.com/jarredhj0214), [jerryshao](https://github.com/jerryshao), [jiangxt2](https://github.com/jiangxt2), [kalayciburak](https://github.com/kalayciburak), [kamisama0002](https://github.com/kamisama0002), [karmendra8386](https://github.com/karmendra8386), [kevinw66](https://github.com/kevinw66), [lasdf1234](https://github.com/lasdf1234), [laserninja](https://github.com/laserninja), [lhjchn](https://github.com/lhjchn), [locnguyn](https://github.com/locnguyn), [markhoerth](https://github.com/markhoerth), [mchades](https://github.com/mchades), [mrsibe](https://github.com/mrsibe), [nevzheng](https://github.com/nevzheng), [ningsh7](https://github.com/ningsh7), [niraj-mx07](https://github.com/niraj-mx07), [opencoder5241](https://github.com/opencoder5241), [paultanay](https://github.com/paultanay), [pithecuse527](https://github.com/pithecuse527), [roryqi](https://github.com/roryqi), [s4ravanan](https://github.com/s4ravanan), [sachinnn99](https://github.com/sachinnn99), [sekikn](https://github.com/sekikn), [shaoyu-li](https://github.com/shaoyu-li), [somaz94](https://github.com/somaz94), [spa77k](https://github.com/spa77k), [ss666](https://github.com/ss666), [sshari94](https://github.com/sshari94), [sujeito-operator](https://github.com/sujeito-operator), [sunyuhan1998](https://github.com/sunyuhan1998), [vanphuoc3012](https://github.com/vanphuoc3012), [wangxiaojing](https://github.com/wangxiaojing), [wanjinhao1](https://github.com/wanjinhao1), [whua3](https://github.com/whua3), [xxubai](https://github.com/xxubai), [yuqi1129](https://github.com/yuqi1129), [zhang-arvin](https://github.com/zhang-arvin)
+
+<sub>Apache, Apache Gravitino, Apache Iceberg, Apache Spark, Apache Flink, Apache Hive, Apache Kafka, Apache Doris and Apache Paimon are either registered trademarks or trademarks of the Apache Software Foundation in the United States and other countries.</sub>
